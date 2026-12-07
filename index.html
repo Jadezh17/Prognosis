@@ -1063,13 +1063,29 @@ const SCI=[
   ['Left alone, heat always flows spontaneously from',['cold objects to hot objects','hot objects to cold objects','low to high pressure','small to large objects'],'B','The second law of thermodynamics: thermal energy flows from higher to lower temperature until they are equal. The reverse needs external work (e.g. a fridge).'],
   ['For a fixed amount of gas at constant temperature, if the pressure is doubled the volume will',['double','halve','stay the same','quadruple'],'B','Boyle’s law: at constant temperature P × V is constant, so pressure and volume are inversely related. Doubling pressure halves the volume.'],
   ['Water has a high specific heat capacity. Compared with an equal mass of metal, raising water’s temperature by the same amount requires',['less energy','the same energy','more energy','no energy'],'C','A high specific heat capacity means more energy is needed per kilogram per degree. So warming water takes more energy than warming the same mass of most metals — which is why water is a good coolant and moderates climate.']
+ ]),
+ U3('sci-math-func','math','Functions & graphs',[
+  ['For the straight line y = 2x + 3, the gradient (slope) is',['2','3','5','−2'],'A','In the form y = mx + c, m is the gradient and c the y-intercept. Here m = 2, so the gradient is 2 (and the line crosses the y-axis at 3).'],
+  ['Solve 2x + 6 = 0.',['x = −3','x = 3','x = −6','x = 6'],'A','Subtract 6: 2x = −6. Divide by 2: x = −3.'],
+  ['If y = x², what is y when x = 3?',['6','9','12','27'],'B','y = 3² = 3 × 3 = 9. (6 would be 2×3, and 27 would be 3³.)']
+ ]),
+ U3('sci-math-data','math','Data & probability',[
+  ['A fair six-sided die is rolled once. The probability of an even number is',['1/6','1/3','1/2','2/3'],'C','Even outcomes are 2, 4 and 6 — three of the six equally likely faces. So P(even) = 3/6 = 1/2.'],
+  ['What is the mean (average) of 2, 4, 6 and 8?',['4','5','6','20'],'B','Mean = sum ÷ count = (2 + 4 + 6 + 8) ÷ 4 = 20 ÷ 4 = 5.'],
+  ['What is 20% of 150?',['15','30','50','3'],'B','20% = 0.2, and 0.2 × 150 = 30. (10% of 150 is 15, so 20% is double that.)']
+ ]),
+ U3('sci-math-rates','math','Rates, ratios & units',[
+  ['A prize of $40 is split in the ratio 3 : 5. The larger share is',['$15','$25','$8','$20'],'B','The ratio has 3 + 5 = 8 parts, so each part is 40 ÷ 8 = $5. The larger share is 5 × $5 = $25.'],
+  ['A car travels 150 km in 2 hours. Its average speed is',['50 km/h','75 km/h','100 km/h','300 km/h'],'B','Speed = distance ÷ time = 150 ÷ 2 = 75 km/h.'],
+  ['If 4 identical pens cost $6, how much do 10 pens cost?',['$10','$15','$24','$60'],'B','One pen costs 6 ÷ 4 = $1.50, so 10 pens cost 10 × 1.50 = $15.']
  ])
 ];
 SCI.forEach(u=>u.qs.forEach((q,i)=>{QX[q.id]={u,q,i}}));
 const SCISUBJ=[
  {id:'chem',name:'Chemistry',cls:'ic-chem',icon:"<svg viewBox='0 0 24 24'><path d='M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2'/><path d='M6.453 15h11.094'/><path d='M8.5 2h7'/></svg>"},
  {id:'bio',name:'Biology',cls:'ic-bio',icon:"<svg viewBox='0 0 24 24'><path d='M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z'/><path d='M16 8 2 22'/><path d='M17.5 15H9'/></svg>"},
- {id:'phys',name:'Physics',cls:'ic-phys',icon:"<svg viewBox='0 0 24 24'><path d='M3 3v16a2 2 0 0 0 2 2h16'/><path d='M18 17V9'/><path d='M13 17V5'/><path d='M8 17v-3'/></svg>"}
+ {id:'phys',name:'Physics',cls:'ic-phys',icon:"<svg viewBox='0 0 24 24'><path d='M3 3v16a2 2 0 0 0 2 2h16'/><path d='M18 17V9'/><path d='M13 17V5'/><path d='M8 17v-3'/></svg>"},
+ {id:'math',name:'Maths & reasoning',cls:'ic-math',icon:"<svg viewBox='0 0 24 24'><path d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/><path d='M14 2v4a2 2 0 0 0 2 2h4'/><path d='M10 9H8'/><path d='M16 13H8'/><path d='M16 17H8'/></svg>"}
 ];
 const sciIds=SCI.flatMap(u=>u.qs.map(q=>q.id));
 function sciStat(u){let ok=0,bad=0;u.qs.forEach(q=>{const a=S.a[q.id];if(a)a.ok?ok++:bad++});return{ok,bad,n:u.qs.length};}
