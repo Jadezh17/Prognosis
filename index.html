@@ -610,7 +610,6 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
         <div class="hero">
           <span class="blob b1"></span><span class="blob b2"></span>
           <div class="in">
-            <span class="pill">Prepare. Practice. Excel.</span>
             <h1>Your reasoning prep, simplified.</h1>
             <button class="btnk" data-go="s1">Start your study journey →</button>
           </div>
@@ -803,7 +802,6 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
             </div>
             <div class="cbox">
               <h3>The nine tenets</h3>
-              <p class="muted" style="margin-top:0">A lens, not a checklist. Ask: am I collaborating? Is this fair to everyone? Am I a realistic human, not a martyr?</p>
               <div class="tenets"><span class="tenet">Collaboration</span><span class="tenet">Communication</span><span class="tenet">Empathy</span><span class="tenet">Fairness</span><span class="tenet">Ethics</span><span class="tenet">Motivation</span><span class="tenet">Problem solving</span><span class="tenet">Resilience</span><span class="tenet">Self-awareness</span></div>
             </div>
             <div class="cbox" style="grid-column:1/-1">
@@ -847,7 +845,7 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
   <div class="authcard">
     <div class="brand"><span class="logo">P</span>Prognosis</div>
     <h2 id="authTitle">Welcome back</h2>
-    <p class="sub" id="authSub">Sign in to continue your preparation.</p>
+    <p class="sub" id="authSub"></p>
     <div class="field"><label for="authUser">Username</label><input id="authUser" autocomplete="username" placeholder="username"></div>
     <div class="field" id="emailField" style="display:none"><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
     <div class="field"><label for="authPass">Password</label><input id="authPass" type="password" autocomplete="current-password" placeholder="••••••••"></div>
@@ -995,7 +993,7 @@ function startGroupsTimed(units,pace,mins,label){
 }
 function startTimed(mins){startGroupsTimed(U,S1PACE,mins,'Section 1 timed');}
 document.querySelectorAll('[data-timed]').forEach(b=>b.addEventListener('click',()=>{let m=b.dataset.timed;if(m==='custom'){const v=prompt('Minutes for the timed set?','20');if(!v)return;m=parseInt(v,10);if(!m||m<1)return;}else{m=parseInt(m,10);}startTimed(m);}));
-$('mistakesBtn').addEventListener('click',()=>{const bad=allIds.filter(id=>S.a[id]&&!S.a[id].ok);if(!bad.length){alert('No incorrect answers yet — nothing to review. Great work!');return}if(!confirm(`Redo your ${bad.length} incorrect question${bad.length>1?'s':''}? Your earlier answers on them will be cleared so you can try again.`))return;bad.forEach(id=>delete S.a[id]);save();closeNav();start(order(bad),'Review mistakes','tutor');});
+$('mistakesBtn').addEventListener('click',()=>{const bad=allIds.filter(id=>S.a[id]&&!S.a[id].ok);if(!bad.length){alert('No incorrect answers yet.');return}if(!confirm(`Redo your ${bad.length} incorrect question${bad.length>1?'s':''}? Your earlier answers on them will be cleared so you can try again.`))return;bad.forEach(id=>delete S.a[id]);save();closeNav();start(order(bad),'Review mistakes','tutor');});
 /* exam countdown */
 function daysTo(d){if(!d)return null;const t=new Date(d+'T00:00:00');const now=new Date();now.setHours(0,0,0,0);return Math.round((t-now)/86400000);}
 function dLabel(n){return n>1?('in '+n+' days'):n===1?'tomorrow':n===0?'today':((-n)+'d ago');}
@@ -1193,7 +1191,7 @@ function renderProgress(){
   // up next
   h+=`<div class="panelbox plan"><h3>Up next</h3>`;
   const next=U.filter(u=>{const s=uStat(u);return s.ok+s.bad<s.n}).slice(0,5);
-  if(!next.length){ h+='<p class="muted" style="margin:0">You’ve attempted every topic — nice work. Use Reset below to start fresh.</p>'; }
+  if(!next.length){ h+='<p class="muted" style="margin:0">All topics attempted.</p>'; }
   else next.forEach(u=>{const s=uStat(u),done=s.ok+s.bad>0; h+=`<button class="pi ${done?'':''}" data-unit="${esc(u.id)}" style="width:100%;border:0;background:none;text-align:left;cursor:pointer"><span class="bx">${done?'<svg viewBox=\'0 0 24 24\'><path d=\'M20 6L9 17l-5-5\'/></svg>':''}</span><span class="tx">${esc(u.title)}<small>${esc(SHORT[u.cat]||'')} · ${u.qs.length} questions</small></span></button>`});
   h+=`<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="btnk sm" data-go="s1">Go to practice →</button><button class="btnk ghost sm" id="resetBtn2">Reset progress</button></div>`;
   h+=`</div></div>`;
@@ -1452,7 +1450,7 @@ function show(){
     document.querySelectorAll('#viewSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
     let h=`<p class="unitsrc">${esc(u.src)}</p>`;
     if(v==='page'&&u.orig&&u.orig.length){h+=u.orig.map(s=>`<img alt="Original page" src="${s}">`).join('')}
-    else{ if(u.imgs&&u.imgs.length) h+=u.imgs.map(s=>`<img alt="Stimulus" src="${s}">`).join(''); h+=u.stim||''; if(!hasText&&!(u.imgs&&u.imgs.length)) h+='<p class="muted">No separate stimulus: the question contains everything you need.</p>'}
+    else{ if(u.imgs&&u.imgs.length) h+=u.imgs.map(s=>`<img alt="Stimulus" src="${s}">`).join(''); h+=u.stim||''; if(!hasText&&!(u.imgs&&u.imgs.length)) 0}
     $('stim').innerHTML=h; $('leftPane').scrollTop=0;
     $('stimLabel').textContent=(u.cat==='cartoon'||u.cat==='data')?'Stimulus':'Passage';
     $('enlargeBtn').classList.toggle('hidden',!$('stim').querySelector('img'));
@@ -1554,7 +1552,7 @@ function updateUser(){const acc=accounts()[currentUser];const disp=(acc&&acc.nam
 function showAuth(){$('auth').classList.remove('hidden');$('home').classList.add('hidden');$('exam').classList.add('hidden');$('summary').classList.add('hidden');$('authErr').textContent='';setTimeout(()=>{try{$('authUser').focus()}catch(e){}},30);}
 function hideAuth(){$('auth').classList.add('hidden');$('home').classList.remove('hidden');}
 function bindToggle(){const t=$('authToggle');if(t)t.onclick=()=>setAuthMode(authMode==='login'?'signup':'login');}
-function setAuthMode(m){authMode=m;$('authTitle').textContent=m==='login'?'Welcome back':'Create your account';$('authSub').textContent=m==='login'?'Sign in to continue your preparation.':'Set a username, email and password to save your progress.';$('authBtn').textContent=m==='login'?'Sign in':'Create account';$('authPass').setAttribute('autocomplete',m==='login'?'current-password':'new-password');$('authSwitch').innerHTML=m==='login'?'New here? <button id="authToggle" type="button">Create an account</button>':'Already have an account? <button id="authToggle" type="button">Sign in</button>';bindToggle();$('authErr').textContent='';$('emailField').style.display=m==='signup'?'block':'none';updateMeter();}
+function setAuthMode(m){authMode=m;$('authTitle').textContent=m==='login'?'Welcome back':'Create your account';$('authSub').textContent=m==='login'?'':'';$('authBtn').textContent=m==='login'?'Sign in':'Create account';$('authPass').setAttribute('autocomplete',m==='login'?'current-password':'new-password');$('authSwitch').innerHTML=m==='login'?'New here? <button id="authToggle" type="button">Create an account</button>':'Already have an account? <button id="authToggle" type="button">Sign in</button>';bindToggle();$('authErr').textContent='';$('emailField').style.display=m==='signup'?'block':'none';updateMeter();}
 function pwStrength(p){let s=0;if(p.length>=8)s++;if(p.length>=12)s++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s++;if(/\d/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;return Math.min(s,4);}
 const PWINFO=[{l:'Too short',c:'var(--bad)',w:'12%'},{l:'Weak',c:'var(--bad)',w:'32%'},{l:'Fair',c:'var(--flag)',w:'56%'},{l:'Good',c:'var(--mid)',w:'80%'},{l:'Strong',c:'var(--ok)',w:'100%'}];
 function updateMeter(){const el=$('pwMeter');if(!el)return;const p=$('authPass').value;if(authMode!=='signup'||!p){el.style.display='none';return;}el.style.display='flex';const info=PWINFO[pwStrength(p)];$('pwFill').style.width=info.w;$('pwFill').style.background=info.c;$('pwLabel').textContent=info.l;$('pwLabel').style.color=info.c;}
