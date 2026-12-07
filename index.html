@@ -587,7 +587,7 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
       <button class="navi" id="mistakesBtn"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg>Review mistakes</button>
     </nav>
     <div class="grow"></div>
-    <div class="userbar"><span class="avatar">J</span><span class="un" id="userName">Guest<small>Signed in</small></span></div>
+    <div class="userbar"><span class="avatar">J</span><span class="un" id="userName">Guest</span></div>
     <nav class="nav">
       <button class="navi" id="themeBtn"><svg viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Theme</button>
       <button class="navi" id="logoutBtn"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Sign out</button>
@@ -689,12 +689,12 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
         </div>
 
         <div class="subview" data-view="resources">
-        <h2 class="sectitle" id="s2resh"><span>Resources</span><span class="muted" style="font-size:12.5px;font-weight:600">Essay themes &amp; evidence</span></h2>
+        <h2 class="sectitle" id="s2resh"><span>Resources</span></h2>
         <div id="s2res"></div>
         </div>
 
         <div class="subview hidden" data-view="practice">
-        <h2 class="sectitle" id="s2prac"><span>Practice</span><span class="muted" style="font-size:12.5px;font-weight:600">Timed · no spell-check</span></h2>
+        <h2 class="sectitle" id="s2prac"><span>Practice</span></h2>
         <div class="panelbox essaybox">
           <div class="essayhd">
             <div class="seg" id="taskSeg" role="group" aria-label="Task"><button data-task="A" class="on">Task A</button><button data-task="B">Task B</button></div>
@@ -725,7 +725,7 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
           <div class="art" aria-hidden="true"><span class="bigicon"><svg viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></span></div>
         </div>
         <div class="subview" data-view="resources">
-        <h2 class="sectitle" id="s3resh"><span>Resources</span><span class="muted" style="font-size:12.5px;font-weight:600">Notes &amp; practice per topic</span></h2>
+        <h2 class="sectitle" id="s3resh"><span>Resources</span></h2>
 
         <div class="panelbox subj">
           <h3 class="subjhd"><span class="c ic-chem"><svg viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></span>Chemistry</h3>
@@ -794,15 +794,15 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
         </div>
 
         <div class="subview" data-view="guide">
-          <h2 class="sectitle" id="casperguide"><span>Guide</span><span class="muted" style="font-size:12.5px;font-weight:600">Format, tenets &amp; strategy</span></h2>
+          <h2 class="sectitle" id="casperguide"><span>Guide</span></h2>
           <div class="cgrid">
             <div class="cbox">
-              <h3>The format (2026)</h3>
+              <h3>The format</h3>
               <ul class="cfacts">
-                <li><b>65–85 min</b> total (down from 90–110)</li>
+                <li><b>65–85 min</b> total</li>
                 <li><b>11 scenarios</b> — 4 video-response, 7 typed-response</li>
                 <li><b>2 questions</b> per scenario, <b>scored individually</b></li>
-                <li><b>3.5 min</b> per typed scenario (≈30s framing + 90s/question)</li>
+                <li><b>3.5 min</b> per typed scenario</li>
                 <li><b>Skipping a question is costly</b> — each one has its own mark</li>
               </ul>
             </div>
@@ -824,7 +824,7 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
         </div>
 
         <div class="subview hidden" data-view="practice">
-          <h2 class="sectitle" id="casperprac"><span>Practice</span><span class="muted" style="font-size:12.5px;font-weight:600">Timed · marked · with a model answer</span></h2>
+          <h2 class="sectitle" id="casperprac"><span>Practice</span></h2>
           <div id="casperMount"></div>
         </div>
       </section>
@@ -840,8 +840,8 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
 <div id="examModal" class="modal hidden">
   <div class="modalcard">
     <h3>Your exam dates</h3>
-    <div class="field"><label for="examS13">Section 1 &amp; 3 (same day)</label><input id="examS13" type="date"></div>
-    <div class="field"><label for="examS2">Section 2 — Written (separate day)</label><input id="examS2" type="date"></div>
+    <div class="field"><label for="examS13">Section 1 &amp; 3</label><input id="examS13" type="date"></div>
+    <div class="field"><label for="examS2">Section 2</label><input id="examS2" type="date"></div>
     <div class="modalbtns"><button class="btnk ghost sm" id="examCancel" type="button">Cancel</button><button class="btnk sm" id="examSaveBtn" type="button">Save</button></div>
   </div>
 </div>
@@ -1590,7 +1590,7 @@ $('clearHl').addEventListener('click',()=>{$('stim').querySelectorAll('mark').fo
 
 /* ---------------- login / accounts ---------------- */
 let authMode='login';
-function updateUser(){const acc=accounts()[currentUser];const disp=(acc&&acc.name)||(currentUser?currentUser.charAt(0).toUpperCase()+currentUser.slice(1):'Guest');document.querySelectorAll('.avatar').forEach(a=>{a.textContent=(disp||'?').charAt(0).toUpperCase();a.title=disp;});const nm=$('userName');if(nm)nm.innerHTML=esc(disp)+'<small>Signed in</small>';renderExamChip();}
+function updateUser(){const acc=accounts()[currentUser];const disp=(acc&&acc.name)||(currentUser?currentUser.charAt(0).toUpperCase()+currentUser.slice(1):'Guest');document.querySelectorAll('.avatar').forEach(a=>{a.textContent=(disp||'?').charAt(0).toUpperCase();a.title=disp;});const nm=$('userName');if(nm)nm.innerHTML=esc(disp)+'';renderExamChip();}
 function showAuth(){$('auth').classList.remove('hidden');$('home').classList.add('hidden');$('exam').classList.add('hidden');$('summary').classList.add('hidden');$('authErr').textContent='';setTimeout(()=>{try{$('authUser').focus()}catch(e){}},30);}
 function hideAuth(){$('auth').classList.add('hidden');$('home').classList.remove('hidden');}
 function bindToggle(){const t=$('authToggle');if(t)t.onclick=()=>setAuthMode(authMode==='login'?'signup':'login');}
