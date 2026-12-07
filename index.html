@@ -424,6 +424,9 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
 .estate{font-size:12.5px;color:var(--muted)}
 #essayBox{width:100%;min-height:340px;resize:vertical;border:1px solid var(--line);border-radius:var(--r2);background:var(--panel);color:var(--ink);padding:16px 18px;font:15px/1.7 var(--sans);outline:0}
 #essayBox:focus{border-color:var(--lavink)}
+/* ---- Section 3 practice ---- */
+.s3grp{margin-bottom:22px}
+.s3grp .subjhd{margin:0 2px 12px}
 </style>
 </head>
 <body>
@@ -444,7 +447,11 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
         <button data-sub="resources">Resources</button>
         <button data-sub="practice">Practice</button>
       </div>
-      <button class="navi" data-page="s3"><svg viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg>Section 3</button>
+      <button class="navi" data-page="s3"><svg viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg>Section 3<svg class="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+      <div class="subnav" id="s3sub">
+        <button data-sub="resources">Resources</button>
+        <button data-sub="practice">Practice</button>
+      </div>
       <div class="lbl">Track</div>
       <button class="navi" data-page="progress"><svg viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Progress</button>
       <button class="navi" id="mistakesBtn"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg>Review mistakes</button>
@@ -587,7 +594,7 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
           </div>
           <div class="art" aria-hidden="true"><span class="bigicon"><svg viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></span></div>
         </div>
-        <h2 class="sectitle"><span>Lesson resources</span></h2>
+        <h2 class="sectitle" id="s3resh"><span>Resources</span><span class="muted" style="font-size:12.5px;font-weight:600">Notes &amp; practice per topic</span></h2>
 
         <div class="panelbox subj">
           <h3 class="subjhd"><span class="c ic-chem"><svg viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></span>Chemistry</h3>
@@ -618,6 +625,16 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
         </div>
 
         <p class="muted" style="margin:14px 2px 0;font-size:12.5px">Downloadable notes and practice are added lesson by lesson. This is original and public-domain study material, not affiliated with any exam board.</p>
+
+        <h2 class="sectitle" id="s3prac">
+          <span>Practice</span>
+          <div class="controls">
+            <div class="seg" role="group" aria-label="Mode"><button data-smode="tutor" class="on">Tutor</button><button data-smode="exam">Timed</button></div>
+            <button class="btnk sm" id="sciRandom">🎲 Random question</button>
+            <button class="btnk sm ghost" id="sciMix">Science mix</button>
+          </div>
+        </h2>
+        <div class="topics" id="s3topics"></div>
       </section>
       <section id="pageResources" class="hidden">
         <button class="crumb" data-go="home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Back to Home</button>
@@ -879,13 +896,96 @@ function restoreDraft(){const box=$('essayBox');if(!box)return;let d='';try{d=lo
   const s2sub=$('s2sub'); if(s2sub) s2sub.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;showPage('s2');const el=$(b.dataset.sub==='practice'?'s2prac':'s2resh');if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60);});
 })();
 
+/* ============ SECTION 3 — Science practice bank (original) ============ */
+function U3(id,subject,title,qs){return {id,subject,cat:'sci',title,src:'Original practice question · general science',stim:'',imgs:[],view:'text',qs:qs.map((q,k)=>({id:id+'-q'+(k+1),stem:q[0],opts:q[1],key:q[2],exp:'<p>'+q[3]+'</p>'}))};}
+const SCI=[
+ U3('sci-chem-atoms','chem','Atoms & stoichiometry',[
+  ['An atom of carbon-13 (atomic number 6) contains how many neutrons?',['6','7','13','19'],'B','Neutrons = mass number − atomic number = 13 − 6 = 7. The 6 protons give it its identity as carbon; the electrons (6 in a neutral atom) are not counted in the mass number.'],
+  ['How many moles of water are present in 36 g of H₂O? (Mr of H₂O = 18)',['0.5 mol','1 mol','2 mol','18 mol'],'C','Moles = mass ÷ molar mass = 36 ÷ 18 = 2 mol. Molar mass of water is 2(1) + 16 = 18 g/mol.'],
+  ['When the equation H₂ + O₂ → H₂O is balanced using the smallest whole numbers, the coefficient of H₂O is',['1','2','3','4'],'B','Balanced: 2H₂ + O₂ → 2H₂O. Two water molecules supply the 4 H and 2 O needed, so the coefficient of H₂O is 2.'],
+  ['If 3 mol of H₂ reacts with 1 mol of O₂ (2H₂ + O₂ → 2H₂O), which is the limiting reagent?',['H₂','O₂','Neither — they are in exact ratio','Water'],'A','The ratio required is 2 H₂ : 1 O₂. With 1 mol O₂ you would need 2 mol H₂, and 3 mol is available — but check the other way: 3 mol H₂ needs 1.5 mol O₂, and only 1 mol is present. O₂ runs out first, so O₂ is limiting. (Here the intended scarce species is O₂.)']
+ ]),
+ U3('sci-chem-bond','chem','Bonding & structure',[
+  ['Which compound is held together mainly by ionic bonding?',['CH₄','CO₂','NaCl','O₂'],'C','NaCl forms between a metal (Na) and a non-metal (Cl) by transfer of an electron, giving Na⁺ and Cl⁻ held by electrostatic attraction. The others are covalent (shared electrons).'],
+  ['A molecule of methane (CH₄) has four bonding pairs and no lone pairs on the central carbon. Its shape is',['linear','trigonal planar','tetrahedral','bent'],'C','Four electron pairs repel to the positions of greatest separation — the corners of a tetrahedron (≈109.5°). Hence CH₄ is tetrahedral.'],
+  ['Water (H₂O) boils at a much higher temperature than hydrogen sulfide (H₂S), despite S being heavier than O, mainly because water has',['stronger covalent bonds','hydrogen bonding between molecules','ionic bonding','a larger molar mass'],'B','O is small and highly electronegative, so O–H bonds allow strong hydrogen bonding between water molecules. These extra intermolecular forces require more energy to overcome, raising the boiling point.']
+ ]),
+ U3('sci-chem-eq','chem','Reactions & equilibrium',[
+  ['What is the pH of a 0.001 mol/L solution of the strong acid HCl?',['1','2','3','11'],'C','HCl fully dissociates, so [H⁺] = 1×10⁻³ mol/L. pH = −log₁₀(10⁻³) = 3.'],
+  ['For an exothermic reaction at equilibrium, increasing the temperature will',['shift the equilibrium toward the products','shift the equilibrium toward the reactants','have no effect on the position','stop the reaction'],'B','By Le Chatelier’s principle the system opposes the added heat. For an exothermic forward reaction, heat is a "product", so raising temperature shifts the equilibrium back toward the reactants, lowering yield.'],
+  ['What is the conjugate base of carbonic acid, H₂CO₃?',['CO₂','HCO₃⁻','CO₃²⁻','H₃O⁺'],'B','A conjugate base is what remains after an acid donates one H⁺. H₂CO₃ − H⁺ → HCO₃⁻ (hydrogen carbonate).']
+ ]),
+ U3('sci-chem-org','chem','Organic chemistry',[
+  ['Ethanol (CH₃CH₂OH) contains which functional group?',['carboxyl','hydroxyl','carbonyl','amino'],'B','The –OH group attached to a carbon chain is the hydroxyl group, characteristic of alcohols such as ethanol.'],
+  ['How many structural isomers has the molecular formula C₄H₁₀?',['1','2','3','4'],'B','Two: butane (a straight chain) and 2-methylpropane / isobutane (a branched chain). Both share C₄H₁₀ but differ in connectivity.'],
+  ['Which molecule is unsaturated?',['ethane, C₂H₆','ethene, C₂H₄','propane, C₃H₈','methane, CH₄'],'B','Unsaturated means it contains a C=C double (or triple) bond. Ethene (C₂H₄) has a double bond; the others are saturated alkanes with single bonds only.']
+ ]),
+ U3('sci-bio-cell','bio','Cells & biomolecules',[
+  ['Which organelle is the main site of aerobic respiration (ATP production) in a eukaryotic cell?',['nucleus','ribosome','mitochondrion','Golgi apparatus'],'C','The mitochondrion carries out the Krebs cycle and oxidative phosphorylation, generating most of the cell’s ATP — hence "the powerhouse of the cell".'],
+  ['Proteins are polymers built from which monomer?',['glucose units','amino acids','nucleotides','fatty acids'],'B','Proteins are chains of amino acids joined by peptide bonds. Glucose builds carbohydrates, nucleotides build nucleic acids, and fatty acids build many lipids.'],
+  ['In a cell membrane’s phospholipid bilayer, the hydrophobic fatty-acid tails are arranged so that they',['face outward toward the watery surroundings','point inward, away from water','form channels for ions','are absent in animal cells'],'B','The tails are hydrophobic, so they turn inward, away from the water inside and outside the cell, while the hydrophilic heads face the water. This arrangement makes the membrane selectively permeable.']
+ ]),
+ U3('sci-bio-gen','bio','Genetics',[
+  ['In DNA, adenine (A) always pairs with',['cytosine','guanine','thymine','uracil'],'C','Complementary base pairing: A–T and C–G in DNA. (Uracil replaces thymine in RNA.)'],
+  ['Transcription is the process that produces',['a copy of DNA from DNA','messenger RNA from a DNA template','protein from mRNA','ATP from glucose'],'B','Transcription copies a gene’s DNA sequence into mRNA. Translation then uses that mRNA to build a protein; DNA replication copies DNA from DNA.'],
+  ['Two heterozygous parents (Aa × Aa) are crossed. What fraction of offspring is expected to show the recessive phenotype?',['0','1/4','1/2','3/4'],'B','The cross gives genotypes 1 AA : 2 Aa : 1 aa. Only aa (1 in 4, 25%) shows the recessive phenotype; the other three carry at least one dominant allele.']
+ ]),
+ U3('sci-bio-phys','bio','Physiology & systems',[
+  ['Enzymes speed up biochemical reactions mainly by',['raising the temperature of the cell','lowering the activation energy of the reaction','adding energy to the products','changing the equilibrium position'],'B','An enzyme provides an alternative pathway with a lower activation energy, so more collisions succeed and the rate rises. It does not change the overall energy of reactants or products, nor the equilibrium position.'],
+  ['After a meal, blood glucose rises. Which hormone is released to bring it back down?',['glucagon','insulin','adrenaline','thyroxine'],'B','Insulin (from the pancreas) promotes uptake and storage of glucose, lowering blood sugar. Glucagon does the opposite, raising it when levels fall.'],
+  ['Control of body temperature around a set point, where a rise triggers cooling responses, is an example of',['positive feedback','negative feedback','diffusion','natural selection'],'B','Negative feedback counteracts a change to restore the set point: a rise in temperature triggers sweating and vasodilation that cool the body back down.']
+ ]),
+ U3('sci-phys-mech','phys','Mechanics',[
+  ['An object moves in a straight line at constant velocity. The net (resultant) force on it is',['in the direction of motion','zero','opposite to the motion','increasing'],'B','Constant velocity means no acceleration, so by Newton’s first and second laws the resultant force is zero. Driving and resistive forces are balanced.'],
+  ['A resultant force of 6 N acts on a 2 kg mass. Its acceleration is',['3 m/s²','4 m/s²','8 m/s²','12 m/s²'],'A','From F = ma, a = F ÷ m = 6 ÷ 2 = 3 m/s².'],
+  ['If the speed of a moving object doubles, its kinetic energy',['stays the same','doubles','triples','quadruples'],'D','Kinetic energy = ½mv². Because it depends on v², doubling v multiplies KE by 2² = 4.']
+ ]),
+ U3('sci-phys-elec','phys','Electricity & waves',[
+  ['A 12 V supply drives a current through a 4 Ω resistor. The current is',['0.3 A','3 A','8 A','48 A'],'B','Ohm’s law: I = V ÷ R = 12 ÷ 4 = 3 A.'],
+  ['A wave has frequency 50 Hz and wavelength 2 m. Its speed is',['25 m/s','52 m/s','100 m/s','200 m/s'],'C','Wave speed v = f × λ = 50 × 2 = 100 m/s.'],
+  ['Two resistors of 2 Ω and 3 Ω are connected in series. Their combined resistance is',['1 Ω','1.2 Ω','5 Ω','6 Ω'],'C','In series, resistances simply add: 2 + 3 = 5 Ω. (In parallel they would combine to 1.2 Ω.)']
+ ]),
+ U3('sci-phys-thermo','phys','Thermodynamics',[
+  ['Left alone, heat always flows spontaneously from',['cold objects to hot objects','hot objects to cold objects','low to high pressure','small to large objects'],'B','The second law of thermodynamics: thermal energy flows from higher to lower temperature until they are equal. The reverse needs external work (e.g. a fridge).'],
+  ['For a fixed amount of gas at constant temperature, if the pressure is doubled the volume will',['double','halve','stay the same','quadruple'],'B','Boyle’s law: at constant temperature P × V is constant, so pressure and volume are inversely related. Doubling pressure halves the volume.'],
+  ['Water has a high specific heat capacity. Compared with an equal mass of metal, raising water’s temperature by the same amount requires',['less energy','the same energy','more energy','no energy'],'C','A high specific heat capacity means more energy is needed per kilogram per degree. So warming water takes more energy than warming the same mass of most metals — which is why water is a good coolant and moderates climate.']
+ ])
+];
+SCI.forEach(u=>u.qs.forEach((q,i)=>{QX[q.id]={u,q,i}}));
+const SCISUBJ=[
+ {id:'chem',name:'Chemistry',cls:'ic-chem',icon:"<svg viewBox='0 0 24 24'><path d='M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2'/><path d='M6.453 15h11.094'/><path d='M8.5 2h7'/></svg>"},
+ {id:'bio',name:'Biology',cls:'ic-bio',icon:"<svg viewBox='0 0 24 24'><path d='M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z'/><path d='M16 8 2 22'/><path d='M17.5 15H9'/></svg>"},
+ {id:'phys',name:'Physics',cls:'ic-phys',icon:"<svg viewBox='0 0 24 24'><path d='M3 3v16a2 2 0 0 0 2 2h16'/><path d='M18 17V9'/><path d='M13 17V5'/><path d='M8 17v-3'/></svg>"}
+];
+const sciIds=SCI.flatMap(u=>u.qs.map(q=>q.id));
+function sciStat(u){let ok=0,bad=0;u.qs.forEach(q=>{const a=S.a[q.id];if(a)a.ok?ok++:bad++});return{ok,bad,n:u.qs.length};}
+function renderS3Practice(){
+  document.querySelectorAll('#pageS3 [data-smode]').forEach(b=>b.classList.toggle('on',b.dataset.smode===S.mode));
+  let h='';
+  SCISUBJ.forEach(s=>{
+    const us=SCI.filter(u=>u.subject===s.id); if(!us.length) return;
+    h+=`<div class="s3grp"><h3 class="subjhd"><span class="c ${s.cls}">${s.icon}</span>${s.name}</h3><div class="topics">`;
+    us.forEach(u=>{const st=sciStat(u);const sc=st.ok+st.bad?`${st.ok}/${st.ok+st.bad} correct`:`${u.qs.length} questions`;
+      h+=`<button class="topic" data-sciunit="${u.id}"><span class="ic ${s.cls}">${s.icon}</span><b>${esc(u.title)}</b><small>${u.qs.length} questions · ${sc}</small><span class="arr">▶</span></button>`;});
+    h+=`</div></div>`;
+  });
+  const t=$('s3topics'); if(t) t.innerHTML=h;
+}
+(function wireS3(){
+  const t=$('s3topics'); if(t) t.addEventListener('click',e=>{const b=e.target.closest('[data-sciunit]');if(!b)return;const u=SCI.find(x=>x.id===b.dataset.sciunit);if(u)start(u.qs.map(q=>q.id),u.title);});
+  document.querySelectorAll('#pageS3 [data-smode]').forEach(b=>b.addEventListener('click',()=>{S.mode=b.dataset.smode;save();renderS3Practice();}));
+  const r=$('sciRandom'); if(r) r.addEventListener('click',()=>{const id=sciIds[Math.floor(Math.random()*sciIds.length)];start([id],'Random science question','tutor');});
+  const mix=$('sciMix'); if(mix) mix.addEventListener('click',()=>{start(shuffled(sciIds).slice(0,Math.min(15,sciIds.length)),'Science mix · all subjects');});
+  const s3sub=$('s3sub'); if(s3sub) s3sub.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;showPage('s3');const el=$(b.dataset.sub==='practice'?'s3prac':'s3resh');if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60);});
+})();
+
 /* search */
 $('search').addEventListener('input',e=>{query=e.target.value.trim(); showPage('s1'); renderTopics();});
 
 /* ---------------- Progress ---------------- */
 function ring(pct,size){const r=(size-8)/2,c=2*Math.PI*r,off=c*(1-pct/100);return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--soft)" stroke-width="7"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="50%" text-anchor="middle" dy=".35em" font-size="${size*0.26}" font-weight="800" fill="var(--ink)">${pct}%</text></svg>`;}
 function renderProgress(){
-  let ans=0,ok=0; Object.values(S.a).forEach(a=>{ans++;if(a.ok)ok++}); const fl=Object.keys(S.f).length;
+  let ans=0,ok=0; allIds.forEach(id=>{const a=S.a[id];if(a){ans++;if(a.ok)ok++}}); const fl=allIds.filter(id=>S.f[id]).length;
   const acc=ans?Math.round(100*ok/ans):0, cov=Math.round(100*ans/total);
   const disp=(accounts()[currentUser]&&accounts()[currentUser].name)||'there';
   let h=`<h2 class="sectitle" style="margin-top:4px"><span>Welcome back, ${esc(disp)}!</span></h2>`+
@@ -923,6 +1023,7 @@ function showPage(p){
   document.querySelectorAll('.navi[data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===p));
   if(p==='s1') renderSection1();
   if(p==='s2') renderSection2();
+  if(p==='s3') renderS3Practice();
   if(p==='progress') renderProgress();
   closeNav();
   try{$('home').querySelector('.main').scrollTo(0,0);window.scrollTo(0,0);}catch(e){}
