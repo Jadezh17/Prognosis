@@ -765,11 +765,16 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
           <span>Practice</span>
           <div class="controls">
             <div class="seg" role="group" aria-label="Mode"><button data-smode="tutor" class="on">Tutor</button><button data-smode="exam">Timed</button></div>
-            <button class="btnk sm" id="sciRandom">🎲 Random question</button>
-            <button class="btnk sm ghost" id="sciMix">Science mix</button>
           </div>
         </h2>
         <div class="topics" id="s3topics"></div>
+        <div class="timedbar">
+          <span class="tlabel">⏱ Timed set</span>
+          <button class="fpill" data-s3timed="5">5 min</button>
+          <button class="fpill" data-s3timed="15">15 min</button>
+          <button class="fpill" data-s3timed="30">30 min</button>
+          <button class="fpill" data-s3timed="custom">Custom…</button>
+        </div>
         </div>
       </section>
       <section id="pageResources" class="hidden">
@@ -1185,11 +1190,24 @@ function renderS3Practice(){
   });
   const t=$('s3topics'); if(t) t.innerHTML=h;
 }
+/* Section 3 timed set: GAMSAT pace is 75 questions in 150 min = 2 min per question.
+   Fill the time with whole random question groups; top up with the first questions of one more group. */
+const S3PACE=2;
+function startS3Timed(mins){
+  let left=Math.max(1,Math.floor(mins/S3PACE)); const ids=[];
+  const fresh=u=>u.qs.some(q=>!S.a[q.id]);
+  let pool=[...shuffled(SCI.filter(fresh)),...shuffled(SCI.filter(u=>!fresh(u)))];
+  while(left>0&&pool.length){
+    let k=pool.findIndex(u=>u.qs.length<=left); if(k<0) k=0;
+    const u=pool.splice(k,1)[0], take=u.qs.slice(0,Math.min(left,u.qs.length));
+    take.forEach(q=>{ids.push(q.id);delete S.a[q.id];}); left-=take.length;
+  }
+  save(); start(ids,`Section 3 timed · ${mins} min · ${ids.length} questions`,'exam'); X.limit=mins*60; tick();
+}
 (function wireS3(){
   const t=$('s3topics'); if(t) t.addEventListener('click',e=>{const b=e.target.closest('[data-scisubj]');if(!b)return;const s=SCISUBJ.find(x=>x.id===b.dataset.scisubj);const ids=SCI.filter(u=>u.subject===b.dataset.scisubj).flatMap(u=>u.qs.map(q=>q.id));if(ids.length)start(ids,s?s.name:'Science');});
   document.querySelectorAll('#pageS3 [data-smode]').forEach(b=>b.addEventListener('click',()=>{S.mode=b.dataset.smode;save();renderS3Practice();}));
-  const r=$('sciRandom'); if(r) r.addEventListener('click',()=>{const id=sciIds[Math.floor(Math.random()*sciIds.length)];start([id],'Random science question','tutor');});
-  const mix=$('sciMix'); if(mix) mix.addEventListener('click',()=>{start(shuffled(sciIds).slice(0,Math.min(15,sciIds.length)),'Science mix · all subjects');});
+  document.querySelectorAll('[data-s3timed]').forEach(b=>b.addEventListener('click',()=>{let m=b.dataset.s3timed;if(m==='custom'){const v=prompt('Minutes for the timed set?','20');if(!v)return;m=parseInt(v,10);if(!m||m<1)return;}else m=parseInt(m,10);startS3Timed(m);}));
   const s3sub=$('s3sub'); if(s3sub) s3sub.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;showPage('s3');setSub('s3',b.dataset.sub);});
 })();
 
@@ -1455,7 +1473,9 @@ function start(ids,title,modeOverride,defView){
   clearInterval(timerH); timerH=setInterval(tick,1000); tick();
   show();
 }
-function tick(){if(!X)return;const s=Math.floor((Date.now()-X.t0)/1000);$('eTimer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function tick(){if(!X)return;let s=Math.floor((Date.now()-X.t0)/1000);const el=$('eTimer');
+  if(X.limit){s=Math.max(0,X.limit-s);el.style.color=s<=0?'#dc2626':s<=60?'#d97706':'';if(s<=0&&!X.ended){el.textContent='00:00';end();return;}} else el.style.color='';
+  el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function revealed(id){return !!S.a[id] && (X.mode==='tutor'||X.ended)}
 function strip(){
   let h='',prevU=null;
