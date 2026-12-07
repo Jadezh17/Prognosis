@@ -344,6 +344,27 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
 .pwmeter span{font-size:12px;font-weight:700;min-width:52px;text-align:right}
 .remember{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:12px;cursor:pointer;user-select:none}
 .remember input{width:16px;height:16px;accent-color:var(--lavink);cursor:pointer;margin:0}
+/* ===== colorful icon tiles ===== */
+.topic .ic,.caticon,.seccard .ic,.subjhd .c,.lesson .play.doc,.ptile .tic,.pbar .lab .ico .c,.soon .ic{background:color-mix(in srgb,var(--ic,var(--lavink)) 15%,var(--panel))}
+.topic .ic svg,.caticon svg,.seccard .ic svg,.subjhd .c svg,.lesson .play.doc svg,.ptile .tic svg,.pbar .lab .ico .c svg,.soon .ic svg{stroke:var(--ic,var(--lavink));fill:none}
+.ic-poem{--ic:#7c3aed}.ic-fiction{--ic:#db2777}.ic-nonfic{--ic:#2563eb}.ic-proverb{--ic:#d97706}.ic-argue{--ic:#0d9488}.ic-data{--ic:#16a34a}.ic-review{--ic:#dc2626}
+.ic-sci{--ic:#16a34a}.ic-write{--ic:#db2777}.ic-hum{--ic:#7c3aed}
+.ic-bio{--ic:#16a34a}.ic-chem{--ic:#2563eb}.ic-phys{--ic:#7c3aed}.ic-math{--ic:#d97706}
+.ic-blue{--ic:#2563eb}.ic-green{--ic:#16a34a}.ic-amber{--ic:#d97706}
+/* timed set bar */
+.timedbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:18px}
+.tlabel{font-weight:700;font-size:13.5px;margin-right:2px}
+/* exam countdown chip + modal */
+.examchip{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;color:var(--ink);box-shadow:var(--shadow);white-space:nowrap}
+.examchip:hover{background:var(--soft)}
+@media(max-width:620px){.examchip span{display:none}}
+.modal{position:fixed;inset:0;z-index:72;background:rgba(10,10,14,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal.hidden{display:none}
+.modalcard{background:var(--panel);border-radius:22px;box-shadow:var(--shadow2);padding:26px;width:100%;max-width:380px}
+.modalcard h3{font-size:19px;font-weight:800;margin-bottom:4px}
+.msub{color:var(--muted);font-size:13px;margin-bottom:18px}
+.modalcard .field input[type=date]{width:100%;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:11px 14px;font-size:14.5px;color:var(--ink);outline:0}
+.modalbtns{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
 .userbar{display:flex;align-items:center;gap:10px;padding:8px 12px;margin-bottom:4px}
 .userbar .avatar{width:34px;height:34px;font-size:13px}
 .userbar .un{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -382,13 +403,13 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
       <div class="lbl">Sections</div>
       <button class="navi" data-page="s1"><svg viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Section 1<svg class="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
       <div class="subnav" id="s1sub">
-        <button data-sub="top">Overview</button>
         <button data-sub="topics">Topics</button>
       </div>
       <button class="navi" data-page="s2"><svg viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>Section 2</button>
       <button class="navi" data-page="s3"><svg viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg>Section 3</button>
       <div class="lbl">Track</div>
       <button class="navi" data-page="progress"><svg viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Progress</button>
+      <button class="navi" id="mistakesBtn"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg>Review mistakes</button>
       <button class="navi" data-page="resources"><svg viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg>Resources</button>
     </nav>
     <div class="grow"></div>
@@ -405,6 +426,7 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
       <button class="iconbtn menu-btn" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
       <div class="search"><svg viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input id="search" type="search" placeholder="Search questions, topics…" autocomplete="off"></div>
       <span class="sp"></span>
+      <button class="examchip" id="examChip" type="button" title="Set your exam dates">🎯 <span id="examChipText">Set exam date</span></button>
       <div class="avatar">J</div>
     </div>
     <div class="content">
@@ -426,21 +448,21 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
         <div class="secgrid">
           <button class="seccard" data-go="s1">
             <span class="tag">Section 1</span>
-            <span class="ic"><svg viewBox="0 0 24 24"><path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></svg></span>
+            <span class="ic ic-hum"><svg viewBox="0 0 24 24"><path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></svg></span>
             <h3>Reasoning in Humanities &amp; Social Sciences</h3>
             <p>Analyse, reason and interpret poems, prose, cartoons, proverbs and data.</p>
             <span class="go">Explore Section →</span>
           </button>
           <button class="seccard dis" data-soon="Written Communication">
             <span class="tag">Section 2</span>
-            <span class="ic"><svg viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span>
+            <span class="ic ic-write"><svg viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span>
             <h3>Written Communication</h3>
             <p>Craft clear, structured and persuasive responses to a theme. Coming soon.</p>
             <span class="go">Coming soon</span>
           </button>
           <button class="seccard dis" data-soon="Reasoning in Biological &amp; Physical Sciences">
             <span class="tag">Section 3</span>
-            <span class="ic"><svg viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></span>
+            <span class="ic ic-sci"><svg viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></span>
             <h3>Reasoning in Biological &amp; Physical Sciences</h3>
             <p>Apply scientific knowledge and problem-solving skills. Coming soon.</p>
             <span class="go">Coming soon</span>
@@ -467,17 +489,24 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
           <h2>Choose a topic</h2>
           <div class="controls">
             <div class="seg" role="group" aria-label="Mode"><button data-mode="tutor" class="on">Tutor</button><button data-mode="exam">Timed</button></div>
-            <button class="btnk sm" id="randomBtn">🎲 Random start</button>
+            <button class="btnk sm" id="randomOne">🎲 Random question</button>
+            <button class="btnk sm ghost" id="randomMix">Random mix</button>
           </div>
         </div>
         <div class="topics" id="topics"></div>
-        <p class="muted" style="margin:16px 2px 0;font-size:13px">Pick a topic to practise all its questions, or hit <b>Random start</b> for a 20-question mix across every topic. Switch between <b>Tutor</b> (answers shown as you go) and <b>Timed</b> mode above.</p>
+        <div class="timedbar">
+          <span class="tlabel">⏱ Timed set</span>
+          <button class="fpill" data-timed="5">5 min</button>
+          <button class="fpill" data-timed="15">15 min</button>
+          <button class="fpill" data-timed="30">30 min</button>
+          <button class="fpill" data-timed="custom">Custom…</button>
+        </div>
       </section>
 
       <!-- SECTION 2 / 3 placeholders -->
       <section id="pageS2" class="hidden">
         <button class="crumb" data-go="home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Back to Home</button>
-        <div class="card soon"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span><h2>Written Communication</h2><p>Section 2 practice is coming soon. For now, Section 1 has 100+ original reasoning questions to work through.</p></div>
+        <div class="card soon"><span class="ic ic-write"><svg viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span><h2>Written Communication</h2><p>Section 2 practice is coming soon. For now, Section 1 has 100+ original reasoning questions to work through.</p></div>
       </section>
       <section id="pageS3" class="hidden">
         <button class="crumb" data-go="home"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg> Back to Home</button>
@@ -493,7 +522,7 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
         <h2 class="sectitle"><span>Lesson resources</span></h2>
 
         <div class="panelbox subj">
-          <h3 class="subjhd"><span class="c"><svg viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></span>Chemistry</h3>
+          <h3 class="subjhd"><span class="c ic-chem"><svg viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></span>Chemistry</h3>
           <div class="lesson"><span class="ltx"><b>Lesson 1 — Atoms &amp; Stoichiometry</b><small>Atomic structure &amp; isotopes · electron configuration · the mole &amp; molar mass · empirical &amp; molecular formulas · balancing equations · limiting reagents &amp; percentage yield</small></span><span class="reslinks"><a class="btnk ghost sm watch" href="resources/Lesson1_Notes_Atoms_Stoichiometry.pdf" target="_blank" rel="noopener">Notes PDF</a><a class="btnk ghost sm watch" href="resources/Lesson1_Practice_MCQ_Atoms_Stoichiometry.pdf" target="_blank" rel="noopener">Practice MCQs</a></span></div>
           <div class="lesson"><span class="ltx"><b>Lesson 2 — Bonding &amp; structure</b><small>Ionic, covalent &amp; metallic bonding · intermolecular forces · shapes of molecules · properties of materials</small></span><span class="soonlbl">Notes coming soon</span></div>
           <div class="lesson"><span class="ltx"><b>Lesson 3 — Reactions &amp; equilibrium</b><small>Acids, bases &amp; pH · redox &amp; electrochemistry · reaction rates · equilibrium &amp; Le Chatelier's principle</small></span><span class="soonlbl">Notes coming soon</span></div>
@@ -501,21 +530,21 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
         </div>
 
         <div class="panelbox subj">
-          <h3 class="subjhd"><span class="c"><svg viewBox="0 0 24 24"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></svg></span>Biology</h3>
+          <h3 class="subjhd"><span class="c ic-bio"><svg viewBox="0 0 24 24"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></svg></span>Biology</h3>
           <div class="lesson"><span class="ltx"><b>Cells &amp; biomolecules</b><small>Cell structure &amp; organelles · membranes &amp; transport · carbohydrates, lipids, proteins &amp; nucleic acids</small></span><span class="soonlbl">Notes coming soon</span></div>
           <div class="lesson"><span class="ltx"><b>Genetics &amp; molecular biology</b><small>DNA structure &amp; replication · transcription &amp; translation · inheritance &amp; mutation</small></span><span class="soonlbl">Notes coming soon</span></div>
           <div class="lesson"><span class="ltx"><b>Physiology &amp; systems</b><small>Enzymes &amp; metabolism · homeostasis · major organ systems</small></span><span class="soonlbl">Notes coming soon</span></div>
         </div>
 
         <div class="panelbox subj">
-          <h3 class="subjhd"><span class="c"><svg viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>Physics</h3>
+          <h3 class="subjhd"><span class="c ic-phys"><svg viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>Physics</h3>
           <div class="lesson"><span class="ltx"><b>Mechanics</b><small>Kinematics &amp; motion graphs · forces &amp; Newton's laws · work, energy &amp; power · momentum</small></span><span class="soonlbl">Notes coming soon</span></div>
           <div class="lesson"><span class="ltx"><b>Electricity &amp; waves</b><small>Circuits &amp; Ohm's law · fields · waves, sound &amp; light</small></span><span class="soonlbl">Notes coming soon</span></div>
           <div class="lesson"><span class="ltx"><b>Thermodynamics</b><small>Heat, temperature &amp; energy transfer · gas laws</small></span><span class="soonlbl">Notes coming soon</span></div>
         </div>
 
         <div class="panelbox subj">
-          <h3 class="subjhd"><span class="c"><svg viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>Maths &amp; reasoning</h3>
+          <h3 class="subjhd"><span class="c ic-math"><svg viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>Maths &amp; reasoning</h3>
           <div class="lesson"><span class="ltx"><b>Functions &amp; graphs</b><small>Linear, quadratic, exponential &amp; log functions · interpreting and transforming graphs</small></span><span class="soonlbl">Notes coming soon</span></div>
           <div class="lesson"><span class="ltx"><b>Data &amp; probability</b><small>Rates, ratios &amp; units · reading tables &amp; charts · basic statistics &amp; probability</small></span><span class="soonlbl">Notes coming soon</span></div>
         </div>
@@ -524,13 +553,24 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
       </section>
       <section id="pageResources" class="hidden">
         <button class="crumb" data-go="home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Back to Home</button>
-        <div class="card soon"><span class="ic"><svg viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg></span><h2>Resources</h2><p>How this bank works: every passage is original or public-domain, with per-option explanations. Use Tutor mode to learn, Timed mode to test yourself, and tap a “quoted” phrase to find it in the passage.</p></div>
+        <div class="card soon"><span class="ic ic-blue"><svg viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg></span><h2>Resources</h2><p>How this bank works: every passage is original or public-domain, with per-option explanations. Use Tutor mode to learn, Timed mode to test yourself, and tap a “quoted” phrase to find it in the passage.</p></div>
       </section>
 
       <!-- PROGRESS -->
       <section id="pageProgress" class="hidden"></section>
 
     </div>
+  </div>
+</div>
+
+<!-- ===== exam date modal ===== -->
+<div id="examModal" class="modal hidden">
+  <div class="modalcard">
+    <h3>Your exam dates</h3>
+    <p class="msub">Set them once — Mindquill counts down to each sitting.</p>
+    <div class="field"><label for="examS13">Section 1 &amp; 3 (same day)</label><input id="examS13" type="date"></div>
+    <div class="field"><label for="examS2">Section 2 — Written (separate day)</label><input id="examS2" type="date"></div>
+    <div class="modalbtns"><button class="btnk ghost sm" id="examCancel" type="button">Cancel</button><button class="btnk sm" id="examSaveBtn" type="button">Save</button></div>
   </div>
 </div>
 
@@ -608,11 +648,11 @@ const SUPA_KEY='sb_publishable_SPg4OPL8J32LEWx-4z0eHw_2tSTOLsM';
 const useSupa=!!(SUPA_URL&&SUPA_KEY);
 let sbPass=null;
 async function sbRpc(fn,body){ const r=await fetch(SUPA_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}); const t=await r.text(); if(!r.ok) throw new Error('rpc '+r.status+' '+t); return t?JSON.parse(t):null; }
-function supaSave(){ if(!useSupa||!currentUser||!sbPass) return; try{ sbRpc('mq_save',{p_username:currentUser,p_password:sbPass,p_data:{a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor'}}).catch(function(){}); }catch(e){} }
+function supaSave(){ if(!useSupa||!currentUser||!sbPass) return; try{ sbRpc('mq_save',{p_username:currentUser,p_password:sbPass,p_data:{a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null}}).catch(function(){}); }catch(e){} }
 /* ---- shared database sync (claude.ai runtime); falls back to localStorage ---- */
 let DB=null, dbWriteTimer=null;
-function pushUp(){ if(!DB||!currentUser) return; try{ DB.collection('progress').doc(currentUser).set({a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',u:Date.now()}).catch(function(){}); }catch(e){} }
-function mergeState(d){ if(!d) return; S.a=Object.assign({},d.a||{},S.a||{}); S.f=Object.assign({},d.f||{},S.f||{}); S.lessons=Object.assign({},d.lessons||{},S.lessons||{}); if(!S.mode&&d.mode)S.mode=d.mode; }
+function pushUp(){ if(!DB||!currentUser) return; try{ DB.collection('progress').doc(currentUser).set({a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null,u:Date.now()}).catch(function(){}); }catch(e){} }
+function mergeState(d){ if(!d) return; S.a=Object.assign({},d.a||{},S.a||{}); S.f=Object.assign({},d.f||{},S.f||{}); S.lessons=Object.assign({},d.lessons||{},S.lessons||{}); if(!S.mode&&d.mode)S.mode=d.mode; if(!S.exam&&d.exam)S.exam=d.exam; }
 function refreshVisible(){ try{ if(!$('pageS1').classList.contains('hidden')) renderSection1(); if(!$('pageProgress').classList.contains('hidden')) renderProgress(); }catch(e){} }
 async function syncDown(){ if(!DB||!currentUser) return; try{ const snap=await DB.collection('progress').doc(currentUser).get(); if(snap.exists) mergeState(snap.data()); save(); refreshVisible(); }catch(e){} }
 (async function(){ if(useSupa) return; try{ if(window.claude&&claude.use){ DB=await claude.use('db'); } }catch(e){ DB=null; } if(DB&&currentUser) syncDown(); })();
@@ -657,7 +697,7 @@ function renderTopics(){
     const nq=us.reduce((n,u)=>n+u.qs.length,0);
     let ok=0,bad=0; us.forEach(u=>{const s=uStat(u);ok+=s.ok;bad+=s.bad});
     const sc=ok+bad?`${ok}/${ok+bad} correct`:`${us.length} sets`;
-    h+=`<button class="topic" data-startcat="${c.id}"><span class="ic">${CATICON[c.id]||''}</span><b>${esc(SHORT[c.id]||c.name)}</b><small>${nq} questions · ${sc}</small><span class="arr">▶</span></button>`;
+    h+=`<button class="topic" data-startcat="${c.id}"><span class="ic ic-${c.id}">${CATICON[c.id]||''}</span><b>${esc(SHORT[c.id]||c.name)}</b><small>${nq} questions · ${sc}</small><span class="arr">▶</span></button>`;
   });
   $('topics').innerHTML=h||'<div class="empty">No topics match your search.</div>';
 }
@@ -670,7 +710,22 @@ function renderSection1(){
 
 $('topics').addEventListener('click',e=>{const b=e.target.closest('[data-startcat]'); if(b){const cid=b.dataset.startcat; const ids=U.filter(u=>u.cat===cid).flatMap(u=>u.qs.map(q=>q.id)); const c=CATS.find(x=>x.id===cid); start(ids, c?c.name:'Topic');}});
 document.querySelectorAll('#pageS1 [data-mode]').forEach(b=>b.addEventListener('click',()=>{S.mode=b.dataset.mode;save();renderSection1()}));
-$('randomBtn').addEventListener('click',()=>{const n=Math.min(20,allIds.length),ids=allIds.slice();for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=ids[i];ids[i]=ids[j];ids[j]=t;}start(ids.slice(0,n),'Random mix · all topics')});
+function shuffled(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+$('randomOne').addEventListener('click',()=>{const id=allIds[Math.floor(Math.random()*allIds.length)];start([id],'Random question','tutor');});
+$('randomMix').addEventListener('click',()=>{start(shuffled(allIds).slice(0,Math.min(20,allIds.length)),'Random mix · all topics');});
+function startTimed(mins){const per=1.6;let n=Math.max(1,Math.round(mins/per));n=Math.min(n,allIds.length);start(shuffled(allIds).slice(0,n),`Timed set · ${mins} min · ${n} questions`,'exam');}
+document.querySelectorAll('[data-timed]').forEach(b=>b.addEventListener('click',()=>{let m=b.dataset.timed;if(m==='custom'){const v=prompt('Minutes for the timed set? (GAMSAT reading-comp pace ≈ 1.6 min per question)','20');if(!v)return;m=parseInt(v,10);if(!m||m<1)return;}else{m=parseInt(m,10);}startTimed(m);}));
+$('mistakesBtn').addEventListener('click',()=>{const bad=allIds.filter(id=>S.a[id]&&!S.a[id].ok);if(!bad.length){alert('No incorrect answers yet — nothing to review. Great work!');return}if(!confirm(`Redo your ${bad.length} incorrect question${bad.length>1?'s':''}? Your earlier answers on them will be cleared so you can try again.`))return;bad.forEach(id=>delete S.a[id]);save();closeNav();start(order(bad),'Review mistakes','tutor');});
+/* exam countdown */
+function daysTo(d){if(!d)return null;const t=new Date(d+'T00:00:00');const now=new Date();now.setHours(0,0,0,0);return Math.round((t-now)/86400000);}
+function dLabel(n){return n>1?('in '+n+' days'):n===1?'tomorrow':n===0?'today':((-n)+'d ago');}
+function renderExamChip(){const c=$('examChipText');if(!c)return;const e=(S&&S.exam)||{};const a=daysTo(e.s13),b=daysTo(e.s2);if(a==null&&b==null){c.textContent='Set exam date';return;}const p=[];if(a!=null)p.push('S1/3 '+dLabel(a));if(b!=null)p.push('S2 '+dLabel(b));c.textContent=p.join('  ·  ');}
+function openExamModal(){const e=(S&&S.exam)||{};$('examS13').value=e.s13||'';$('examS2').value=e.s2||'';$('examModal').classList.remove('hidden');}
+function closeExamModal(){$('examModal').classList.add('hidden');}
+$('examChip').addEventListener('click',openExamModal);
+$('examCancel').addEventListener('click',closeExamModal);
+$('examModal').addEventListener('click',e=>{if(e.target===$('examModal'))closeExamModal();});
+$('examSaveBtn').addEventListener('click',()=>{const s13=$('examS13').value||'',s2=$('examS2').value||'';S.exam=(s13||s2)?{s13,s2}:undefined;save();renderExamChip();closeExamModal();});
 
 /* search */
 $('search').addEventListener('input',e=>{query=e.target.value.trim(); showPage('s1'); renderTopics();});
@@ -684,16 +739,16 @@ function renderProgress(){
   let h=`<h2 class="sectitle" style="margin-top:4px"><span>Welcome back, ${esc(disp)}!</span></h2>`+
     `<div class="pgrid">`+
     `<div class="ptile"><span class="ring">${ring(cov,70)}</span><div><b>${ans}/${total}</b><span>Questions done</span></div></div>`+
-    `<div class="ptile"><span class="tic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><div><b>${acc}%</b><span>Accuracy</span></div></div>`+
-    `<div class="ptile"><span class="tic"><svg viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>${ok}</b><span>Correct</span></div></div>`+
-    `<div class="ptile"><span class="tic"><svg viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg></span><div><b>${fl}</b><span>Flagged</span></div></div>`+
+    `<div class="ptile"><span class="tic ic-blue"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><div><b>${acc}%</b><span>Accuracy</span></div></div>`+
+    `<div class="ptile"><span class="tic ic-green"><svg viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>${ok}</b><span>Correct</span></div></div>`+
+    `<div class="ptile"><span class="tic ic-amber"><svg viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg></span><div><b>${fl}</b><span>Flagged</span></div></div>`+
     `</div><div class="two">`;
   // per-category bars
   h+=`<div class="panelbox"><h3>Your progress by topic</h3>`;
   catsPresent().forEach(c=>{
     const us=U.filter(u=>u.cat===c.id); let cn=0,cok=0,cbad=0; us.forEach(u=>{const s=uStat(u);cn+=s.n;cok+=s.ok;cbad+=s.bad});
     const pct=Math.round(100*(cok+cbad)/cn);
-    h+=`<div class="pbar"><div class="lab"><span class="ico"><span class="c">${CATICON[c.id]||''}</span>${esc(SHORT[c.id]||c.name)}</span><span class="pc">${cok+cbad}/${cn} · ${cok+cbad?Math.round(100*cok/(cok+cbad))+'% correct':'not started'}</span></div><div class="track"><i style="width:${pct}%"></i></div></div>`;
+    h+=`<div class="pbar"><div class="lab"><span class="ico"><span class="c ic-${c.id}">${CATICON[c.id]||''}</span>${esc(SHORT[c.id]||c.name)}</span><span class="pc">${cok+cbad}/${cn} · ${cok+cbad?Math.round(100*cok/(cok+cbad))+'% correct':'not started'}</span></div><div class="track"><i style="width:${pct}%"></i></div></div>`;
   });
   h+=`</div>`;
   // up next
@@ -861,7 +916,7 @@ $('clearHl').addEventListener('click',()=>{$('stim').querySelectorAll('mark').fo
 
 /* ---------------- login / accounts ---------------- */
 let authMode='login';
-function updateUser(){const disp=(accounts()[currentUser]&&accounts()[currentUser].name)||'Guest';document.querySelectorAll('.avatar').forEach(a=>{a.textContent=(disp||'?').charAt(0).toUpperCase();a.title=disp;});const nm=$('userName');if(nm)nm.innerHTML=esc(disp)+'<small>Signed in</small>';}
+function updateUser(){const acc=accounts()[currentUser];const disp=(acc&&acc.name)||(currentUser?currentUser.charAt(0).toUpperCase()+currentUser.slice(1):'Guest');document.querySelectorAll('.avatar').forEach(a=>{a.textContent=(disp||'?').charAt(0).toUpperCase();a.title=disp;});const nm=$('userName');if(nm)nm.innerHTML=esc(disp)+'<small>Signed in</small>';renderExamChip();}
 function showAuth(){$('auth').classList.remove('hidden');$('home').classList.add('hidden');$('exam').classList.add('hidden');$('summary').classList.add('hidden');$('authErr').textContent='';setTimeout(()=>{try{$('authUser').focus()}catch(e){}},30);}
 function hideAuth(){$('auth').classList.add('hidden');$('home').classList.remove('hidden');}
 function bindToggle(){const t=$('authToggle');if(t)t.onclick=()=>setAuthMode(authMode==='login'?'signup':'login');}
