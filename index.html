@@ -1055,28 +1055,21 @@ function flipGrid(th){
   return `<div class="fcgrid">${cards}</div>`;
 }
 function mapRows(th){
-  return th.fc.map(p=>`<div class="maprow"><div class="evbox"><span class="evlbl">Evidence</span><p>${esc(p[0])}</p></div><span class="maparrow"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><div class="ideabox${s2practice?' blur':''}" data-idea tabindex="0"><span class="idlbl">The idea / application</span><p><b>${esc(p[1])}:</b> ${esc(p[2])}</p><div class="idfoot"><button class="miniuse" data-use="${esc(tkey(th))}">Practice Using →</button></div>${s2practice?'<span class="revealtag">tap to reveal the idea</span>':''}</div></div>`).join('');
+  return th.fc.map(p=>`<div class="maprow"><div class="evbox"><p>${esc(p[0])}</p></div><span class="maparrow"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><div class="ideabox${s2practice?' blur':''}" data-idea tabindex="0"><p><b>${esc(p[1])}:</b> ${esc(p[2])}</p></div></div>`).join('');
 }
 function topicBody(th){
-  if(s2view==='cards'||s2flip.has(tkey(th))) return `<div class="topbodyin">${flipGrid(th)}</div>`;
-  return `<div class="topbodyin mapping"><div class="mapcols"><span class="mcolh">Evidence</span><span></span><span class="mcolh">How to use it (ideas)</span></div>${mapRows(th)}</div>`;
+  return `<div class="topbodyin mapping"><div class="mapcols"><span class="mcolh">Evidence</span><span></span><span class="mcolh">How to use it</span></div>${mapRows(th)}<div class="idfoot"><button class="miniuse" data-use="${esc(tkey(th))}">Write an essay on this theme →</button></div></div>`;
 }
 function topicCard(th){
-  const key=tkey(th), open=(s2view==='all')||s2open.has(key);
+  const key=tkey(th), open=s2open.has(key);
   const cls=S2CATCLS[th.c]||'ic-hum', ic=S2CATICON[th.c]||'';
-  const acts=open?`<span class="topacts"><button class="chipbtn" data-flip="${esc(key)}">${s2flip.has(key)?'Show mapping':'Test Yourself (Flip)'}</button><button class="chipbtn solid" data-use="${esc(key)}">Practice Using</button></span>`:'';
-  const head=`<div class="tophd" data-top="${esc(key)}"><span class="tic ${cls}">${ic}</span><span class="topnm">${esc(th.t)}</span><span class="tcat">${esc(th.c)}</span>${acts}<span class="tchev">${open?'▲':'▾'}</span></div>`;
+  const head=`<div class="tophd" data-top="${esc(key)}">${ic?`<span class="tic ${cls}">${ic}</span>`:''}<span class="topnm">${esc(th.t)}</span><span class="tcat">${esc(th.c)}</span><span class="tchev">${open?'▲':'▾'}</span></div>`;
   return `<div class="topcard${open?' open':''}">${head}${open?`<div class="topbody">${topicBody(th)}</div>`:''}</div>`;
 }
 function renderSection2(){
   const res=$('s2res'); if(res){
-    const chip=(id,l)=>`<button class="vchip${s2view===id?' on':''}" data-vw="${id}">${l}</button>`;
     res.innerHTML=
-      `<div class="vaulthd"><div class="vaulttitle"><h2>Interactive Evidence &amp; Idea Vault</h2></div>`+
-      `<div class="vaultctl"><div class="vseg">${chip('all','Show all')}${chip('cards','Flashcards')}${chip('map','Mapping')}</div>`+
-      `<label class="vtoggle"><span>Practice Mode</span><input type="checkbox" id="s2pm"${s2practice?' checked':''}><span class="vsw"></span></label></div></div>`+
-      `<h3 class="vtopics">Topics</h3>`+
-      `<div class="topgrid${s2view==='all'?' allopen':''}">${allThemes().map(topicCard).join('')}</div>`;
+      `<div class="topgrid">${allThemes().map(topicCard).join('')}</div>`;
   }
   restoreDraft();
 }
@@ -1135,7 +1128,7 @@ function restoreDraft(){const box=$('essayBox');if(!box)return;let d='';try{d=lo
       const fl=e.target.closest('[data-flip]'); if(fl){e.stopPropagation();const k=fl.dataset.flip;if(s2flip.has(k))s2flip.delete(k);else s2flip.add(k);renderSection2();return;}
       const card=e.target.closest('.fcard'); if(card){card.classList.toggle('flip');return;}
       const idea=e.target.closest('.ideabox.blur'); if(idea){idea.classList.remove('blur');const r=idea.querySelector('.revealtag');if(r)r.remove();return;}
-      const hd=e.target.closest('[data-top]'); if(hd){const k=hd.dataset.top;if(s2view==='all')return;if(s2open.has(k))s2open.delete(k);else s2open.add(k);renderSection2();return;}
+      const hd=e.target.closest('[data-top]'); if(hd){const k=hd.dataset.top;if(s2open.has(k))s2open.delete(k);else s2open.add(k);renderSection2();return;}
     });
     res.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const c=e.target.closest('.fcard');if(c){e.preventDefault();c.classList.toggle('flip');}});
     res.addEventListener('change',e=>{if(e.target&&e.target.id==='s2pm'){s2practice=e.target.checked;renderSection2();}});
