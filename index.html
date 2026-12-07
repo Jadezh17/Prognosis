@@ -612,7 +612,6 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
           <div class="in">
             <span class="pill">Prepare. Practice. Excel.</span>
             <h1>Your reasoning prep, simplified.</h1>
-            <p>Master graduate-entry humanities &amp; reasoning with structured topics, original practice questions and detailed explanations — all built on public-domain and original material.</p>
             <button class="btnk" data-go="s1">Start your study journey →</button>
           </div>
           <div class="art" aria-hidden="true">
@@ -624,22 +623,22 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
             <span class="tag">Section 1</span>
             <span class="ic ic-hum"><svg viewBox="0 0 24 24"><path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></svg></span>
             <h3>Reasoning in Humanities &amp; Social Sciences</h3>
-            <p>Analyse, reason and interpret poems, prose, cartoons, proverbs and data.</p>
+            <p>Poems, prose, cartoons and data.</p>
             <span class="go">Explore Section →</span>
           </button>
-          <button class="seccard dis" data-soon="Written Communication">
+          <button class="seccard" data-go="s2">
             <span class="tag">Section 2</span>
             <span class="ic ic-write"><svg viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span>
             <h3>Written Communication</h3>
-            <p>Craft clear, structured and persuasive responses to a theme. Coming soon.</p>
-            <span class="go">Coming soon</span>
+            <p>Timed essays on a theme.</p>
+            <span class="go">Explore Section →</span>
           </button>
-          <button class="seccard dis" data-soon="Reasoning in Biological &amp; Physical Sciences">
+          <button class="seccard" data-go="s3">
             <span class="tag">Section 3</span>
             <span class="ic ic-sci"><svg viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></span>
             <h3>Reasoning in Biological &amp; Physical Sciences</h3>
-            <p>Apply scientific knowledge and problem-solving skills. Coming soon.</p>
-            <span class="go">Coming soon</span>
+            <p>Maths, chemistry, biology and physics.</p>
+            <span class="go">Explore Section →</span>
           </button>
         </div>
       </section>
@@ -685,7 +684,6 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
           <div class="in">
             <span class="pill">Section 2</span>
             <h1>Written Communication</h1>
-            <p>Two essays on a common theme — one argumentative (Task A), one reflective (Task B). Gather evidence under Resources, then write against the clock under Practice.</p>
           </div>
           <div class="art" aria-hidden="true"><span class="bigicon"><svg viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span></div>
         </div>
@@ -702,7 +700,7 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
             <div class="seg" id="taskSeg" role="group" aria-label="Task"><button data-task="A" class="on">Task A</button><button data-task="B">Task B</button></div>
             <button class="btnk sm" id="genPrompt">🎲 New prompt from the essay bank</button>
           </div>
-          <div class="promptbox" id="promptBox"><p class="pempty">Pick Task A or Task B, then press <b>New prompt</b> for a themed statement set to respond to.</p></div>
+          <div class="promptbox" id="promptBox"><p class="pempty">Pick a task, then press New prompt.</p></div>
           <div class="essaytools">
             <span class="etimer" id="eTimer2">30:00</span>
             <button class="fpill" id="startWrite">Start timer</button>
@@ -711,7 +709,7 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
             <span class="wc" id="wordCount">0 words</span>
             <button class="fpill" id="clearEssay">Clear</button>
           </div>
-          <div class="estate" id="eState2">30:00 on the clock — the real Section 2 gives you about 30 minutes per task.</div>
+          <div class="estate" id="eState2">30:00</div>
           <textarea id="essayBox" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" placeholder="Write your response here…"></textarea>
         </div>
         </div>
@@ -723,7 +721,6 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
           <div class="in">
             <span class="pill">Section 3 · Learning</span>
             <h1>Reasoning in Biological &amp; Physical Sciences</h1>
-            <p>Build the science background the reasoning questions assume. Each subject is broken down into its key topics, with downloadable notes and practice as they're added.</p>
           </div>
           <div class="art" aria-hidden="true"><span class="bigicon"><svg viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></span></div>
         </div>
@@ -761,7 +758,6 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
           <div class="lesson"><span class="ltx"><b>Data &amp; probability</b><small>Rates, ratios &amp; units · reading tables &amp; charts · basic statistics &amp; probability</small></span><span class="soonlbl">Notes coming soon</span></div>
         </div>
 
-        <p class="muted" style="margin:14px 2px 0;font-size:12.5px">Downloadable notes and practice are added lesson by lesson. This is original and public-domain study material, not affiliated with any exam board.</p>
         </div>
 
         <div class="subview hidden" data-view="practice">
@@ -778,7 +774,7 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
       </section>
       <section id="pageResources" class="hidden">
         <button class="crumb" data-go="home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Back to Home</button>
-        <div class="card soon"><span class="ic ic-blue"><svg viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg></span><h2>Resources</h2><p>How this bank works: every passage is original or public-domain, with per-option explanations. Use Tutor mode to learn, Timed mode to test yourself, and tap a “quoted” phrase to find it in the passage.</p></div>
+        <div class="card soon"><span class="ic ic-blue"><svg viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg></span><h2>Resources</h2><p>All passages are original or public-domain.</p></div>
       </section>
 
       <section id="pageCasper" class="hidden">
@@ -788,7 +784,6 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
           <div class="in">
             <span class="pill">CASPer</span>
             <h1>Situational Judgement Practice</h1>
-            <p>Practise CASPer-style scenarios (for the <a href="https://acuityinsights.app/" target="_blank" rel="noopener">Acuity Insights</a> test): type or record an answer under the clock, then get it marked with a quartile, concise feedback, and a model Q4 rewrite.</p>
           </div>
           <div class="art" aria-hidden="true"><span class="bigicon"><svg viewBox="0 0 24 24"><path d="M15 10a3 3 0 1 0-6 0v3a3 3 0 0 0 6 0z"/><path d="M19 10v3a7 7 0 0 1-14 0v-3"/><path d="M12 20v3"/></svg></span></div>
         </div>
@@ -845,7 +840,6 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
 <div id="examModal" class="modal hidden">
   <div class="modalcard">
     <h3>Your exam dates</h3>
-    <p class="msub">Set them once — Prognosis counts down to each sitting.</p>
     <div class="field"><label for="examS13">Section 1 &amp; 3 (same day)</label><input id="examS13" type="date"></div>
     <div class="field"><label for="examS2">Section 2 — Written (separate day)</label><input id="examS2" type="date"></div>
     <div class="modalbtns"><button class="btnk ghost sm" id="examCancel" type="button">Cancel</button><button class="btnk sm" id="examSaveBtn" type="button">Save</button></div>
@@ -1098,7 +1092,7 @@ function renderSection2(){
   const res=$('s2res'); if(res){
     const chip=(id,l)=>`<button class="vchip${s2view===id?' on':''}" data-vw="${id}">${l}</button>`;
     res.innerHTML=
-      `<div class="vaulthd"><div class="vaulttitle"><h2>Interactive Evidence &amp; Idea Vault</h2><p>Connect real-world evidence to powerful argumentative ideas.</p></div>`+
+      `<div class="vaulthd"><div class="vaulttitle"><h2>Interactive Evidence &amp; Idea Vault</h2></div>`+
       `<div class="vaultctl"><div class="vseg">${chip('all','Show all')}${chip('cards','Flashcards')}${chip('map','Mapping')}</div>`+
       `<label class="vtoggle"><span>Practice Mode</span><input type="checkbox" id="s2pm"${s2practice?' checked':''}><span class="vsw"></span></label></div></div>`+
       `<h3 class="vtopics">Topics</h3>`+
@@ -1114,13 +1108,13 @@ function paintTimer(){const t=$('eTimer2');if(t){t.textContent=fmt(wLeft);t.clas
 function wTick(){wLeft--;if(wLeft<=0){wLeft=0;stopWrite();paintTimer();const b=$('eState2');if(b)b.textContent="Time’s up — wrap up your final sentence.";return;}paintTimer();}
 function startWrite(){if(wRunning){stopWrite();return;}wRunning=true;$('startWrite').textContent='Pause';wTimer=setInterval(wTick,1000);const b=$('eState2');if(b)b.textContent='Writing — timer running.';}
 function stopWrite(){wRunning=false;clearInterval(wTimer);const btn=$('startWrite');if(btn)btn.textContent=wLeft<=0?'Start timer':'Resume';}
-function resetWrite(){stopWrite();wLeft=30*60;paintTimer();$('startWrite').textContent='Start timer';const b=$('eState2');if(b)b.textContent='30:00 on the clock — the real Section 2 gives you about 30 minutes per task.';}
+function resetWrite(){stopWrite();wLeft=30*60;paintTimer();$('startWrite').textContent='Start timer';const b=$('eState2');if(b)b.textContent='30:00';}
 function countWords(){const v=$('essayBox').value.trim();const n=v?v.split(/\s+/).length:0;const w=$('wordCount');if(w)w.textContent=n+(n===1?' word':' words');}
 const S2BANK={"A": [{"t": "Law and justice", "c": [{"q": "Laws are like cobwebs, which may catch small flies, but let wasps and hornets break through.", "a": "Jonathan Swift"}, {"q": "Injustice anywhere is a threat to justice everywhere.", "a": "Martin Luther King Jr"}, {"q": "The law, in its majestic equality, forbids the rich as well as the poor to sleep under bridges, to beg in the streets, and to steal bread.", "a": "Anatole France"}, {"q": "A law that is obeyed only out of fear has already failed.", "a": ""}, {"q": "Justice delayed is justice denied.", "a": "attributed to William Gladstone"}]}, {"t": "Technology and progress", "c": [{"q": "Our inventions are wont to be pretty toys, which distract our attention from serious things.", "a": "Henry David Thoreau"}, {"q": "Any sufficiently advanced technology is indistinguishable from magic.", "a": "Arthur C. Clarke"}, {"q": "The real problem is not whether machines think but whether men do.", "a": "B. F. Skinner"}, {"q": "Every tool we invent quietly redraws the line between what we must remember and what we may forget.", "a": ""}, {"q": "We shape our tools, and thereafter our tools shape us.", "a": "attributed to Marshall McLuhan"}]}, {"t": "Wealth and inequality", "c": [{"q": "Money is like muck, not good except it be spread.", "a": "Francis Bacon"}, {"q": "Poverty is the parent of revolution and crime.", "a": "Aristotle"}, {"q": "It is easier for a camel to go through the eye of a needle, than for a rich man to enter into the kingdom of God.", "a": "Matthew 19:24"}, {"q": "The measure of a society is not how much it produces but how widely it shares the means to produce.", "a": ""}, {"q": "Inequality is the price a society pays for allowing talent to be rewarded.", "a": ""}]}, {"t": "Power and democracy", "c": [{"q": "Power tends to corrupt, and absolute power corrupts absolutely.", "a": "Lord Acton"}, {"q": "Democracy is the worst form of government except all those other forms that have been tried.", "a": "Winston Churchill"}, {"q": "The ballot is stronger than the bullet.", "a": "attributed to Abraham Lincoln"}, {"q": "A majority can be every bit as tyrannical as a king.", "a": ""}, {"q": "Those who govern best are those most willing to be voted out.", "a": ""}]}, {"t": "Medicine and society", "c": [{"q": "The good physician treats the disease; the great physician treats the patient who has the disease.", "a": "William Osler"}, {"q": "Wherever the art of medicine is loved, there is also a love of humanity.", "a": "attributed to Hippocrates"}, {"q": "Health is a state of complete physical, mental and social well-being and not merely the absence of disease or infirmity.", "a": "Constitution of the World Health Organization"}, {"q": "A health system that rations by waiting has simply chosen a quieter way to say no.", "a": ""}, {"q": "The poor die younger not because medicine fails them but because society reaches them first.", "a": ""}]}, {"t": "Education", "c": [{"q": "Education is not the filling of a pail, but the lighting of a fire.", "a": "attributed to W. B. Yeats"}, {"q": "Education is what remains after one has forgotten what one has learned in school.", "a": "Albert Einstein"}, {"q": "The roots of education are bitter, but the fruit is sweet.", "a": "attributed to Aristotle"}, {"q": "A school that teaches only for the test teaches above all that only tests matter.", "a": ""}, {"q": "Universal education has produced a vast population able to read but unable to distinguish what is worth reading.", "a": "G. M. Trevelyan"}]}, {"t": "Humanity and nature", "c": [{"q": "In nature there are neither rewards nor punishments; there are consequences.", "a": "Robert G. Ingersoll"}, {"q": "We do not inherit the earth from our ancestors; we borrow it from our children.", "a": "Proverb"}, {"q": "Look deep into nature, and then you will understand everything better.", "a": "attributed to Albert Einstein"}, {"q": "Every generation believes it will be the one that finally learns to live within its means.", "a": ""}, {"q": "Nature is not a place to visit. It is home.", "a": "Gary Snyder"}]}, {"t": "Media and truth", "c": [{"q": "A lie can travel halfway around the world while the truth is putting on its shoes.", "a": "attributed to Mark Twain"}, {"q": "Freedom of the press is guaranteed only to those who own one.", "a": "A. J. Liebling"}, {"q": "News is what somebody somewhere wants to suppress; all the rest is advertising.", "a": "attributed to Lord Northcliffe"}, {"q": "The more ways we have to speak, the fewer of us are listening.", "a": ""}, {"q": "Whoever controls the story controls what a society believes is normal.", "a": ""}]}, {"t": "Work", "c": [{"q": "Work keeps at bay three great evils: boredom, vice, and need.", "a": "Voltaire, Candide"}, {"q": "Far and away the best prize that life offers is the chance to work hard at work worth doing.", "a": "Theodore Roosevelt"}, {"q": "Choose a job you love, and you will never have to work a day in your life.", "a": "attributed to Confucius"}, {"q": "We have made a religion of busyness and called it virtue.", "a": ""}, {"q": "A society that measures people by their jobs will not know what to do with them when the jobs are gone.", "a": ""}]}, {"t": "Science and its limits", "c": [{"q": "Science without religion is lame, religion without science is blind.", "a": "Albert Einstein"}, {"q": "The saddest aspect of life right now is that science gathers knowledge faster than society gathers wisdom.", "a": "Isaac Asimov"}, {"q": "Nothing in life is to be feared, it is only to be understood.", "a": "attributed to Marie Curie"}, {"q": "Not everything that can be done should be done.", "a": ""}, {"q": "Research is what I’m doing when I don’t know what I’m doing.", "a": "Wernher von Braun"}]}, {"t": "Tradition and change", "c": [{"q": "Tradition is not the worship of ashes, but the preservation of fire.", "a": "attributed to Gustav Mahler"}, {"q": "Those who cannot remember the past are condemned to repeat it.", "a": "George Santayana"}, {"q": "Progress is impossible without change, and those who cannot change their minds cannot change anything.", "a": "George Bernard Shaw"}, {"q": "The only constant in life is change.", "a": "attributed to Heraclitus"}, {"q": "A culture that changes nothing soon has nothing left worth protecting.", "a": ""}]}, {"t": "Belonging and migration", "c": [{"q": "No man is an island, entire of itself.", "a": "John Donne"}, {"q": "The world is a book, and those who do not travel read only one page.", "a": "attributed to St Augustine"}, {"q": "A nation that forgets it was built by newcomers will soon learn to fear them.", "a": ""}, {"q": "Every border is a line on a map and a wound in a family.", "a": ""}, {"q": "Home is not where you were born; home is where all your attempts to escape cease.", "a": "attributed to Naguib Mahfouz"}]}], "B": [{"t": "Happiness", "c": [{"q": "Happiness depends upon ourselves.", "a": "Aristotle"}, {"q": "Ask yourself whether you are happy, and you cease to be so.", "a": "John Stuart Mill"}, {"q": "Most folks are as happy as they make up their minds to be.", "a": "attributed to Abraham Lincoln"}, {"q": "We are never so happy nor so unhappy as we imagine.", "a": "La Rochefoucauld"}, {"q": "Contentment is the quiet decision to stop comparing.", "a": ""}]}, {"t": "Failure", "c": [{"q": "Ever tried. Ever failed. No matter. Try again. Fail again. Fail better.", "a": "Samuel Beckett"}, {"q": "Success is not final, failure is not fatal: it is the courage to continue that counts.", "a": "attributed to Winston Churchill"}, {"q": "There is no failure except in no longer trying.", "a": "Elbert Hubbard"}, {"q": "Failure teaches nothing to those who insist it was someone else’s fault.", "a": ""}, {"q": "We learn more from the plans that collapse than from the ones that hold.", "a": ""}]}, {"t": "Friendship", "c": [{"q": "A friend is someone who knows all about you and still loves you.", "a": "Elbert Hubbard"}, {"q": "Friendship is born at that moment when one person says to another, ‘What! You too? I thought I was the only one.’", "a": "C. S. Lewis"}, {"q": "Walking with a friend in the dark is better than walking alone in the light.", "a": "Helen Keller"}, {"q": "We drift from most friends not through quarrels but through neglect.", "a": ""}, {"q": "Be slow to fall into friendship; but when thou art in, continue firm and constant.", "a": "attributed to Socrates"}]}, {"t": "Solitude", "c": [{"q": "I never found the companion that was so companionable as solitude.", "a": "Henry David Thoreau"}, {"q": "Loneliness is the poverty of self; solitude is the richness of self.", "a": "May Sarton"}, {"q": "All of humanity’s problems stem from man’s inability to sit quietly in a room alone.", "a": "Blaise Pascal"}, {"q": "Being alone with our thoughts is a skill we no longer practise.", "a": ""}, {"q": "It is easy to be alone in a crowd and hard to be alone with oneself.", "a": ""}]}, {"t": "Courage and fear", "c": [{"q": "Courage is resistance to fear, mastery of fear — not absence of fear.", "a": "Mark Twain"}, {"q": "The only thing we have to fear is fear itself.", "a": "Franklin D. Roosevelt"}, {"q": "He who is not every day conquering some fear has not learned the secret of life.", "a": "Ralph Waldo Emerson"}, {"q": "Most acts of courage are performed by people who simply could not think of an alternative.", "a": ""}, {"q": "Do one thing every day that scares you.", "a": "attributed to Eleanor Roosevelt"}]}, {"t": "Ambition", "c": [{"q": "Ambition is the last refuge of the failure.", "a": "Oscar Wilde"}, {"q": "A man’s reach should exceed his grasp, or what’s a heaven for?", "a": "Robert Browning"}, {"q": "Ambition can creep as well as soar.", "a": "Edmund Burke"}, {"q": "The person who wants everything ends up with nothing worth keeping.", "a": ""}, {"q": "Aim for the moon. If you miss, you may hit a star.", "a": "W. Clement Stone"}]}, {"t": "Honesty", "c": [{"q": "Honesty is the first chapter in the book of wisdom.", "a": "Thomas Jefferson"}, {"q": "A truth that’s told with bad intent beats all the lies you can invent.", "a": "William Blake"}, {"q": "Oh, what a tangled web we weave, when first we practise to deceive!", "a": "Walter Scott"}, {"q": "If you tell the truth, you don’t have to remember anything.", "a": "Mark Twain"}, {"q": "Some lies are kindnesses, and some truths are cruelties.", "a": ""}]}, {"t": "Home", "c": [{"q": "You can’t go home again.", "a": "Thomas Wolfe"}, {"q": "Home is the place where, when you have to go there, they have to take you in.", "a": "Robert Frost"}, {"q": "Where we love is home — home that our feet may leave, but not our hearts.", "a": "Oliver Wendell Holmes Sr"}, {"q": "We spend our youth leaving home and our old age trying to find it.", "a": ""}, {"q": "Home is less a place than the people who notice when you are gone.", "a": ""}]}, {"t": "Time", "c": [{"q": "Lost time is never found again.", "a": "Benjamin Franklin"}, {"q": "Time is a great teacher, but unfortunately it kills all its pupils.", "a": "Hector Berlioz"}, {"q": "We say we are short of time, when what we really lack is attention.", "a": ""}, {"q": "The bad news is time flies. The good news is you’re the pilot.", "a": "Michael Altshuler"}, {"q": "Yesterday is gone. Tomorrow has not yet come. We have only today.", "a": "attributed to Mother Teresa"}]}, {"t": "Growing and changing", "c": [{"q": "Life can only be understood backwards; but it must be lived forwards.", "a": "Søren Kierkegaard"}, {"q": "It is never too late to be what you might have been.", "a": "attributed to George Eliot"}, {"q": "They always say time changes things, but you actually have to change them yourself.", "a": "Andy Warhol"}, {"q": "People rarely change; they become more of what they already were.", "a": ""}, {"q": "We cannot become what we want by remaining what we are.", "a": "Max De Pree"}]}, {"t": "Kindness", "c": [{"q": "No act of kindness, no matter how small, is ever wasted.", "a": "Aesop"}, {"q": "Be kind, for everyone you meet is fighting a hard battle.", "a": "attributed to Ian Maclaren"}, {"q": "Three things in human life are important: the first is to be kind; the second is to be kind; and the third is to be kind.", "a": "Henry James"}, {"q": "Kindness that costs nothing is often worth exactly that.", "a": ""}, {"q": "Too often we underestimate the power of a touch, a smile, a kind word.", "a": "Leo Buscaglia"}]}, {"t": "Identity and the self", "c": [{"q": "To thine own self be true.", "a": "William Shakespeare, Hamlet"}, {"q": "Be yourself; everyone else is already taken.", "a": "attributed to Oscar Wilde"}, {"q": "We are what we repeatedly do.", "a": "Will Durant"}, {"q": "Most of us spend our lives being the person other people need us to be.", "a": ""}, {"q": "The privilege of a lifetime is to become who you truly are.", "a": "attributed to Carl Jung"}]}]};
 let bankIdx={A:-1,B:-1};
 function buildBankPrompt(task,set){
   const items=set.c.map((x,i)=>`<blockquote><b style="font-style:normal;color:var(--lavink)">Comment ${i+1}</b><br>${esc(x.q)}${x.a?`<br><span style="font-style:normal;font-size:12px;color:var(--muted)">— ${esc(x.a)}</span>`:''}</blockquote>`).join('');
-  const instr=`<b>Writing Task ${task} · Theme: ${esc(set.t)}.</b> Consider the following comments and develop a piece of writing in response to one or more of them. Your writing will be judged on the quality of your response to the theme, how well you organise and present your point of view, and how effectively you express yourself. `+(task==='A'?'Task A suits an argued (expository) response to a socio-cultural issue.':'Task B suits a more personal, reflective (discursive) response.');
+  const instr=`<b>Writing Task ${task} · Theme: ${esc(set.t)}.</b> Consider the following comments and develop a piece of writing in response to one or more of them. Your writing will be judged on the quality of your response to the theme, how well you organise and present your point of view, and how effectively you express yourself.`;
   $('promptBox').innerHTML=`<div class="pquotes">${items}</div><p class="pinstr">${instr}</p>`;
   $('promptBox').dataset.on='1'; s2task=task;
   const seg=$('taskSeg'); if(seg) seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.task===task));
@@ -1317,9 +1311,8 @@ function renderCasper(){
   if(cCur){ renderCase(); return; }
   const rows=CASES.map(c=>`<button class="caserow" data-case="${c.id}"><span class="ctype ${c.type}">${c.type==='video'?'Video':'Typed'}</span><span class="cttl">${esc(c.title)}<br><span class="cst">${esc(c.theme)}</span></span><span class="arr">▶</span></button>`).join('');
   const key=aiKey();
-  m.innerHTML=`<p class="muted" style="margin:0 0 10px;font-size:13px">Pick a scenario. Typed scenarios run a 3:30 timer for both questions; video scenarios let you record yourself and auto-transcribe. Then press <b>Mark my answer</b>.</p>`+
-    `<div class="caselist">${rows}</div>`+
-    `<div class="cbox" style="margin-top:16px"><h3>AI marking</h3><p class="aistat" id="aiStat"></p><div class="keyrow"><input id="aiKeyInput" type="password" placeholder="Optional: paste your Anthropic API key (sk-ant-…)" value="${key?'••••••••':''}"><button class="fpill" id="aiKeySave">Save key</button><button class="fpill" id="aiKeyClear">Clear</button></div><p class="muted" style="font-size:11.5px;margin:4px 0 0">On the claude.ai version, marking uses Claude automatically. On the public site, either add your own Anthropic key (stored only in your browser) for live AI marking, or you’ll get an instant rubric-based score with a model answer either way.</p></div>`;
+  m.innerHTML=`<div class="caselist">${rows}</div>`+
+    `<div class="cbox" style="margin-top:16px"><h3>AI marking</h3><p class="aistat" id="aiStat"></p><div class="keyrow"><input id="aiKeyInput" type="password" placeholder="Optional: paste your Anthropic API key (sk-ant-…)" value="${key?'••••••••':''}"><button class="fpill" id="aiKeySave">Save key</button><button class="fpill" id="aiKeyClear">Clear</button></div></div>`;
   updateAiStat();
 }
 function updateAiStat(){const s=$('aiStat');if(!s)return;const hasSample=!!(window.claude&&window.claude.use);s.textContent=hasSample?'Claude marking available on this version.':(aiKey()?'Live AI marking enabled via your API key.':'Rubric-based marking active (add a key for live AI).');}
@@ -1332,8 +1325,7 @@ function renderCase(){
     body+=`<div class="cbar"><span class="ctimer" id="cTimerEl">3:30</span><button class="fpill" id="cStartBtn">Start 3:30</button><button class="fpill" id="cResetBtn">Reset</button><span class="sp" style="flex:1"></span><span class="cwc" id="cWc">0 words</span></div>`;
     c.qs.forEach((q,i)=>{ body+=`<div class="qblock"><div class="ql"><span>Q${i+1}.</span> ${esc(q.stem)}</div><textarea class="cta" data-ans="${i}" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="Type your response…"></textarea>${exBlock(q)}</div>`; });
   } else {
-    body+=`<div class="vtips"><b class="vt">What a top-quartile video answer looks like</b><ul><li>Opens with the person, not the rule: acknowledges how they feel before acting.</li><li>Asks before assuming: names what you’d find out first.</li><li>Gives a clear, concrete action and an offer of support or follow-up.</li><li>Speaks calmly to the camera in short sentences, about 60–90 seconds per question, without reading a script.</li></ul></div>`;
-    body+=`<div class="recwrap"><video class="recvid" id="recVid" autoplay muted playsinline></video><div class="cbar"><span class="ctimer" id="cTimerEl">3:30</span><button class="fpill" id="recBtn">● Record</button><button class="fpill" id="recReset" hidden>Re-record</button><span class="sp" style="flex:1"></span><span class="cwc" id="cWc">0 words</span></div><div id="recState" class="aistat">Allow camera &amp; microphone, then record your spoken answer. Click into a question’s box to send the live transcript there.</div></div>`;
+    body+=`<div class="recwrap"><video class="recvid" id="recVid" autoplay muted playsinline></video><div class="cbar"><span class="ctimer" id="cTimerEl">3:30</span><button class="fpill" id="recBtn">● Record</button><button class="fpill" id="recReset" hidden>Re-record</button><span class="sp" style="flex:1"></span><span class="cwc" id="cWc">0 words</span></div><div id="recState" class="aistat">Click a question’s box, then record.</div></div>`;
     c.qs.forEach((q,i)=>{ body+=`<div class="qblock"><div class="ql"><span>Q${i+1}.</span> ${esc(q.stem)}</div><textarea class="cta" data-ans="${i}" spellcheck="false" placeholder="Your transcript appears here as you speak — you can edit it."></textarea>${exBlock(q)}</div>`; });
   }
   body+=`<div class="cbar"><button class="btnk sm" id="cMark">Mark my answer</button><button class="btnk ghost sm" id="cModelBtn">Show model answers</button></div><div id="cFeedback"></div>`;
@@ -1500,7 +1492,6 @@ function show(){
     if(st[L]&&!rev) cls+=' struck';
     h+=`<div style="display:flex;gap:4px;align-items:flex-start"><button class="${cls}" data-l="${L}" ${rev?'disabled':''}><span class="L">${L}</span><span class="tx">${q.opts[k]}</span>${tag?`<span class="tag">${tag}</span>`:''}</button>${rev?'':`<button class="strike" data-s="${L}" title="Cross out ${L}">✕</button>`}</div>`});
   h+='</div>';
-  if(/class="cue"/.test(h)) h+='<p class="muted" style="font-size:12px;margin:10px 0 0">Tip: tap a “quoted” word to find it in the passage.</p>';
   if(rev){ h+=`<div class="verdict ${a.ok?'ok':'bad'}">${a.ok?'Correct':'Incorrect — the answer is '+q.key}</div><div class="expl"><h4>Explanation</h4>${cueify(q.exp)}</div><button class="minibtn" data-reset style="margin-top:12px">↺ Reset this question</button>`; }
   if(q.yours&&q.yours!==q.key) h+=`<p class="prev">You previously chose ${q.yours}.</p>`;
   $('qpane').innerHTML=h; $('rightPane').scrollTop=0; applyCue();
@@ -1542,7 +1533,7 @@ function end(){
   let g=ids.map((id,k)=>{const a=S.a[id];return `<button class="qn ${a?(a.ok?'ok':'bad'):''} ${S.f[id]?'fl':''}" data-k="${k}">${k+1}</button>`}).join('');
   $('sumIn').innerHTML=`<h2>${esc(X.title)}</h2><p class="muted">${X.mode==='exam'?'Timed mode':'Tutor mode'} · ${Math.floor(secs/60)} min ${secs%60} s · about ${done.length?Math.round(secs/done.length):0} s per question (the real test allows about 80 s)</p>
     <div class="big">${ok} / ${done.length}</div><p class="muted">${ids.length-done.length?`${ids.length-done.length} not answered · `:''}${done.length?Math.round(100*ok/done.length)+'% correct':''}</p>
-    <div class="sumgrid" id="sumGrid">${g}</div><p class="muted" style="font-size:13px">Click a number to review that question with its explanation.</p>
+    <div class="sumgrid" id="sumGrid">${g}</div>
     <div class="controls" style="margin-top:8px"><button class="btnk" id="sumHome">Back to menu</button><button class="btnk ghost" id="sumRetry">Retry the incorrect ones</button></div>`;
   $('exam').classList.add('hidden'); $('summary').classList.remove('hidden');
   $('sumGrid').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;X.i=+b.dataset.k;$('summary').classList.add('hidden');$('exam').classList.remove('hidden');lastUnit=null;show()};
