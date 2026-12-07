@@ -61,6 +61,7 @@ svg{display:block}
 .subnav{display:flex;flex-direction:column;gap:1px;margin:2px 0 4px 20px;padding-left:12px;border-left:1.5px solid var(--line)}
 .subnav button{border:0;background:none;text-align:left;padding:7px 10px;border-radius:9px;font-size:13.5px;font-weight:500;color:var(--muted)}
 .subnav button:hover{background:var(--soft);color:var(--ink)}
+.subnav button.on{background:var(--lav);color:var(--lavink);font-weight:700}
 .side .grow{flex:1}
 
 /* main column */
@@ -453,9 +454,7 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
         <button data-sub="practice">Practice</button>
       </div>
       <div class="lbl">Track</div>
-      <button class="navi" data-page="progress"><svg viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Progress</button>
       <button class="navi" id="mistakesBtn"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg>Review mistakes</button>
-      <button class="navi" data-page="resources"><svg viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg>Resources</button>
     </nav>
     <div class="grow"></div>
     <div class="userbar"><span class="avatar">J</span><span class="un" id="userName">Guest<small>Signed in</small></span></div>
@@ -530,6 +529,13 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
           </div>
         </div>
 
+        <div class="timedbar" style="margin-top:4px">
+          <span class="tlabel">⏱ Timed set · reading-comp pace</span>
+          <button class="fpill" data-timed="5">5 min</button>
+          <button class="fpill" data-timed="15">15 min</button>
+          <button class="fpill" data-timed="30">30 min</button>
+          <button class="fpill" data-timed="custom">Custom…</button>
+        </div>
         <div class="sectitle">
           <h2>Choose a topic</h2>
           <div class="controls">
@@ -539,13 +545,6 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
           </div>
         </div>
         <div class="topics" id="topics"></div>
-        <div class="timedbar">
-          <span class="tlabel">⏱ Timed set</span>
-          <button class="fpill" data-timed="5">5 min</button>
-          <button class="fpill" data-timed="15">15 min</button>
-          <button class="fpill" data-timed="30">30 min</button>
-          <button class="fpill" data-timed="custom">Custom…</button>
-        </div>
       </section>
 
       <!-- SECTION 2 / 3 placeholders -->
@@ -561,9 +560,12 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
           <div class="art" aria-hidden="true"><span class="bigicon"><svg viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span></div>
         </div>
 
+        <div class="subview" data-view="resources">
         <h2 class="sectitle" id="s2resh"><span>Resources</span><span class="muted" style="font-size:12.5px;font-weight:600">Essay themes &amp; evidence</span></h2>
         <div id="s2res"></div>
+        </div>
 
+        <div class="subview hidden" data-view="practice">
         <h2 class="sectitle" id="s2prac"><span>Practice</span><span class="muted" style="font-size:12.5px;font-weight:600">Timed · no spell-check</span></h2>
         <div class="panelbox essaybox">
           <div class="essayhd">
@@ -582,6 +584,7 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
           <div class="estate" id="eState2">30:00 on the clock — the real Section 2 gives you about 30 minutes per task.</div>
           <textarea id="essayBox" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" placeholder="Write your response here…"></textarea>
         </div>
+        </div>
       </section>
       <section id="pageS3" class="hidden">
         <button class="crumb" data-go="home"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg> Back to Home</button>
@@ -594,6 +597,7 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
           </div>
           <div class="art" aria-hidden="true"><span class="bigicon"><svg viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></span></div>
         </div>
+        <div class="subview" data-view="resources">
         <h2 class="sectitle" id="s3resh"><span>Resources</span><span class="muted" style="font-size:12.5px;font-weight:600">Notes &amp; practice per topic</span></h2>
 
         <div class="panelbox subj">
@@ -625,7 +629,9 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
         </div>
 
         <p class="muted" style="margin:14px 2px 0;font-size:12.5px">Downloadable notes and practice are added lesson by lesson. This is original and public-domain study material, not affiliated with any exam board.</p>
+        </div>
 
+        <div class="subview hidden" data-view="practice">
         <h2 class="sectitle" id="s3prac">
           <span>Practice</span>
           <div class="controls">
@@ -635,6 +641,7 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
           </div>
         </h2>
         <div class="topics" id="s3topics"></div>
+        </div>
       </section>
       <section id="pageResources" class="hidden">
         <button class="crumb" data-go="home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Back to Home</button>
@@ -893,7 +900,7 @@ function restoreDraft(){const box=$('essayBox');if(!box)return;let d='';try{d=lo
   const rw=$('resetWrite'); if(rw) rw.addEventListener('click',resetWrite);
   const cl=$('clearEssay'); if(cl) cl.addEventListener('click',()=>{if($('essayBox').value&&!confirm('Clear your essay text?'))return;$('essayBox').value='';countWords();saveDraft();});
   const box=$('essayBox'); if(box) box.addEventListener('input',()=>{countWords();clearTimeout(draftTimer);draftTimer=setTimeout(saveDraft,500);});
-  const s2sub=$('s2sub'); if(s2sub) s2sub.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;showPage('s2');const el=$(b.dataset.sub==='practice'?'s2prac':'s2resh');if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60);});
+  const s2sub=$('s2sub'); if(s2sub) s2sub.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;showPage('s2');setSub('s2',b.dataset.sub);});
 })();
 
 /* ============ SECTION 3 — Science practice bank (original) ============ */
@@ -976,7 +983,7 @@ function renderS3Practice(){
   document.querySelectorAll('#pageS3 [data-smode]').forEach(b=>b.addEventListener('click',()=>{S.mode=b.dataset.smode;save();renderS3Practice();}));
   const r=$('sciRandom'); if(r) r.addEventListener('click',()=>{const id=sciIds[Math.floor(Math.random()*sciIds.length)];start([id],'Random science question','tutor');});
   const mix=$('sciMix'); if(mix) mix.addEventListener('click',()=>{start(shuffled(sciIds).slice(0,Math.min(15,sciIds.length)),'Science mix · all subjects');});
-  const s3sub=$('s3sub'); if(s3sub) s3sub.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;showPage('s3');const el=$(b.dataset.sub==='practice'?'s3prac':'s3resh');if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60);});
+  const s3sub=$('s3sub'); if(s3sub) s3sub.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;showPage('s3');setSub('s3',b.dataset.sub);});
 })();
 
 /* search */
@@ -1017,6 +1024,7 @@ function renderProgress(){
 
 /* ---------------- navigation ---------------- */
 const PAGES={home:'pageHome',s1:'pageS1',s2:'pageS2',s3:'pageS3',resources:'pageResources',progress:'pageProgress'};
+function setSub(sec,view){const pg=$(PAGES[sec]);if(!pg)return;pg.querySelectorAll('.subview').forEach(v=>v.classList.toggle('hidden',v.dataset.view!==view));const sub=$(sec+'sub');if(sub)sub.querySelectorAll('[data-sub]').forEach(b=>b.classList.toggle('on',b.dataset.sub===view));try{window.scrollTo(0,0);$('home').querySelector('.main').scrollTo(0,0);}catch(e){}}
 function showPage(p){
   if(!PAGES[p]) p='home';
   Object.keys(PAGES).forEach(k=>$(PAGES[k]).classList.toggle('hidden',k!==p));
@@ -1025,6 +1033,7 @@ function showPage(p){
   if(p==='s2') renderSection2();
   if(p==='s3') renderS3Practice();
   if(p==='progress') renderProgress();
+  if(p==='s2'||p==='s3') setSub(p,'resources');
   closeNav();
   try{$('home').querySelector('.main').scrollTo(0,0);window.scrollTo(0,0);}catch(e){}
 }
