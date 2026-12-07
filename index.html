@@ -338,6 +338,12 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
 .authswitch{text-align:center;font-size:13.5px;color:var(--muted);margin-top:18px}
 .authswitch button{border:0;background:none;color:var(--lavink);font-weight:700;cursor:pointer;padding:0}
 .authnote{text-align:center;font-size:11.5px;color:var(--muted);margin-top:18px;line-height:1.5}
+.pwmeter{margin:-4px 0 12px;display:flex;align-items:center;gap:10px}
+.pwtrack{flex:1;height:6px;background:var(--soft);border-radius:999px;overflow:hidden}
+.pwtrack i{display:block;height:100%;width:0;border-radius:999px;transition:width .2s,background .2s}
+.pwmeter span{font-size:12px;font-weight:700;min-width:52px;text-align:right}
+.remember{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:12px;cursor:pointer;user-select:none}
+.remember input{width:16px;height:16px;accent-color:var(--lavink);cursor:pointer;margin:0}
 .userbar{display:flex;align-items:center;gap:10px;padding:8px 12px;margin-bottom:4px}
 .userbar .avatar{width:34px;height:34px;font-size:13px}
 .userbar .un{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -536,7 +542,10 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
     <h2 id="authTitle">Welcome back</h2>
     <p class="sub" id="authSub">Sign in to continue your preparation.</p>
     <div class="field"><label for="authUser">Username</label><input id="authUser" autocomplete="username" placeholder="username"></div>
+    <div class="field" id="emailField" style="display:none"><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
     <div class="field"><label for="authPass">Password</label><input id="authPass" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+    <div class="pwmeter" id="pwMeter" style="display:none"><div class="pwtrack"><i id="pwFill"></i></div><span id="pwLabel"></span></div>
+    <label class="remember"><input type="checkbox" id="authRemember"><span>Remember me on this device</span></label>
     <p class="autherr" id="authErr"></p>
     <button class="btnk" id="authBtn">Sign in</button>
     <p class="authswitch" id="authSwitch">New here? <button id="authToggle" type="button">Create an account</button></p>
@@ -585,7 +594,7 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
 const D=JSON.parse(document.getElementById('data').textContent);
 const U=D.units, CATS=D.cats;
 const QX={}; U.forEach(u=>u.qs.forEach((q,i)=>{QX[q.id]={u,q,i}}));
-const KEY='mindquill-v1', AKEY='mindquill-accounts', CKEY='mindquill-current';
+const KEY='mindquill-v1', AKEY='mindquill-accounts', CKEY='mindquill-current', RKEY='mindquill-remember';
 let S={a:{},f:{},mode:'tutor'};
 let currentUser=null;
 function pkey(){return KEY+'::'+(currentUser||'guest')}
@@ -856,7 +865,10 @@ function updateUser(){const disp=(accounts()[currentUser]&&accounts()[currentUse
 function showAuth(){$('auth').classList.remove('hidden');$('home').classList.add('hidden');$('exam').classList.add('hidden');$('summary').classList.add('hidden');$('authErr').textContent='';setTimeout(()=>{try{$('authUser').focus()}catch(e){}},30);}
 function hideAuth(){$('auth').classList.add('hidden');$('home').classList.remove('hidden');}
 function bindToggle(){const t=$('authToggle');if(t)t.onclick=()=>setAuthMode(authMode==='login'?'signup':'login');}
-function setAuthMode(m){authMode=m;$('authTitle').textContent=m==='login'?'Welcome back':'Create your account';$('authSub').textContent=m==='login'?'Sign in to continue your preparation.':'Set a username and password to save your progress.';$('authBtn').textContent=m==='login'?'Sign in':'Create account';$('authPass').setAttribute('autocomplete',m==='login'?'current-password':'new-password');$('authSwitch').innerHTML=m==='login'?'New here? <button id="authToggle" type="button">Create an account</button>':'Already have an account? <button id="authToggle" type="button">Sign in</button>';bindToggle();$('authErr').textContent='';}
+function setAuthMode(m){authMode=m;$('authTitle').textContent=m==='login'?'Welcome back':'Create your account';$('authSub').textContent=m==='login'?'Sign in to continue your preparation.':'Set a username, email and password to save your progress.';$('authBtn').textContent=m==='login'?'Sign in':'Create account';$('authPass').setAttribute('autocomplete',m==='login'?'current-password':'new-password');$('authSwitch').innerHTML=m==='login'?'New here? <button id="authToggle" type="button">Create an account</button>':'Already have an account? <button id="authToggle" type="button">Sign in</button>';bindToggle();$('authErr').textContent='';$('emailField').style.display=m==='signup'?'block':'none';updateMeter();}
+function pwStrength(p){let s=0;if(p.length>=8)s++;if(p.length>=12)s++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s++;if(/\d/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;return Math.min(s,4);}
+const PWINFO=[{l:'Too short',c:'var(--bad)',w:'12%'},{l:'Weak',c:'var(--bad)',w:'32%'},{l:'Fair',c:'var(--flag)',w:'56%'},{l:'Good',c:'var(--mid)',w:'80%'},{l:'Strong',c:'var(--ok)',w:'100%'}];
+function updateMeter(){const el=$('pwMeter');if(!el)return;const p=$('authPass').value;if(authMode!=='signup'||!p){el.style.display='none';return;}el.style.display='flex';const info=PWINFO[pwStrength(p)];$('pwFill').style.width=info.w;$('pwFill').style.background=info.c;$('pwLabel').textContent=info.l;$('pwLabel').style.color=info.c;}
 async function hashPw(pw,salt){try{if(window.crypto&&crypto.subtle){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pw));return's'+[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');}}catch(e){}let h=5381;const s=salt+':'+pw;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return'f'+(h>>>0).toString(16);}
 function randSalt(){let a=new Uint8Array(12);try{crypto.getRandomValues(a)}catch(e){for(let i=0;i<12;i++)a[i]=Math.floor(Math.random()*256)}return[...a].map(b=>b.toString(16).padStart(2,'0')).join('');}
 async function doAuth(){
@@ -864,10 +876,14 @@ async function doAuth(){
   if(!u){$('authErr').textContent='Please enter a username.';return}
   if(p.length<4){$('authErr').textContent='Password must be at least 4 characters.';return}
   if(useSupa){
-    $('authErr').textContent='…'; $('authBtn').disabled=true;
+    $('authErr').textContent=''; $('authBtn').disabled=true;
     try{
       if(authMode==='signup'){
-        const ok=await sbRpc('mq_signup',{p_username:u,p_password:p});
+        const email=$('authEmail').value.trim();
+        if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('authErr').textContent='Please enter a valid email address.';$('authBtn').disabled=false;return}
+        let ok;
+        try{ ok=await sbRpc('mq_signup',{p_username:u,p_password:p,p_email:email}); }
+        catch(e){ if(/\b404\b|PGRST202/.test(String(e))){ ok=await sbRpc('mq_signup',{p_username:u,p_password:p}); } else { throw e; } }
         if(ok===false){$('authErr').textContent='That username is taken — try signing in instead.';$('authBtn').disabled=false;return}
         sbPass=p; currentUser=key; S={a:{},f:{},mode:'tutor',lessons:{}};
       } else {
@@ -877,9 +893,10 @@ async function doAuth(){
       }
     }catch(e){$('authErr').textContent='Could not reach the server — check your connection and try again.';$('authBtn').disabled=false;return}
     $('authBtn').disabled=false; $('authErr').textContent='';
+    try{ if($('authRemember').checked){localStorage.setItem(RKEY,JSON.stringify({u:currentUser,p:sbPass}))}else{localStorage.removeItem(RKEY)} }catch(e){}
     try{localStorage.setItem(CKEY,currentUser)}catch(e){}
     try{localStorage.setItem(pkey(),JSON.stringify(S))}catch(e){}
-    $('authPass').value=''; updateUser(); hideAuth(); showPage('home');
+    $('authPass').value=''; $('authEmail').value=''; updateMeter(); updateUser(); hideAuth(); showPage('home');
     return;
   }
   const accs=accounts();
@@ -894,14 +911,16 @@ async function doAuth(){
   }
 }
 function enter(key){currentUser=key;try{localStorage.setItem(CKEY,key)}catch(e){}loadS();$('authPass').value='';updateUser();hideAuth();showPage('home');syncDown();}
-function logout(){try{localStorage.removeItem(CKEY)}catch(e){}currentUser=null;sbPass=null;S={a:{},f:{},mode:'tutor'};$('authUser').value='';$('authPass').value='';setAuthMode('login');showAuth();}
+function logout(){try{localStorage.removeItem(CKEY)}catch(e){}try{localStorage.removeItem(RKEY)}catch(e){}currentUser=null;sbPass=null;S={a:{},f:{},mode:'tutor'};$('authUser').value='';$('authPass').value='';if($('authRemember'))$('authRemember').checked=false;setAuthMode('login');showAuth();}
+async function autoLoginSupa(u,p){ try{ const prog=await sbRpc('mq_login',{p_username:u,p_password:p}); if(prog!==null){ sbPass=p; currentUser=u; S={a:{},f:{},mode:'tutor',lessons:{}}; mergeState(prog); try{localStorage.setItem(CKEY,u)}catch(e){} updateUser(); hideAuth(); showPage('home'); return; } }catch(e){} showAuth(); }
 setAuthMode('login');
 $('authBtn').addEventListener('click',doAuth);
+$('authPass').addEventListener('input',updateMeter);
 $('auth').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doAuth();}});
 $('logoutBtn').addEventListener('click',logout);
 
 /* startup gate */
-(function(){ if(useSupa){ showAuth(); return; } let cu=null;try{cu=localStorage.getItem(CKEY)}catch(e){}
+(function(){ if(useSupa){ let rm=null;try{rm=JSON.parse(localStorage.getItem(RKEY)||'null')}catch(e){} if(rm&&rm.u&&rm.p){ if($('authRemember'))$('authRemember').checked=true; autoLoginSupa(rm.u,rm.p); } else { showAuth(); } return; } let cu=null;try{cu=localStorage.getItem(CKEY)}catch(e){}
   if(cu&&accounts()[cu]){currentUser=cu;loadS();updateUser();hideAuth();showPage('home');}
   else{showAuth();}
 })();
