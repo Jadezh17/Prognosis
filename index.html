@@ -493,6 +493,58 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
 /* ---- Section 3 practice ---- */
 .s3grp{margin-bottom:22px}
 .s3grp .subjhd{margin:0 2px 12px}
+/* ---- CASPer ---- */
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.cgrid{grid-template-columns:1fr}}
+.cbox{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px}
+.cbox h3{font-size:15px;font-weight:800;margin:0 0 10px;letter-spacing:-.01em}
+.cbox p{font-size:13px;line-height:1.55;color:var(--ink2);margin:6px 0}
+.cfacts{list-style:none;margin:0;padding:0}
+.cfacts li{font-size:13px;padding:6px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+.cfacts li:last-child{border-bottom:0}
+.cfacts li b{color:var(--lavink);white-space:nowrap}
+.tenets{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 2px}
+.tenet{font-size:11.5px;font-weight:700;background:var(--lav);color:var(--lavink);border-radius:999px;padding:5px 11px}
+.wpmbands{margin:6px 0 0}
+.wpmbands .b{font-size:12.5px;padding:5px 0;line-height:1.5}
+.wpmbands .b b{display:inline-block;min-width:92px;color:var(--ink)}
+.caselist{display:flex;flex-direction:column;gap:10px}
+.caserow{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:13px 16px;cursor:pointer;text-align:left;width:100%}
+.caserow:hover{border-color:var(--lavink)}
+.caserow.on{border-color:var(--lavink);background:color-mix(in srgb,var(--lavink) 6%,var(--panel))}
+.caserow .ctype{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 9px;flex:none}
+.ctype.typed{background:#eff6ff;color:#1d4ed8}.ctype.video{background:#fef2f2;color:#b91c1c}
+.caserow .cttl{font-weight:700;font-size:14px;flex:1}
+.caserow .cst{font-size:11px;color:var(--muted)}
+.scenario{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--lavink);border-radius:12px;padding:14px 16px;margin:10px 0;font-size:13.5px;line-height:1.6}
+.scenario .slbl{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
+.qblock{margin:14px 0}
+.qblock .ql{font-weight:800;font-size:13.5px;color:var(--ink);margin-bottom:6px}
+.qblock .ql span{color:var(--lavink)}
+.cta{width:100%;min-height:120px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:12px 14px;font:14px/1.6 var(--sans);outline:0}
+.cta:focus{border-color:var(--lavink)}
+.cbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.ctimer{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px;min-width:70px}
+.ctimer.low{color:#d97706}.ctimer.done{color:#dc2626}
+.cwc{font-size:12px;font-weight:700;color:var(--muted)}
+.recwrap{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin:8px 0}
+.recvid{width:260px;max-width:100%;aspect-ratio:4/3;background:#000;border-radius:12px;border:1px solid var(--line);object-fit:cover}
+.recside{flex:1;min-width:220px}
+.recdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#dc2626;margin-right:6px;animation:cblink 1s infinite}
+@keyframes cblink{50%{opacity:.25}}
+.transcript{font-size:12.5px;color:var(--ink2);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:60px;white-space:pre-wrap}
+.fbcard{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;background:var(--panel);box-shadow:var(--shadow)}
+.fbq{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.quart{font-size:12px;font-weight:800;border-radius:999px;padding:4px 12px;color:#fff}
+.q1{background:#b91c1c}.q2{background:#d97706}.q3{background:#2563eb}.q4{background:#16a34a}
+.fbcard ul{margin:6px 0 10px 18px;padding:0}
+.fbcard li{font-size:12.5px;line-height:1.5;margin:3px 0;color:var(--ink2)}
+.modelans{background:color-mix(in srgb,#16a34a 8%,var(--panel));border:1px solid color-mix(in srgb,#16a34a 28%,var(--line));border-radius:12px;padding:12px 14px;margin-top:6px}
+.modelans .ml{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#16a34a;display:block;margin-bottom:5px}
+.modelans p{font-size:13px;line-height:1.6;margin:0}
+.aistat{font-size:11.5px;color:var(--muted);margin:4px 0}
+.keyrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0;font-size:12px}
+.keyrow input{flex:1;min-width:200px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12px;background:var(--panel);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -516,6 +568,11 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
       <button class="navi" data-page="s3"><svg viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg>Section 3<svg class="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
       <div class="subnav" id="s3sub">
         <button data-sub="resources">Resources</button>
+        <button data-sub="practice">Practice</button>
+      </div>
+      <button class="navi" data-page="casper"><svg viewBox="0 0 24 24"><path d="M15 10a3 3 0 1 0-6 0v3a3 3 0 0 0 6 0z"/><path d="M19 10v3a7 7 0 0 1-14 0v-3"/><path d="M12 20v3"/></svg>CASPer<svg class="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+      <div class="subnav" id="caspersub">
+        <button data-sub="guide">Guide</button>
         <button data-sub="practice">Practice</button>
       </div>
       <div class="lbl">Track</div>
@@ -714,6 +771,59 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
       <section id="pageResources" class="hidden">
         <button class="crumb" data-go="home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Back to Home</button>
         <div class="card soon"><span class="ic ic-blue"><svg viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg></span><h2>Resources</h2><p>How this bank works: every passage is original or public-domain, with per-option explanations. Use Tutor mode to learn, Timed mode to test yourself, and tap a “quoted” phrase to find it in the passage.</p></div>
+      </section>
+
+      <section id="pageCasper" class="hidden">
+        <button class="crumb" data-go="home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Back to Home</button>
+        <div class="pagehd">
+          <span class="blob"></span>
+          <div class="in">
+            <span class="pill">CASPer</span>
+            <h1>Situational Judgement Practice</h1>
+            <p>Practise CASPer-style scenarios (for the <a href="https://acuityinsights.app/" target="_blank" rel="noopener">Acuity Insights</a> test): type or record an answer under the clock, then get it marked with a quartile, concise feedback, and a model Q4 rewrite.</p>
+          </div>
+          <div class="art" aria-hidden="true"><span class="bigicon"><svg viewBox="0 0 24 24"><path d="M15 10a3 3 0 1 0-6 0v3a3 3 0 0 0 6 0z"/><path d="M19 10v3a7 7 0 0 1-14 0v-3"/><path d="M12 20v3"/></svg></span></div>
+        </div>
+
+        <div class="subview" data-view="guide">
+          <h2 class="sectitle" id="casperguide"><span>Guide</span><span class="muted" style="font-size:12.5px;font-weight:600">Format, tenets &amp; strategy</span></h2>
+          <div class="cgrid">
+            <div class="cbox">
+              <h3>The format (2026)</h3>
+              <ul class="cfacts">
+                <li><b>65–85 min</b> total (down from 90–110)</li>
+                <li><b>11 scenarios</b> — 4 video-response, 7 typed-response</li>
+                <li><b>2 questions</b> per scenario, <b>scored individually</b></li>
+                <li><b>3.5 min</b> per typed scenario (≈30s framing + 90s/question)</li>
+                <li><b>Skipping a question is costly</b> — each one has its own mark</li>
+              </ul>
+            </div>
+            <div class="cbox">
+              <h3>The nine tenets</h3>
+              <p class="muted" style="margin-top:0">A lens, not a checklist. Ask: am I collaborating? Is this fair to everyone? Am I a realistic human, not a martyr?</p>
+              <div class="tenets"><span class="tenet">Collaboration</span><span class="tenet">Communication</span><span class="tenet">Empathy</span><span class="tenet">Fairness</span><span class="tenet">Ethics</span><span class="tenet">Motivation</span><span class="tenet">Problem solving</span><span class="tenet">Resilience</span><span class="tenet">Self-awareness</span></div>
+            </div>
+            <div class="cbox">
+              <h3>Typing speed is the ceiling</h3>
+              <p>Check your words-per-minute first (<a href="https://10fastfingers.com/typing-test/english" target="_blank" rel="noopener">10fastfingers</a>), then practise at <a href="https://play.typeracer.com/" target="_blank" rel="noopener">TypeRacer</a>.</p>
+              <div class="wpmbands">
+                <div class="b"><b>Under 55:</b> cut all filler — every sentence must hit a tenet. Dot points are fine.</div>
+                <div class="b"><b>55–80:</b> workable throughput — focus on structure and reasoning, don't over-explain point one.</div>
+                <div class="b"><b>80+:</b> a real edge — bank the spare time as thinking time before you type.</div>
+              </div>
+            </div>
+            <div class="cbox">
+              <h3>Scope — the underrated skill</h3>
+              <p>Answer the <b>right</b> question. Most people latch onto the surface conflict; the Q4 reader asks what's <i>really</i> going on — is this a performance issue or a person issue?</p>
+              <p>Before you type: <b>What is the real tension? Who is affected and what does each need? What might I be missing about why this exists?</b> Start with the person, not the problem — and show empathy through actions, not by announcing it (markers spot "non-judgmental / non-confrontational" instantly).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subview hidden" data-view="practice">
+          <h2 class="sectitle" id="casperprac"><span>Practice</span><span class="muted" style="font-size:12.5px;font-weight:600">Timed · marked · with a model answer</span></h2>
+          <div id="casperMount"></div>
+        </div>
       </section>
 
       <!-- PROGRESS -->
@@ -1149,7 +1259,7 @@ function renderProgress(){
 }
 
 /* ---------------- navigation ---------------- */
-const PAGES={home:'pageHome',s1:'pageS1',s2:'pageS2',s3:'pageS3',resources:'pageResources',progress:'pageProgress'};
+const PAGES={home:'pageHome',s1:'pageS1',s2:'pageS2',s3:'pageS3',casper:'pageCasper',resources:'pageResources',progress:'pageProgress'};
 function setSub(sec,view){const pg=$(PAGES[sec]);if(!pg)return;pg.querySelectorAll('.subview').forEach(v=>v.classList.toggle('hidden',v.dataset.view!==view));const sub=$(sec+'sub');if(sub)sub.querySelectorAll('[data-sub]').forEach(b=>b.classList.toggle('on',b.dataset.sub===view));try{window.scrollTo(0,0);$('home').querySelector('.main').scrollTo(0,0);}catch(e){}}
 function showPage(p){
   if(!PAGES[p]) p='home';
@@ -1158,14 +1268,204 @@ function showPage(p){
   if(p==='s1') renderSection1();
   if(p==='s2') renderSection2();
   if(p==='s3') renderS3Practice();
+  if(p==='casper') renderCasper();
   if(p==='progress') renderProgress();
   if(p==='s2'||p==='s3') setSub(p,'resources');
+  if(p==='casper') setSub('casper','guide');
   closeNav();
   try{$('home').querySelector('.main').scrollTo(0,0);window.scrollTo(0,0);}catch(e){}
 }
 document.querySelectorAll('.navi[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'); if(g){showPage(g.dataset.go);} const s=e.target.closest('[data-soon]'); if(s){showPage(s.closest('[data-soon]').dataset.soon.includes('Written')?'s2':'s3');}});
 $('s1sub').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;showPage('s1');const map={top:'pageS1',topics:'topics'};const el=$(map[b.dataset.sub]);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:b.dataset.sub==='top'?'start':'center'}),60);});
+(function(){const cs=$('caspersub');if(cs)cs.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;showPage('casper');setSub('casper',b.dataset.sub);});})();
+
+/* ============ CASPer practice ============ */
+const CASES=[
+ {id:'c-cheat',type:'typed',title:'Integrity — a mentee cheating',theme:'Ethics · empathy',
+  scenario:'You are a senior peer-mentor in your university’s chemistry lab. During a practical, you notice Aisha — a first-year you’ve mentored all semester, and who has worked hard — quietly copying another student’s numerical results into her own report.',
+  qs:[
+   {stem:'What would you do?',
+    model:'My first instinct is that something is off, because this is out of character for her. After the practical I’d check in with Aisha privately and genuinely — asking how she’s finding things before I mention what I saw. I’d share my observation without accusing, and ask if she’s okay, because she’s my priority in that moment. I’d encourage her to speak to the demonstrator herself, since owning it usually brings leniency, and offer to go with her so she isn’t alone. Afterwards I’d offer to work through the material with her so she doesn’t feel pushed to this again.'},
+   {stem:'You later learn Aisha’s mother was admitted to hospital last week. Does this change your approach?',
+    model:'It changes my empathy, not the underlying issue. Knowing she’s under real strain, I’d lead even more gently and ask how she and her family are coping before anything else — practical support may matter more than the report. It doesn’t erase the integrity problem, but it reframes it as a person who was overwhelmed, not someone acting in bad faith. I’d still encourage her to disclose, because the context makes leniency likely, and I’d point her to the university’s special-consideration and counselling services. I’d also check my own assumptions — I don’t have the full picture.'}]},
+ {id:'c-team',type:'typed',title:'A teammate slipping',theme:'Self-awareness · collaboration',
+  scenario:'You lead a group assignment. One teammate, Marcus, has missed two internal deadlines and the work he has submitted is below his usual standard. The final hand-in is in five days.',
+  qs:[
+   {stem:'What do you do?',
+    model:'Before managing the deadline, I’d find out whether this is a performance issue or a person issue. I’d speak to Marcus privately and ask how he’s doing — genuinely — before raising the work, because a sudden drop from his usual standard usually means something has changed. If something is going on, I’d focus on support and, with the team, redistribute fairly so no one is overloaded. Then I’d clarify shared expectations for the last five days collaboratively, not as an ultimatum. The goal is to get the best from the team and from Marcus, not to catch him out.'},
+   {stem:'What might you be getting wrong about this situation?',
+    model:'Plenty — and naming it is the point. I may have assumed Marcus is slacking when he could be struggling personally, unwell, or juggling work. I might have set unclear expectations, or allocated him more than his share without realising. My own communication could be part of the problem if I didn’t check in sooner. It’s also possible his “lower standard” reflects a task he’s less confident in rather than reduced effort. Assuming bad intent would damage the team; staying curious and turning the lens on my own leadership is more likely to fix it.'}]},
+ {id:'c-roster',type:'typed',title:'Two staff, one day off',theme:'Fairness · communication',
+  scenario:'You manage the weekend roster at a cafe. Two staff, Priya and Tom, have each requested the same Saturday off for events that matter to them. Only one person can be spared.',
+  qs:[
+   {stem:'How do you decide, and how do you communicate it?',
+    model:'I’d aim for a decision that is fair and seen to be fair. First I’d gather a little more information from each — what the event is, how fixed it is, and whether either has had recent requests granted — so I’m using consistent criteria, not favouritism. I’d look for a creative fix before choosing: a shift swap, splitting the day, or asking another staff member to cover. If I still must choose, I’d apply a transparent rule (e.g. first-requested, or rotating priority) and tell both in person, explaining the reasoning and acknowledging the disappointment honestly.'},
+   {stem:'Tom reacts angrily and accuses you of favouritism. How do you respond?',
+    model:'I’d stay calm and not take it personally — his reaction shows the event mattered. I’d acknowledge his frustration genuinely before defending anything, then walk him through the criteria I used so the decision is transparent rather than personal. I’d invite his perspective in case I’ve missed something, and offer what I can — help finding a swap, or priority next time. Privately I’d also reflect on whether my process really was consistent. The aim is to keep his trust and the working relationship intact, even though I can’t give him the answer he wanted.'}]},
+ {id:'c-friend',type:'video',title:'A friend wants to drop out',theme:'Empathy · resilience',
+  scenario:'Your close friend Sam calls you, upset. They’ve just failed a subject they needed to progress and are talking about dropping out of university altogether.',
+  qs:[
+   {stem:'What would you say to Sam?',
+    model:'I’d listen first and let Sam feel heard before offering anything — this is a moment for presence, not fixing. I’d acknowledge how crushing this feels and resist minimising it or jumping to “it’ll be fine”. Once they’ve vented, I’d gently remind them that a decision made tonight, while they’re this raw, doesn’t have to be final, and that failing one subject rarely closes every door. I’d point back to times they’ve come through hard patches. When they’re ready, I’d offer to help look at options together — a re-sit, talking to the faculty — so they don’t face it alone.'},
+   {stem:'Sam asks you not to tell anyone, including their family. How do you handle that?',
+    model:'I’d respect their confidence, because trust is what lets them keep talking to me. The one line I’d hold is safety — if I heard anything suggesting they might harm themselves, I’d tell them gently that I care too much to keep that private and would help them get support. Short of that, I’d keep it between us, but I’d encourage them to lean on people who can help, and offer to be there — even in the room — when they feel ready to tell their family. I’d check in with them again rather than leaving it.'}]},
+ {id:'c-boundary',type:'video',title:'Asked to sign something unseen',theme:'Ethics · boundaries',
+  scenario:'You volunteer at a community centre. An elderly regular, Mr Lee, asks you to help him fill in a government financial form, and also to “just sign as a witness” on another document you haven’t read.',
+  qs:[
+   {stem:'What do you do?',
+    model:'I’d gladly help him with the form — that’s what I’m here for — sitting with him and going through it at his pace. The witnessing I’d decline, warmly but firmly: I can’t sign something I haven’t read, and doing so could actually put him at risk if the document isn’t what he thinks. I’d explain that it’s to protect him, not to brush him off. Then I’d help him find the right person to witness it properly — a staff member, JP or the issuing office — so he still gets it done. Keeping it kind matters as much as holding the line.'},
+   {stem:'Mr Lee becomes insistent, saying the last volunteer always signed for him. How do you respond?',
+    model:'I’d stay patient and not let the pressure move me. I’d acknowledge that he’s used to help and that it’s frustrating to be told no, so he doesn’t feel rejected. Then I’d gently restate why I can’t witness something unread — framed around protecting him and his interests, not rules for their own sake. Whether or not a previous volunteer did it doesn’t change what’s right or safe now. I’d immediately pivot to the solution — walking him to someone who can witness it properly today — so the boundary comes with a path forward, and his dignity stays intact.'}]},
+ {id:'c-error',type:'typed',title:'Your error reached the client slides',theme:'Accountability · ethics',
+  scenario:'You’re part of a group presenting to a client tomorrow. You realise a data error you introduced has made it into the final slides, and it changes one of the key figures.',
+  qs:[
+   {stem:'What do you do?',
+    model:'I’d own it straight away rather than hope it slips by. I’d tell the team as soon as I notice, explain exactly what’s wrong and how far it spreads, and take responsibility without over-dramatising. Then I’d focus on the fix — correcting the figure, checking anything downstream that relied on it, and updating the slides tonight. If the error affects a commitment already made to the client, I’d flag that it may need a correction or a note. Finally I’d suggest a quick check step so a single mistake can’t reach a client deck unseen again.'},
+   {stem:'A teammate suggests just not mentioning it and hoping no one notices. How do you respond?',
+    model:'I’d push back respectfully but clearly. I understand the instinct — no one wants to look bad the night before — but hiding a known error risks far worse: if the client catches it, we lose their trust and the team’s credibility, and it’s on all of us. I’d frame honesty as the thing that protects the team, not exposes it, and point out that a confident, corrected figure looks far better than a wrong one defended. Then I’d make it easy to do the right thing — offer to fix it myself and own the mistake so no one else has to carry it.'}]}
+];
+let cCur=null, cTimer=null, cLeft=210, cRunning=false;
+let mediaStream=null, mediaRec=null, recChunks=[], recognizer=null;
+function ckey(){return pkey()+'::casper'}
+function cfmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function cpaint(){const t=$('cTimerEl');if(!t)return;t.textContent=cfmt(cLeft);t.classList.toggle('low',cLeft<=45&&cLeft>0);t.classList.toggle('done',cLeft<=0);}
+function cTick(){cLeft--;if(cLeft<=0){cLeft=0;cStop();cpaint();return;}cpaint();}
+function cStart(){if(cRunning){cStop();return;}cRunning=true;$('cStartBtn').textContent='Pause';cTimer=setInterval(cTick,1000);}
+function cStop(){cRunning=false;clearInterval(cTimer);const b=$('cStartBtn');if(b)b.textContent=cLeft<=0?'Time up':'Resume';}
+function cReset(){cStop();cLeft=210;cpaint();const b=$('cStartBtn');if(b)b.textContent='Start 3:30';}
+function aiKey(){try{return localStorage.getItem('casper-aikey')||''}catch(e){return''}}
+function renderCasper(){
+  const m=$('casperMount'); if(!m) return;
+  if(cCur){ renderCase(); return; }
+  const rows=CASES.map(c=>`<button class="caserow" data-case="${c.id}"><span class="ctype ${c.type}">${c.type==='video'?'Video':'Typed'}</span><span class="cttl">${esc(c.title)}<br><span class="cst">${esc(c.theme)}</span></span><span class="arr">▶</span></button>`).join('');
+  const key=aiKey();
+  m.innerHTML=`<p class="muted" style="margin:0 0 10px;font-size:13px">Pick a scenario. Typed scenarios run a 3:30 timer for both questions; video scenarios let you record yourself and auto-transcribe. Then press <b>Mark my answer</b>.</p>`+
+    `<div class="caselist">${rows}</div>`+
+    `<div class="cbox" style="margin-top:16px"><h3>AI marking</h3><p class="aistat" id="aiStat"></p><div class="keyrow"><input id="aiKeyInput" type="password" placeholder="Optional: paste your Anthropic API key (sk-ant-…)" value="${key?'••••••••':''}"><button class="fpill" id="aiKeySave">Save key</button><button class="fpill" id="aiKeyClear">Clear</button></div><p class="muted" style="font-size:11.5px;margin:4px 0 0">On the claude.ai version, marking uses Claude automatically. On the public site, either add your own Anthropic key (stored only in your browser) for live AI marking, or you’ll get an instant rubric-based score with a model answer either way.</p></div>`;
+  updateAiStat();
+}
+function updateAiStat(){const s=$('aiStat');if(!s)return;const hasSample=!!(window.claude&&window.claude.use);s.textContent=hasSample?'Claude marking available on this version.':(aiKey()?'Live AI marking enabled via your API key.':'Rubric-based marking active (add a key for live AI).');}
+function renderCase(){
+  const c=cCur, m=$('casperMount');
+  const back=`<button class="fpill" id="cBack">← All scenarios</button>`;
+  let body=`<div style="margin:8px 0 12px">${back}</div><div class="caserow on" style="cursor:default"><span class="ctype ${c.type}">${c.type==='video'?'Video':'Typed'}</span><span class="cttl">${esc(c.title)}</span></div>`;
+  body+=`<div class="scenario"><span class="slbl">Scenario</span>${esc(c.scenario)}</div>`;
+  if(c.type==='typed'){
+    body+=`<div class="cbar"><span class="ctimer" id="cTimerEl">3:30</span><button class="fpill" id="cStartBtn">Start 3:30</button><button class="fpill" id="cResetBtn">Reset</button><span class="sp" style="flex:1"></span><span class="cwc" id="cWc">0 words</span></div>`;
+    c.qs.forEach((q,i)=>{ body+=`<div class="qblock"><div class="ql"><span>Q${i+1}.</span> ${esc(q.stem)}</div><textarea class="cta" data-ans="${i}" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="Type your response…"></textarea></div>`; });
+  } else {
+    body+=`<div class="recwrap"><video class="recvid" id="recVid" autoplay muted playsinline></video><div class="recside"><div class="cbar"><span class="ctimer" id="cTimerEl">3:30</span><button class="fpill" id="recBtn">● Record</button><button class="fpill" id="recReset" hidden>Re-record</button></div><div id="recState" class="aistat">Allow camera &amp; microphone, then record your spoken answer. A live transcript is captured for marking.</div></div></div>`;
+    c.qs.forEach((q,i)=>{ body+=`<div class="qblock"><div class="ql"><span>Q${i+1}.</span> ${esc(q.stem)}</div><div class="transcript" id="tr${i}" contenteditable="true" data-ans="${i}">(your transcript appears here — you can edit it)</div></div>`; });
+  }
+  body+=`<div class="cbar"><button class="btnk sm" id="cMark">Mark my answer</button><button class="btnk ghost sm" id="cModelBtn">Show model answers</button></div><div id="cFeedback"></div>`;
+  m.innerHTML=body;
+  if(c.type==='typed'){ cReset(); const upd=()=>{let w=0;m.querySelectorAll('.cta').forEach(t=>{const v=t.value.trim();w+=v?v.split(/\s+/).length:0;});const el=$('cWc');if(el)el.textContent=w+(w===1?' word':' words');}; m.querySelectorAll('.cta').forEach(t=>t.addEventListener('input',upd)); }
+  else { cReset(); }
+}
+function getAnswers(){const m=$('casperMount');const out=[];cCur.qs.forEach((q,i)=>{const t=m.querySelector('[data-ans="'+i+'"]');let v='';if(t){v=(t.value!==undefined?t.value:t.textContent)||'';}if(v.trim()==='(your transcript appears here — you can edit it)')v='';out.push(v.trim());});return out;}
+/* ---- marking ---- */
+function tenetSignals(ans){
+  const a=' '+ans.toLowerCase()+' ';
+  const sig={};
+  sig.buzz=/non.?(judg(e)?mental|confrontational)/.test(a);
+  sig.empathy=/(feel|feeling|understand|imagine|how (he|she|they|you).?(re| are)|are you ok|how are you|must be|vulnerable|anxious|ashamed|overwhelmed|struggl)/.test(a);
+  sig.person=/(ask (if|how).*(ok|doing|feel)|check in|how (he|she|they).?s doing|before (i|mentioning)|priority|are you ok)/.test(a);
+  sig.support=/(offer to|go with|stand by|help (him|her|them|them)|support|alongside|together|not alone|be there|accompany)/.test(a);
+  sig.selfaware=/(my own|am i|i might|i may|assum|reflect|getting wrong|i could be|turn the lens|my (communication|workload|leadership))/.test(a);
+  sig.problem=/(going forward|in future|prevent|study (tips|notes|strateg)|re-?sit|alternativ|a plan|follow.?up|re-?do|leniency|resolve)/.test(a);
+  sig.fair=/(fair|unfair|everyone|equit|integrity|honest|transparent|consistent|favouritism|trust)/.test(a);
+  sig.scope=/(gather|find out|more information|understand (what|why)|what.?s (really|actually) (going on|happen)|before making|before i judge|out of character|person issue|performance issue)/.test(a);
+  return sig;
+}
+function heuristicMark(ans,q){
+  const words=ans?ans.split(/\s+/).filter(Boolean).length:0;
+  if(words<8){return{quartile:'Q1',feedback:['Too short to show your reasoning — markers need to see your thinking. Even dot points work.','Start with the person and name at least two tenets (e.g. empathy, fairness).'],model:q.model};}
+  const s=tenetSignals(ans);
+  const groups=['empathy','person','support','selfaware','problem','fair','scope'];
+  let hit=groups.filter(g=>s[g]).length;
+  let quart;
+  if(hit<=1)quart='Q1'; else if(hit===2)quart='Q2'; else if(hit<=4)quart='Q3'; else quart='Q4';
+  if(s.buzz && (quart==='Q4'))quart='Q3';
+  const fb=[];
+  if(s.buzz)fb.push('Drop "non-judgmental / non-confrontational" — markers read it as a scripted cue. Show the attitude through what you do instead.');
+  if(!s.person&&!s.empathy)fb.push('Lead with the person: acknowledge how they might feel and check they’re okay before acting.');
+  else fb.push('Good empathy — you engage with how the person feels.');
+  if(!s.scope)fb.push('Widen the scope: gather information and ask what’s really going on before judging.');
+  if(!s.selfaware)fb.push('Add self-awareness — turn the lens on yourself (your assumptions, your role).');
+  if(!s.support)fb.push('Offer concrete support (go with them, follow up) rather than just stating the right action.');
+  if(!s.fair)fb.push('Make the fairness/ethics explicit so your reasoning is visible.');
+  if(quart==='Q4')fb.unshift('Strong, human answer that works the problem from several angles.');
+  return{quartile:quart,feedback:fb.slice(0,4),model:q.model};
+}
+async function aiMark(ans,q){
+  const instr='You are an experienced CASPer (Acuity Insights situational-judgement test) marker. CASPer assesses nine tenets: collaboration, communication, empathy, fairness, ethics, motivation, problem solving, resilience, self-awareness — plus "scope" (answering the real problem; starting with the person, not the surface conflict). Candidates answer in ~90 seconds so answers are short; judge DEPTH of reasoning and empathy, not length. Treat "non-judgmental/non-confrontational" as a scripted cue that caps a score. Return ONLY JSON: {"quartile":"Q1|Q2|Q3|Q4","feedback":["2-4 short, specific bullets"],"model":"a rewritten high-Q4 answer, natural and concise, 80-120 words"}.';
+  const input=instr+'\n\nSCENARIO: '+cCur.scenario+'\n\nQUESTION: '+q.stem+'\n\nCANDIDATE ANSWER: '+(ans||'(blank)');
+  // 1) claude.use('sample')
+  try{ if(window.claude&&claude.use){ const sample=await claude.use('sample'); if(sample){ const r=await sample.json(input,{modelTier:'quick'}); if(r&&r.quartile) return r; } } }catch(e){}
+  // 2) user Anthropic key
+  const key=aiKey();
+  if(key){
+    try{
+      const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-3-5-haiku-latest',max_tokens:600,messages:[{role:'user',content:input+'\n\nReturn only the JSON.'}]})});
+      const j=await res.json(); const txt=(j.content&&j.content[0]&&j.content[0].text)||''; const mt=txt.match(/\{[\s\S]*\}/); if(mt){const r=JSON.parse(mt[0]); if(r.quartile) return r;}
+    }catch(e){}
+  }
+  // 3) fallback
+  return heuristicMark(ans,q);
+}
+async function doMark(){
+  const ans=getAnswers(); const fb=$('cFeedback');
+  fb.innerHTML='<p class="aistat">Marking your answers…</p>';
+  const results=[];
+  for(let i=0;i<cCur.qs.length;i++){ results.push(await aiMark(ans[i],cCur.qs[i])); }
+  let h='';
+  results.forEach((r,i)=>{
+    const q=(r.quartile||'Q3').toLowerCase().replace(/[^q1-4]/g,'');
+    const bullets=(r.feedback||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+    h+=`<div class="fbcard"><div class="fbq"><span class="quart ${q}">${esc(r.quartile||'Q3')}</span><b style="font-size:13px">Q${i+1}. ${esc(cCur.qs[i].stem)}</b></div><ul>${bullets}</ul><div class="modelans"><span class="ml">Model Q4 answer</span><p>${esc(r.model||cCur.qs[i].model)}</p></div></div>`;
+  });
+  fb.innerHTML=h; try{fb.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
+}
+function showModels(){const fb=$('cFeedback');fb.innerHTML=cCur.qs.map((q,i)=>`<div class="fbcard"><b style="font-size:13px">Q${i+1}. ${esc(q.stem)}</b><div class="modelans"><span class="ml">Model Q4 answer</span><p>${esc(q.model)}</p></div></div>`).join('');}
+/* ---- video recording ---- */
+async function startRec(){
+  const vid=$('recVid'), st=$('recState');
+  try{
+    mediaStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+    vid.srcObject=mediaStream; recChunks=[];
+    mediaRec=new MediaRecorder(mediaStream);
+    mediaRec.ondataavailable=e=>{if(e.data.size)recChunks.push(e.data)};
+    mediaRec.onstop=()=>{const blob=new Blob(recChunks,{type:recChunks[0]?recChunks[0].type:'video/webm'});vid.srcObject=null;vid.src=URL.createObjectURL(blob);vid.muted=false;vid.controls=true;};
+    mediaRec.start();
+    // live transcript
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(SR){ recognizer=new SR(); recognizer.continuous=true; recognizer.interimResults=true; recognizer.lang='en-AU';
+      let active=0; const trs=$('casperMount').querySelectorAll('.transcript'); if(trs[0]&&trs[0].textContent.startsWith('('))trs[0].textContent='';
+      recognizer.onresult=ev=>{let fin='';for(let k=ev.resultIndex;k<ev.results.length;k++){if(ev.results[k].isFinal)fin+=ev.results[k][0].transcript;}if(fin){const el=trs[active]||trs[0];el.textContent=(el.textContent+' '+fin).trim();}};
+      recognizer.onerror=()=>{}; recognizer.start();
+      if(trs[1]){ /* let user click into Q2 box to direct transcript */ trs.forEach((t,ix)=>t.addEventListener('focus',()=>{active=ix; if(t.textContent.startsWith('('))t.textContent='';})); }
+    } else { st.innerHTML='Speech-to-text isn’t supported in this browser — you can type your spoken answer into the boxes instead.'; }
+    st.innerHTML='<span class="recdot"></span>Recording… click Stop when done.';
+    $('recBtn').textContent='■ Stop'; cReset(); cStart();
+  }catch(e){ st.innerHTML='Couldn’t access camera/microphone ('+esc(e.name||'blocked')+'). You can type your spoken answer into the boxes instead — on the claude.ai preview, camera access may be blocked, so use the live GitHub site.'; }
+}
+function stopRec(){try{if(mediaRec&&mediaRec.state!=='inactive')mediaRec.stop()}catch(e){} try{if(recognizer)recognizer.stop()}catch(e){} try{if(mediaStream)mediaStream.getTracks().forEach(t=>t.stop())}catch(e){} cStop(); const b=$('recBtn');if(b)b.textContent='● Record'; const rr=$('recReset');if(rr)rr.hidden=false; const st=$('recState');if(st)st.innerHTML='Recorded. Review it above, edit the transcript if needed, then Mark.';}
+/* delegated clicks for CASPer */
+(function(){const m=$('casperMount'); if(!m) return;
+  m.addEventListener('click',e=>{
+    const cse=e.target.closest('[data-case]'); if(cse){cCur=CASES.find(c=>c.id===cse.dataset.case);renderCase();return;}
+    if(e.target.closest('#cBack')){cCur=null;stopRec();renderCasper();return;}
+    if(e.target.closest('#cStartBtn')){cStart();return;}
+    if(e.target.closest('#cResetBtn')){cReset();return;}
+    if(e.target.closest('#cMark')){doMark();return;}
+    if(e.target.closest('#cModelBtn')){showModels();return;}
+    if(e.target.closest('#recBtn')){const b=$('recBtn');if(b.textContent.indexOf('Stop')>=0)stopRec();else startRec();return;}
+    if(e.target.closest('#recReset')){startRec();return;}
+    if(e.target.closest('#aiKeySave')){const v=$('aiKeyInput').value.trim();if(v&&v.indexOf('•')<0){try{localStorage.setItem('casper-aikey',v)}catch(e){}$('aiKeyInput').value='••••••••';}updateAiStat();return;}
+    if(e.target.closest('#aiKeyClear')){try{localStorage.removeItem('casper-aikey')}catch(e){}$('aiKeyInput').value='';updateAiStat();return;}
+  });
+})();
 
 /* theme + mobile nav */
 $('themeBtn').addEventListener('click',()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem(KEY+'-theme',r.dataset.theme)}catch(e){}});
