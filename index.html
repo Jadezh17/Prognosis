@@ -590,16 +590,23 @@ let S={a:{},f:{},mode:'tutor'};
 let currentUser=null;
 function pkey(){return KEY+'::'+(currentUser||'guest')}
 function loadS(){S={a:{},f:{},mode:'tutor'};try{const s=JSON.parse(localStorage.getItem(pkey())||'null'); if(s&&s.a) S=Object.assign(S,s);}catch(e){}}
-function save(){try{localStorage.setItem(pkey(),JSON.stringify(S))}catch(e){} if(DB&&currentUser){clearTimeout(dbWriteTimer);dbWriteTimer=setTimeout(pushUp,800);}}
+function save(){try{localStorage.setItem(pkey(),JSON.stringify(S))}catch(e){} if(useSupa){ if(currentUser&&sbPass){clearTimeout(dbWriteTimer);dbWriteTimer=setTimeout(supaSave,800);} } else if(DB&&currentUser){clearTimeout(dbWriteTimer);dbWriteTimer=setTimeout(pushUp,800);}}
 function accounts(){try{return JSON.parse(localStorage.getItem(AKEY)||'{}')||{}}catch(e){return {}}}
 function saveAccounts(a){try{localStorage.setItem(AKEY,JSON.stringify(a))}catch(e){}}
+/* ---- Supabase shared backend (works on any host, including the public site) ---- */
+const SUPA_URL='https://ytmzdbipkmjxjugbollx.supabase.co';
+const SUPA_KEY='sb_publishable_SPg4OPL8J32LEWx-4z0eHw_2tSTOLsM';
+const useSupa=!!(SUPA_URL&&SUPA_KEY);
+let sbPass=null;
+async function sbRpc(fn,body){ const r=await fetch(SUPA_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}); const t=await r.text(); if(!r.ok) throw new Error('rpc '+r.status+' '+t); return t?JSON.parse(t):null; }
+function supaSave(){ if(!useSupa||!currentUser||!sbPass) return; try{ sbRpc('mq_save',{p_username:currentUser,p_password:sbPass,p_data:{a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor'}}).catch(function(){}); }catch(e){} }
 /* ---- shared database sync (claude.ai runtime); falls back to localStorage ---- */
 let DB=null, dbWriteTimer=null;
 function pushUp(){ if(!DB||!currentUser) return; try{ DB.collection('progress').doc(currentUser).set({a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',u:Date.now()}).catch(function(){}); }catch(e){} }
 function mergeState(d){ if(!d) return; S.a=Object.assign({},d.a||{},S.a||{}); S.f=Object.assign({},d.f||{},S.f||{}); S.lessons=Object.assign({},d.lessons||{},S.lessons||{}); if(!S.mode&&d.mode)S.mode=d.mode; }
 function refreshVisible(){ try{ if(!$('pageS1').classList.contains('hidden')) renderSection1(); if(!$('pageProgress').classList.contains('hidden')) renderProgress(); }catch(e){} }
 async function syncDown(){ if(!DB||!currentUser) return; try{ const snap=await DB.collection('progress').doc(currentUser).get(); if(snap.exists) mergeState(snap.data()); save(); refreshVisible(); }catch(e){} }
-(async function(){ try{ if(window.claude&&claude.use){ DB=await claude.use('db'); } }catch(e){ DB=null; } if(DB&&currentUser) syncDown(); })();
+(async function(){ if(useSupa) return; try{ if(window.claude&&claude.use){ DB=await claude.use('db'); } }catch(e){ DB=null; } if(DB&&currentUser) syncDown(); })();
 try{const th=localStorage.getItem(KEY+'-theme'); if(th) document.documentElement.dataset.theme=th;}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -856,6 +863,25 @@ async function doAuth(){
   const u=$('authUser').value.trim(), p=$('authPass').value, key=u.toLowerCase();
   if(!u){$('authErr').textContent='Please enter a username.';return}
   if(p.length<4){$('authErr').textContent='Password must be at least 4 characters.';return}
+  if(useSupa){
+    $('authErr').textContent='…'; $('authBtn').disabled=true;
+    try{
+      if(authMode==='signup'){
+        const ok=await sbRpc('mq_signup',{p_username:u,p_password:p});
+        if(ok===false){$('authErr').textContent='That username is taken — try signing in instead.';$('authBtn').disabled=false;return}
+        sbPass=p; currentUser=key; S={a:{},f:{},mode:'tutor',lessons:{}};
+      } else {
+        const prog=await sbRpc('mq_login',{p_username:u,p_password:p});
+        if(prog===null){$('authErr').textContent='Wrong username or password.';$('authBtn').disabled=false;return}
+        sbPass=p; currentUser=key; S={a:{},f:{},mode:'tutor',lessons:{}}; mergeState(prog);
+      }
+    }catch(e){$('authErr').textContent='Could not reach the server — check your connection and try again.';$('authBtn').disabled=false;return}
+    $('authBtn').disabled=false; $('authErr').textContent='';
+    try{localStorage.setItem(CKEY,currentUser)}catch(e){}
+    try{localStorage.setItem(pkey(),JSON.stringify(S))}catch(e){}
+    $('authPass').value=''; updateUser(); hideAuth(); showPage('home');
+    return;
+  }
   const accs=accounts();
   let a=accs[key];
   if(!a && DB){ try{const s=await DB.collection('accounts').doc(key).get(); if(s.exists){a=s.data(); accs[key]=a; saveAccounts(accs);}}catch(e){} }
@@ -868,14 +894,14 @@ async function doAuth(){
   }
 }
 function enter(key){currentUser=key;try{localStorage.setItem(CKEY,key)}catch(e){}loadS();$('authPass').value='';updateUser();hideAuth();showPage('home');syncDown();}
-function logout(){try{localStorage.removeItem(CKEY)}catch(e){}currentUser=null;S={a:{},f:{},mode:'tutor'};$('authUser').value='';$('authPass').value='';setAuthMode('login');showAuth();}
+function logout(){try{localStorage.removeItem(CKEY)}catch(e){}currentUser=null;sbPass=null;S={a:{},f:{},mode:'tutor'};$('authUser').value='';$('authPass').value='';setAuthMode('login');showAuth();}
 setAuthMode('login');
 $('authBtn').addEventListener('click',doAuth);
 $('auth').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doAuth();}});
 $('logoutBtn').addEventListener('click',logout);
 
 /* startup gate */
-(function(){let cu=null;try{cu=localStorage.getItem(CKEY)}catch(e){}
+(function(){ if(useSupa){ showAuth(); return; } let cu=null;try{cu=localStorage.getItem(CKEY)}catch(e){}
   if(cu&&accounts()[cu]){currentUser=cu;loadS();updateUser();hideAuth();showPage('home');}
   else{showAuth();}
 })();
