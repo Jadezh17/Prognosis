@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mindquill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sans:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --serif:Georgia,'Iowan Old Style','Times New Roman',serif;
+  --bg:#f6f6f8;--panel:#ffffff;--ink:#17181b;--ink2:#2b2d33;--muted:#73767e;--line:#ececf0;--soft:#f3f3f6;
+  --lav:#efedfb;--lav2:#e7e4f9;--lavink:#5b4fd6;
+  --ok:#2f7d4f;--ok-bg:#e9f4ee;--bad:#b4342a;--bad-bg:#fbecea;--mid:#3b5ba6;--mid-bg:#ecf0fb;
+  --flag:#b06a1f;--flag-bg:#fbf1e3;
+  --mark:#ffe9a8;--sel:#f0eefb;
+  --radius:22px;--r2:16px;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.05);
+  --shadow2:0 2px 6px rgba(16,24,40,.06),0 14px 36px rgba(16,24,40,.08);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#101114;--panel:#191a1e;--ink:#edeef1;--ink2:#d4d6db;--muted:#9a9da4;--line:#2a2c31;--soft:#202228;
+  --lav:#241f3d;--lav2:#2b2550;--lavink:#b4a9f5;
+  --ok:#5cc985;--ok-bg:#16301f;--bad:#e2857b;--bad-bg:#331f1c;--mid:#8fb0f0;--mid-bg:#1c2336;
+  --flag:#e0a35c;--flag-bg:#30250f;--mark:#4a4733;--sel:#241f3d;
+  --shadow:0 1px 2px rgba(0,0,0,.4);--shadow2:0 10px 30px rgba(0,0,0,.5);
+}}
+:root[data-theme="dark"]{
+  --bg:#101114;--panel:#191a1e;--ink:#edeef1;--ink2:#d4d6db;--muted:#9a9da4;--line:#2a2c31;--soft:#202228;
+  --lav:#241f3d;--lav2:#2b2550;--lavink:#b4a9f5;
+  --ok:#5cc985;--ok-bg:#16301f;--bad:#e2857b;--bad-bg:#331f1c;--mid:#8fb0f0;--mid-bg:#1c2336;
+  --flag:#e0a35c;--flag-bg:#30250f;--mark:#4a4733;--sel:#241f3d;
+  --shadow:0 1px 2px rgba(0,0,0,.4);--shadow2:0 10px 30px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+input{font:inherit}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+h1,h2,h3,h4{margin:0}
+svg{display:block}
+
+/* ============ app shell ============ */
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+/* sidebar */
+.side{background:var(--panel);border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 10px 18px;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.brand .logo{width:30px;height:30px;border-radius:9px;background:var(--ink);color:var(--panel);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:none}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav .lbl{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:14px 12px 4px}
+.navi{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;border-radius:12px;padding:10px 12px;font-weight:600;font-size:14.5px;color:var(--ink2);transition:background .12s}
+.navi svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.85}
+.navi:hover{background:var(--soft)}
+.navi.on{background:var(--lav);color:var(--lavink)}
+.navi.on svg{opacity:1}
+.navi .chev{margin-left:auto;width:15px;height:15px;opacity:.6}
+.subnav{display:flex;flex-direction:column;gap:1px;margin:2px 0 4px 20px;padding-left:12px;border-left:1.5px solid var(--line)}
+.subnav button{border:0;background:none;text-align:left;padding:7px 10px;border-radius:9px;font-size:13.5px;font-weight:500;color:var(--muted)}
+.subnav button:hover{background:var(--soft);color:var(--ink)}
+.side .grow{flex:1}
+
+/* main column */
+.main{min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(8px);display:flex;align-items:center;gap:14px;padding:16px 28px}
+.search{flex:1;max-width:560px;display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 16px;box-shadow:var(--shadow)}
+.search svg{width:17px;height:17px;fill:none;stroke:var(--muted);stroke-width:1.9;flex:none}
+.search input{border:0;background:none;outline:0;flex:1;color:var(--ink);font-size:14px}
+.topbar .sp{flex:1}
+.iconbtn{width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--panel);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);color:var(--muted)}
+.iconbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9}
+.iconbtn:hover{color:var(--ink)}
+.avatar{width:40px;height:40px;border-radius:999px;background:var(--lav2);color:var(--lavink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:none;box-shadow:var(--shadow)}
+.content{padding:6px 28px 70px;max-width:1120px;width:100%}
+.scrim{display:none}
+
+/* mobile */
+.menu-btn{display:none}
+@media(max-width:880px){
+  .app{grid-template-columns:1fr}
+  .side{position:fixed;left:0;top:0;z-index:40;width:270px;transform:translateX(-100%);transition:transform .22s;box-shadow:var(--shadow2)}
+  .app.navopen .side{transform:none}
+  .scrim{display:none;position:fixed;inset:0;background:rgba(10,10,14,.4);z-index:35}
+  .app.navopen .scrim{display:block}
+  .menu-btn{display:flex}
+  .topbar{padding:14px 16px}
+  .content{padding:4px 16px 80px}
+}
+
+/* ============ cards / buttons ============ */
+.card{background:var(--panel);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--lav);color:var(--lavink);border-radius:999px;padding:6px 14px;font-weight:700;font-size:12.5px;letter-spacing:.02em}
+.btnk{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:var(--ink);color:var(--panel);border-radius:999px;padding:12px 22px;font-weight:600;font-size:14.5px;box-shadow:var(--shadow)}
+.btnk:hover{opacity:.9}
+.btnk.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btnk.ghost:hover{background:var(--soft);opacity:1}
+.btnk.sm{padding:8px 16px;font-size:13.5px}
+.link{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--ink);font-weight:600;font-size:14px;padding:0}
+.link:hover{gap:9px}
+.crumb{display:inline-flex;align-items:center;gap:7px;background:none;border:0;color:var(--muted);font-weight:600;font-size:13.5px;padding:6px 0;margin-bottom:6px}
+.crumb:hover{color:var(--ink)}
+.crumb svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+
+/* ============ home hero ============ */
+.hero{position:relative;background:var(--panel);border-radius:28px;box-shadow:var(--shadow);padding:40px 44px;overflow:hidden;margin-bottom:22px;display:flex;align-items:center;gap:28px}
+.hero .blob{position:absolute;border-radius:50%;background:var(--lav2);filter:blur(6px);opacity:.75;z-index:0}
+.hero .blob.b1{width:280px;height:230px;right:40px;top:-40px}
+.hero .blob.b2{width:150px;height:150px;right:230px;bottom:-60px;opacity:.5}
+.hero .in{position:relative;z-index:1;flex:1;min-width:0}
+.hero h1{font-size:40px;line-height:1.08;font-weight:800;letter-spacing:-.025em;margin:16px 0 14px}
+.hero p{color:var(--muted);font-size:15.5px;line-height:1.6;max-width:46ch;margin:0 0 26px}
+.hero .art{position:relative;z-index:1;flex:none;width:300px;max-width:40%}
+.hero .art svg{width:100%;height:auto}
+@media(max-width:760px){
+  .hero{padding:28px 22px;flex-direction:column;align-items:flex-start;gap:14px}
+  .hero h1{font-size:30px}
+  .hero .art{width:220px;max-width:72%;align-self:center}
+  .hero .blob.b1{right:-60px}
+}
+
+/* section cards (home) */
+.secgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.secgrid{grid-template-columns:1fr}}
+.seccard{position:relative;text-align:left;background:var(--panel);border:0;border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .14s,box-shadow .14s;overflow:hidden}
+.seccard:hover:not(.dis){transform:translateY(-4px);box-shadow:var(--shadow2)}
+.seccard .tag{position:absolute;top:18px;right:20px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.seccard .ic{width:60px;height:60px;border-radius:18px;background:var(--lav);display:flex;align-items:center;justify-content:center}
+.seccard .ic svg{width:30px;height:30px;fill:none;stroke:var(--lavink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.seccard h3{font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.seccard p{color:var(--muted);font-size:13.5px;line-height:1.5;margin:0;flex:1}
+.seccard .go{color:var(--ink);font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:6px}
+.seccard.dis{opacity:.62}
+.seccard.dis .ic{background:var(--soft)}
+.seccard.dis .ic svg{stroke:var(--muted)}
+
+/* ============ section 1 page ============ */
+.pagehd{position:relative;background:var(--panel);border-radius:26px;box-shadow:var(--shadow);padding:30px 34px;overflow:hidden;margin-bottom:22px;display:flex;align-items:center;gap:24px}
+.pagehd .blob{position:absolute;width:220px;height:200px;border-radius:50%;background:var(--lav2);right:30px;top:-50px;opacity:.6;z-index:0}
+.pagehd .in{position:relative;z-index:1;flex:1;min-width:0}
+.pagehd h1{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.12;margin:12px 0 10px}
+.pagehd p{color:var(--muted);font-size:14.5px;line-height:1.55;margin:0;max-width:52ch}
+.pagehd .art{position:relative;z-index:1;flex:none;width:150px}
+.pagehd .art svg{width:100%;height:auto}
+@media(max-width:760px){.pagehd{padding:24px;flex-direction:column;align-items:flex-start}.pagehd h1{font-size:24px}.pagehd .art{width:120px;align-self:center}}
+
+.sectitle{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:26px 2px 14px}
+.sectitle h2{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+.fpill{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 16px;font-weight:600;font-size:13.5px;color:var(--muted);box-shadow:var(--shadow);transition:all .12s}
+.fpill:hover{color:var(--ink)}
+.fpill.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+
+/* topic cards row */
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px;margin-bottom:10px}
+.topic{position:relative;text-align:left;background:var(--panel);border:0;border-radius:var(--r2);box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:10px;min-height:128px;transition:transform .14s,box-shadow .14s}
+.topic:hover{transform:translateY(-3px);box-shadow:var(--shadow2)}
+.topic .ic{width:44px;height:44px;border-radius:13px;background:var(--lav);display:flex;align-items:center;justify-content:center}
+.topic .ic svg{width:23px;height:23px;fill:none;stroke:var(--lavink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.topic b{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.topic small{color:var(--muted);font-size:12px;line-height:1.4;flex:1}
+.topic .arr{position:absolute;right:16px;bottom:16px;color:var(--ink);font-weight:700}
+
+/* practice list */
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--shadow)}
+.seg button{border:0;background:none;border-radius:999px;padding:7px 15px;font-weight:600;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--ink);color:var(--panel)}
+select.sel{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 14px;font-weight:600;font-size:13px;color:var(--ink);box-shadow:var(--shadow)}
+.plist{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.prow{display:grid;grid-template-columns:auto 1fr auto auto auto;align-items:center;gap:16px;background:var(--panel);border-radius:var(--r2);box-shadow:var(--shadow);padding:15px 18px;transition:box-shadow .12s}
+.prow:hover{box-shadow:var(--shadow2)}
+.prow .ic{width:46px;height:46px;border-radius:13px;background:var(--lav);display:flex;align-items:center;justify-content:center;flex:none}
+.prow .ic svg{width:23px;height:23px;fill:none;stroke:var(--lavink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.prow .meta{min-width:0}
+.prow .meta b{font-weight:700;font-size:15px;display:block;letter-spacing:-.01em}
+.prow .meta small{color:var(--muted);font-size:12.5px;display:block;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.diff{font-weight:700;font-size:11.5px;letter-spacing:.03em;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.diff.easy{background:var(--ok-bg);color:var(--ok)}
+.diff.medium{background:var(--mid-bg);color:var(--mid)}
+.diff.hard{background:var(--bad-bg);color:var(--bad)}
+.prow .time{color:var(--muted);font-size:12.5px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.prow .time svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9}
+.prow .score{font-size:11.5px;font-weight:700;color:var(--ok)}
+.prow .start{border:0;background:var(--ink);color:var(--panel);border-radius:999px;padding:9px 18px;font-weight:600;font-size:13.5px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.prow .start:hover{opacity:.9}
+.prow .start.done{background:var(--soft);color:var(--ink)}
+@media(max-width:720px){
+  .prow{grid-template-columns:auto 1fr auto;gap:12px;row-gap:10px}
+  .prow .diff{grid-row:2;grid-column:2}
+  .prow .time{display:none}
+  .prow .start{grid-row:1/3;grid-column:3}
+}
+.empty{color:var(--muted);font-size:14px;padding:30px;text-align:center;background:var(--panel);border-radius:var(--r2);box-shadow:var(--shadow)}
+
+/* coming soon */
+.soon{text-align:center;padding:56px 24px}
+.soon .ic{width:84px;height:84px;border-radius:26px;background:var(--lav);display:inline-flex;align-items:center;justify-content:center;margin-bottom:18px}
+.soon .ic svg{width:42px;height:42px;fill:none;stroke:var(--lavink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.soon h2{font-size:24px;font-weight:800;margin-bottom:8px}
+.soon p{color:var(--muted);max-width:44ch;margin:0 auto}
+
+/* ============ progress page ============ */
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+@media(max-width:860px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.pgrid{grid-template-columns:1fr}}
+.ptile{background:var(--panel);border-radius:20px;box-shadow:var(--shadow);padding:20px;display:flex;align-items:center;gap:16px}
+.ptile .ring{flex:none}
+.ptile .tic{width:48px;height:48px;border-radius:14px;background:var(--lav);display:flex;align-items:center;justify-content:center;flex:none}
+.ptile .tic svg{width:24px;height:24px;fill:none;stroke:var(--lavink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ptile b{font-size:26px;font-weight:800;line-height:1;display:block;font-variant-numeric:tabular-nums}
+.ptile span{color:var(--muted);font-size:12.5px;font-weight:600;display:block;margin-top:4px}
+.panelbox{background:var(--panel);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+.panelbox h3{font-size:16px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
+.pbar{margin-bottom:16px}
+.pbar .lab{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;margin-bottom:7px}
+.pbar .lab .ico{display:inline-flex;align-items:center;gap:9px}
+.pbar .lab .ico .c{width:30px;height:30px;border-radius:9px;background:var(--lav);display:inline-flex;align-items:center;justify-content:center}
+.pbar .lab .ico .c svg{width:16px;height:16px;fill:none;stroke:var(--lavink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pbar .lab .pc{color:var(--muted)}
+.track{height:9px;background:var(--soft);border-radius:999px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--ink);border-radius:999px}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.plan .pi{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.plan .pi:last-child{border-bottom:0}
+.plan .pi .bx{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center}
+.plan .pi.done .bx{background:var(--ink);border-color:var(--ink)}
+.plan .pi.done .bx svg{width:13px;height:13px;stroke:var(--panel);stroke-width:2.4;fill:none}
+.plan .pi .tx{font-size:13.5px;font-weight:600}
+.plan .pi .tx small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+
+/* ============ EXAM / QUIZ (kept, restyled to tokens) ============ */
+#exam{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);z-index:50}
+.ehead{background:var(--panel);color:var(--ink);display:flex;align-items:center;gap:10px;padding:10px 16px;min-height:52px;border-bottom:1px solid var(--line)}
+.ehead .ttl{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.ehead .pos{font-size:13px;color:var(--muted);white-space:nowrap}
+.ehead .timer{font-variant-numeric:tabular-nums;font-size:13px;background:var(--soft);border-radius:999px;padding:5px 12px;font-weight:600}
+.xbtn{width:34px;height:34px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:15px}
+.xbtn:hover{color:var(--ink);background:var(--soft)}
+.qstrip{display:flex;gap:5px;padding:9px 16px;overflow-x:auto;background:var(--panel);border-bottom:1px solid var(--line)}
+.qn{flex:none;min-width:32px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--panel);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;position:relative}
+.qn.cur{outline:2px solid var(--ink);outline-offset:-1px;font-weight:800}
+.qn.ans{background:var(--sel)}
+.qn.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.qn.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.qn.fl::after{content:"";position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--flag)}
+.qn.sep{margin-left:12px}
+.ebody{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;padding:14px 16px;min-height:0;max-width:1180px;width:100%;margin:0 auto}
+@media(max-width:860px){.ebody{display:block;overflow-y:auto;padding:12px}.pane{overflow:visible;margin-bottom:12px}.pane .ph{position:static}}
+.pane{background:var(--panel);border-radius:20px;overflow-y:auto;min-height:0;box-shadow:var(--shadow)}
+.pane .ph{position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--line);padding:11px 18px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);z-index:1;border-radius:20px 20px 0 0}
+.pane .ph .sp{flex:1}
+.pane .pc{padding:16px 20px 24px}
+.minibtn{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600;color:var(--muted)}
+.minibtn:hover{color:var(--ink);background:var(--soft)}
+.stim{font-family:var(--serif);font-size:16.5px;line-height:1.68}
+.stim p{margin:0 0 .8em}
+.stim blockquote{margin:0 0 12px;padding:10px 16px;border-left:3px solid var(--lavink);background:var(--soft);border-radius:0 8px 8px 0}
+.stim .lines div{min-height:1.3em}
+.stim .desc{font-family:var(--sans);font-size:14px;color:var(--muted);font-style:italic}
+.stim .srcline,.src{font-family:var(--sans);font-size:12px;color:var(--muted)}
+.stim img{max-width:100%;height:auto;display:block;margin:0 auto 12px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.stim mark{background:var(--mark);color:inherit;padding:0 1px;border-radius:2px}
+.unitsrc{font-family:var(--sans);font-size:12px;color:var(--muted);margin:0 0 12px}
+.qhead{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin:0 0 8px;display:flex;gap:8px;align-items:center}
+.stem{font-family:var(--serif);font-size:17.5px;line-height:1.55;margin:0 0 16px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;align-items:flex-start;gap:11px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel);text-align:left;width:100%;font-family:var(--serif);font-size:16px;line-height:1.45;position:relative;transition:border-color .12s,background .12s}
+.opt:hover:not([disabled]){border-color:var(--lavink);background:var(--soft)}
+.opt .L{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font:700 13px var(--sans);color:var(--muted)}
+.opt .tx{flex:1;padding-top:3px}
+.opt.pick{border-color:var(--ink);background:var(--sel)}
+.opt.pick .L{background:var(--ink);border-color:var(--ink);color:var(--panel)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .L{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .L{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.struck .tx{text-decoration:line-through;opacity:.5}
+.opt .tag{font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.05em;margin-left:6px;white-space:nowrap;padding-top:5px}
+.opt.right .tag{color:var(--ok)}.opt.wrong .tag{color:var(--bad)}
+.strike{flex:none;border:0;background:none;color:var(--muted);font-size:12px;padding:6px 7px;border-radius:8px;opacity:.5}
+.strike:hover{opacity:1;background:var(--soft)}
+.verdict{margin:16px 0 0;padding:12px 16px;border-radius:14px;font-weight:700}
+.verdict.ok{background:var(--ok-bg);color:var(--ok)}.verdict.bad{background:var(--bad-bg);color:var(--bad)}
+.expl{margin:12px 0 0;border-radius:16px;padding:14px 18px;background:var(--soft);font-size:14.5px;line-height:1.6}
+.expl h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.expl p{margin:0 0 .7em}
+.expl ul{margin:0;padding-left:18px}
+.prev{font-size:13px;color:var(--flag);margin:8px 0 0}
+.efoot{display:flex;align-items:center;gap:9px;padding:11px 16px;background:var(--panel);border-top:1px solid var(--line)}
+.efoot .sp{flex:1}
+.efoot .btnk,.efoot .xbtn{flex:none}
+.flagbtn.on{background:var(--flag-bg);border-color:var(--flag);color:var(--flag)}
+.kbd{font:12px var(--sans);color:var(--muted)}
+.hlpop{position:fixed;z-index:60;background:var(--ink);color:var(--panel);border:0;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:600;box-shadow:var(--shadow2)}
+@media(max-width:560px){.ehead .pos{display:none}.kbd{display:none}}
+/* summary */
+#summary{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto}
+.sum{max-width:720px;margin:0 auto;padding:40px 20px}
+.sum h2{font-size:24px;font-weight:800;margin:0 0 6px}
+.big{font-size:46px;font-weight:800;font-variant-numeric:tabular-nums;margin:10px 0}
+.sumgrid{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
+/* cue highlight */
+.cue{cursor:pointer;border-bottom:1px dotted var(--lavink)}
+.cue:hover{background:var(--sel)}
+mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;animation:cueflash 1.6s ease}
+@keyframes cueflash{0%,60%{background:#ffd54a;color:#111}100%{background:var(--mark);color:inherit}}
+/* lightbox */
+#lightbox{position:fixed;inset:0;z-index:70;background:rgba(10,10,12,.92);display:none;overflow:auto;padding:28px 12px;text-align:center}
+#lightbox.show{display:block}
+#lightbox img{width:min(1400px,98vw);max-width:none;height:auto;border-radius:8px;background:#fff;box-shadow:0 12px 50px rgba(0,0,0,.55);cursor:zoom-in}
+#lightbox img.big{width:min(2200px,190vw);cursor:zoom-out}
+#lightbox .lbbar{position:fixed;top:12px;right:14px;z-index:71;display:flex;gap:8px}
+#lightbox .lbbar button{background:#fff;color:#111;border:0;border-radius:999px;padding:8px 15px;font:600 14px var(--sans);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+@media (prefers-reduced-motion: reduce){.seccard,.topic,.prow{transition:none}}
+/* big feature icons (hero / section header) */
+.bigicon{display:flex;align-items:center;justify-content:center;width:100%}
+.bigicon svg{width:100%;height:auto;max-width:190px;fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.pagehd .bigicon svg{max-width:120px;stroke-width:1.4}
+/* ============ login / auth ============ */
+#auth{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+#auth .blob{position:absolute;border-radius:50%;background:var(--lav2);filter:blur(12px);opacity:.6;pointer-events:none}
+#auth .b1{width:340px;height:300px;top:-90px;left:-60px}
+#auth .b2{width:280px;height:260px;bottom:-90px;right:-50px;opacity:.5}
+.authcard{position:relative;z-index:1;width:100%;max-width:400px;background:var(--panel);border-radius:26px;box-shadow:var(--shadow2);padding:34px 32px}
+.authcard .brand{justify-content:center;font-size:22px;padding:0 0 12px;margin:0}
+.authcard h2{font-size:22px;font-weight:800;text-align:center;margin-bottom:5px}
+.authcard .sub{color:var(--muted);font-size:13.5px;text-align:center;margin-bottom:22px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.field input{width:100%;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14.5px;color:var(--ink);outline:0}
+.field input:focus{border-color:var(--lavink);background:var(--panel)}
+.authcard .btnk{width:100%;justify-content:center;margin-top:6px;padding:13px}
+.autherr{color:var(--bad);font-size:13px;margin:8px 0 0;min-height:16px;text-align:center}
+.authswitch{text-align:center;font-size:13.5px;color:var(--muted);margin-top:18px}
+.authswitch button{border:0;background:none;color:var(--lavink);font-weight:700;cursor:pointer;padding:0}
+.authnote{text-align:center;font-size:11.5px;color:var(--muted);margin-top:18px;line-height:1.5}
+.userbar{display:flex;align-items:center;gap:10px;padding:8px 12px;margin-bottom:4px}
+.userbar .avatar{width:34px;height:34px;font-size:13px}
+.userbar .un{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.userbar .un small{display:block;font-weight:500;color:var(--muted);font-size:11px}
+/* section 3 lessons */
+.lesson{display:flex;align-items:flex-start;gap:14px;padding:14px 2px;border-bottom:1px solid var(--line)}
+.lesson:last-child{border-bottom:0}
+.lesson .bx{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;background:none;padding:0}
+.lesson.done .bx{background:var(--ink);border-color:var(--ink)}
+.lesson.done .bx svg{width:13px;height:13px;stroke:var(--panel);stroke-width:2.6;fill:none}
+.lesson .play{width:38px;height:38px;border-radius:11px;background:var(--lav);display:flex;align-items:center;justify-content:center;flex:none}
+.lesson .play svg{width:18px;height:18px;fill:var(--lavink);stroke:var(--lavink)}
+.lesson .play.doc svg{fill:none;stroke:var(--lavink);stroke-width:1.8}
+.lesson .ltx{flex:1;min-width:0}
+.lesson .ltx b{font-weight:700;font-size:14.5px;display:block;letter-spacing:-.01em}
+.lesson .ltx small{color:var(--muted);font-size:12px;line-height:1.5;display:block;margin-top:3px}
+.lesson.done .ltx b{text-decoration:line-through;opacity:.55}
+.lesson .watch{flex:none;text-decoration:none}
+.panelbox.subj{margin-bottom:16px}
+.subjhd{display:flex;align-items:center;gap:11px;font-size:16px;font-weight:800;margin-bottom:8px;letter-spacing:-.01em}
+.subjhd .c{width:34px;height:34px;border-radius:11px;background:var(--lav);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.subjhd .c svg{width:19px;height:19px;fill:none;stroke:var(--lavink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.reslinks{display:flex;gap:8px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.soonlbl{flex:none;font-size:11.5px;font-weight:700;color:var(--muted);background:var(--soft);border-radius:999px;padding:7px 13px;white-space:nowrap}
+@media(max-width:620px){.lesson{flex-direction:column}.reslinks{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="app" id="home">
+  <div class="scrim" id="scrim"></div>
+  <!-- ===== sidebar ===== -->
+  <aside class="side" id="side">
+    <div class="brand"><span class="logo">M</span>Mindquill</div>
+    <nav class="nav">
+      <button class="navi" data-page="home"><svg viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</button>
+      <div class="lbl">Sections</div>
+      <button class="navi" data-page="s1"><svg viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Section 1<svg class="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+      <div class="subnav" id="s1sub">
+        <button data-sub="top">Overview</button>
+        <button data-sub="topics">Topics</button>
+      </div>
+      <button class="navi" data-page="s2"><svg viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>Section 2</button>
+      <button class="navi" data-page="s3"><svg viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg>Section 3</button>
+      <div class="lbl">Track</div>
+      <button class="navi" data-page="progress"><svg viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Progress</button>
+      <button class="navi" data-page="resources"><svg viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg>Resources</button>
+    </nav>
+    <div class="grow"></div>
+    <div class="userbar"><span class="avatar">J</span><span class="un" id="userName">Guest<small>Signed in</small></span></div>
+    <nav class="nav">
+      <button class="navi" id="themeBtn"><svg viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Theme</button>
+      <button class="navi" id="logoutBtn"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Sign out</button>
+    </nav>
+  </aside>
+
+  <!-- ===== main ===== -->
+  <div class="main">
+    <div class="topbar">
+      <button class="iconbtn menu-btn" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+      <div class="search"><svg viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input id="search" type="search" placeholder="Search questions, topics…" autocomplete="off"></div>
+      <span class="sp"></span>
+      <div class="avatar">J</div>
+    </div>
+    <div class="content">
+
+      <!-- HOME -->
+      <section id="pageHome">
+        <div class="hero">
+          <span class="blob b1"></span><span class="blob b2"></span>
+          <div class="in">
+            <span class="pill">Prepare. Practice. Excel.</span>
+            <h1>Your reasoning prep, simplified.</h1>
+            <p>Master graduate-entry humanities &amp; reasoning with structured topics, original practice questions and detailed explanations — all built on public-domain and original material.</p>
+            <button class="btnk" data-go="s1">Start your study journey →</button>
+          </div>
+          <div class="art" aria-hidden="true">
+            <span class="bigicon"><svg viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>
+          </div>
+        </div>
+        <div class="secgrid">
+          <button class="seccard" data-go="s1">
+            <span class="tag">Section 1</span>
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></svg></span>
+            <h3>Reasoning in Humanities &amp; Social Sciences</h3>
+            <p>Analyse, reason and interpret poems, prose, cartoons, proverbs and data.</p>
+            <span class="go">Explore Section →</span>
+          </button>
+          <button class="seccard dis" data-soon="Written Communication">
+            <span class="tag">Section 2</span>
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span>
+            <h3>Written Communication</h3>
+            <p>Craft clear, structured and persuasive responses to a theme. Coming soon.</p>
+            <span class="go">Coming soon</span>
+          </button>
+          <button class="seccard dis" data-soon="Reasoning in Biological &amp; Physical Sciences">
+            <span class="tag">Section 3</span>
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></span>
+            <h3>Reasoning in Biological &amp; Physical Sciences</h3>
+            <p>Apply scientific knowledge and problem-solving skills. Coming soon.</p>
+            <span class="go">Coming soon</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SECTION 1 -->
+      <section id="pageS1" class="hidden">
+        <button class="crumb" data-go="home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Back to Home</button>
+        <div class="pagehd">
+          <span class="blob"></span>
+          <div class="in">
+            <span class="pill">Section 1</span>
+            <h1>Reasoning in Humanities and Social Sciences</h1>
+            <p id="introText"></p>
+          </div>
+          <div class="art" aria-hidden="true">
+            <span class="bigicon"><svg viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>
+          </div>
+        </div>
+
+        <div class="sectitle">
+          <h2>Choose a topic</h2>
+          <div class="controls">
+            <div class="seg" role="group" aria-label="Mode"><button data-mode="tutor" class="on">Tutor</button><button data-mode="exam">Timed</button></div>
+            <button class="btnk sm" id="randomBtn">🎲 Random start</button>
+          </div>
+        </div>
+        <div class="topics" id="topics"></div>
+        <p class="muted" style="margin:16px 2px 0;font-size:13px">Pick a topic to practise all its questions, or hit <b>Random start</b> for a 20-question mix across every topic. Switch between <b>Tutor</b> (answers shown as you go) and <b>Timed</b> mode above.</p>
+      </section>
+
+      <!-- SECTION 2 / 3 placeholders -->
+      <section id="pageS2" class="hidden">
+        <button class="crumb" data-go="home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Back to Home</button>
+        <div class="card soon"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></span><h2>Written Communication</h2><p>Section 2 practice is coming soon. For now, Section 1 has 100+ original reasoning questions to work through.</p></div>
+      </section>
+      <section id="pageS3" class="hidden">
+        <button class="crumb" data-go="home"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg> Back to Home</button>
+        <div class="pagehd">
+          <span class="blob"></span>
+          <div class="in">
+            <span class="pill">Section 3 · Learning</span>
+            <h1>Reasoning in Biological &amp; Physical Sciences</h1>
+            <p>Build the science background the reasoning questions assume. Each subject is broken down into its key topics, with downloadable notes and practice as they're added.</p>
+          </div>
+          <div class="art" aria-hidden="true"><span class="bigicon"><svg viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></span></div>
+        </div>
+        <h2 class="sectitle"><span>Lesson resources</span></h2>
+
+        <div class="panelbox subj">
+          <h3 class="subjhd"><span class="c"><svg viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></span>Chemistry</h3>
+          <div class="lesson"><span class="ltx"><b>Lesson 1 — Atoms &amp; Stoichiometry</b><small>Atomic structure &amp; isotopes · electron configuration · the mole &amp; molar mass · empirical &amp; molecular formulas · balancing equations · limiting reagents &amp; percentage yield</small></span><span class="reslinks"><a class="btnk ghost sm watch" href="resources/Lesson1_Notes_Atoms_Stoichiometry.pdf" target="_blank" rel="noopener">Notes PDF</a><a class="btnk ghost sm watch" href="resources/Lesson1_Practice_MCQ_Atoms_Stoichiometry.pdf" target="_blank" rel="noopener">Practice MCQs</a></span></div>
+          <div class="lesson"><span class="ltx"><b>Lesson 2 — Bonding &amp; structure</b><small>Ionic, covalent &amp; metallic bonding · intermolecular forces · shapes of molecules · properties of materials</small></span><span class="soonlbl">Notes coming soon</span></div>
+          <div class="lesson"><span class="ltx"><b>Lesson 3 — Reactions &amp; equilibrium</b><small>Acids, bases &amp; pH · redox &amp; electrochemistry · reaction rates · equilibrium &amp; Le Chatelier's principle</small></span><span class="soonlbl">Notes coming soon</span></div>
+          <div class="lesson"><span class="ltx"><b>Lesson 4 — Organic chemistry</b><small>Functional groups · isomerism · naming · reaction types &amp; mechanisms</small></span><span class="soonlbl">Notes coming soon</span></div>
+        </div>
+
+        <div class="panelbox subj">
+          <h3 class="subjhd"><span class="c"><svg viewBox="0 0 24 24"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></svg></span>Biology</h3>
+          <div class="lesson"><span class="ltx"><b>Cells &amp; biomolecules</b><small>Cell structure &amp; organelles · membranes &amp; transport · carbohydrates, lipids, proteins &amp; nucleic acids</small></span><span class="soonlbl">Notes coming soon</span></div>
+          <div class="lesson"><span class="ltx"><b>Genetics &amp; molecular biology</b><small>DNA structure &amp; replication · transcription &amp; translation · inheritance &amp; mutation</small></span><span class="soonlbl">Notes coming soon</span></div>
+          <div class="lesson"><span class="ltx"><b>Physiology &amp; systems</b><small>Enzymes &amp; metabolism · homeostasis · major organ systems</small></span><span class="soonlbl">Notes coming soon</span></div>
+        </div>
+
+        <div class="panelbox subj">
+          <h3 class="subjhd"><span class="c"><svg viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>Physics</h3>
+          <div class="lesson"><span class="ltx"><b>Mechanics</b><small>Kinematics &amp; motion graphs · forces &amp; Newton's laws · work, energy &amp; power · momentum</small></span><span class="soonlbl">Notes coming soon</span></div>
+          <div class="lesson"><span class="ltx"><b>Electricity &amp; waves</b><small>Circuits &amp; Ohm's law · fields · waves, sound &amp; light</small></span><span class="soonlbl">Notes coming soon</span></div>
+          <div class="lesson"><span class="ltx"><b>Thermodynamics</b><small>Heat, temperature &amp; energy transfer · gas laws</small></span><span class="soonlbl">Notes coming soon</span></div>
+        </div>
+
+        <div class="panelbox subj">
+          <h3 class="subjhd"><span class="c"><svg viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>Maths &amp; reasoning</h3>
+          <div class="lesson"><span class="ltx"><b>Functions &amp; graphs</b><small>Linear, quadratic, exponential &amp; log functions · interpreting and transforming graphs</small></span><span class="soonlbl">Notes coming soon</span></div>
+          <div class="lesson"><span class="ltx"><b>Data &amp; probability</b><small>Rates, ratios &amp; units · reading tables &amp; charts · basic statistics &amp; probability</small></span><span class="soonlbl">Notes coming soon</span></div>
+        </div>
+
+        <p class="muted" style="margin:14px 2px 0;font-size:12.5px">Downloadable notes and practice are added lesson by lesson. This is original and public-domain study material, not affiliated with any exam board.</p>
+      </section>
+      <section id="pageResources" class="hidden">
+        <button class="crumb" data-go="home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Back to Home</button>
+        <div class="card soon"><span class="ic"><svg viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg></span><h2>Resources</h2><p>How this bank works: every passage is original or public-domain, with per-option explanations. Use Tutor mode to learn, Timed mode to test yourself, and tap a “quoted” phrase to find it in the passage.</p></div>
+      </section>
+
+      <!-- PROGRESS -->
+      <section id="pageProgress" class="hidden"></section>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===== login / auth ===== -->
+<div id="auth">
+  <span class="blob b1"></span><span class="blob b2"></span>
+  <div class="authcard">
+    <div class="brand"><span class="logo">M</span>Mindquill</div>
+    <h2 id="authTitle">Welcome back</h2>
+    <p class="sub" id="authSub">Sign in to continue your preparation.</p>
+    <div class="field"><label for="authUser">Username</label><input id="authUser" autocomplete="username" placeholder="your name"></div>
+    <div class="field"><label for="authPass">Password</label><input id="authPass" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+    <p class="autherr" id="authErr"></p>
+    <button class="btnk" id="authBtn">Sign in</button>
+    <p class="authswitch" id="authSwitch">New here? <button id="authToggle" type="button">Create an account</button></p>
+  </div>
+</div>
+
+<!-- ===== quiz overlay ===== -->
+<div id="exam" class="hidden">
+  <div class="ehead">
+    <button class="xbtn" id="exitBtn" title="Back to menu">✕</button>
+    <div class="ttl" id="eTitle"></div>
+    <span class="pos" id="ePos"></span>
+    <span class="timer" id="eTimer">00:00</span>
+  </div>
+  <div class="qstrip" id="qstrip"></div>
+  <div class="ebody" id="ebody">
+    <section class="pane" id="leftPane">
+      <div class="ph"><span id="stimLabel">Passage</span><span class="sp"></span>
+        <div class="seg hidden" id="viewSeg"><button data-v="text">Text</button><button data-v="page">Original page</button></div>
+        <button class="minibtn hidden" id="enlargeBtn" title="Open full size">⤢ Enlarge</button>
+        <button class="minibtn" id="clearHl" title="Remove your highlights">Clear highlights</button>
+      </div>
+      <div class="pc stim" id="stim"></div>
+    </section>
+    <section class="pane" id="rightPane">
+      <div class="pc" id="qpane"></div>
+    </section>
+  </div>
+  <div class="efoot">
+    <button class="xbtn flagbtn" id="flagBtn" title="Flag">⚑</button>
+    <span class="kbd">A–D choose · Enter check/next · ← → move · F flag</span>
+    <span class="sp"></span>
+    <button class="btnk ghost sm" id="prevBtn">← Previous</button>
+    <button class="btnk sm" id="mainBtn">Check answer</button>
+    <button class="btnk ghost sm" id="endBtn">End</button>
+  </div>
+</div>
+
+<div id="summary" class="hidden"><div class="sum" id="sumIn"></div></div>
+<button class="hlpop hidden" id="hlPop">Highlight</button>
+
+<script id="data" type="application/json">{"cats": [{"id": "poem", "name": "Poetry & song", "blurb": "Poems and verse: tone, imagery, word value, speaker, structure."}, {"id": "fiction", "name": "Fiction & drama", "blurb": "Novel and play extracts: character, narrator attitude, irony, implication."}, {"id": "nonfic", "name": "Non-fiction & essays", "blurb": "Essays and argument: main idea, assumption, tone, meaning in context."}, {"id": "proverb", "name": "Proverbs & aphorisms", "blurb": "Short sayings: paraphrase, closest meaning, odd one out, tone."}, {"id": "argue", "name": "Arguments & debate", "blurb": "Sets of comments on a question: which support or oppose it, shared assumptions."}, {"id": "data", "name": "Data & diagrams", "blurb": "Tables and figures: reading values, drawing inferences."}], "themes": ["Love & relationships", "Death, time & mortality", "Power, politics & society", "War & history", "Medicine, health & ethics", "Self, identity & belonging", "Knowledge, language & art", "Faith & morality", "Work, money & ambition", "Humour & satire", "Data & models"], "units": [{"id": "p-son18", "cat": "poem", "theme": "Love & relationships", "title": "Shakespeare, Sonnet 18", "src": "Original · Shakespeare, Sonnet 18 (c.1609), public domain", "stim": "<div class=\"lines\"><div>Shall I compare thee to a summer’s day?<\/div><div>Thou art more lovely and more temperate:<\/div><div>Rough winds do shake the darling buds of May,<\/div><div>And summer’s lease hath all too short a date;<\/div><div>Sometime too hot the eye of heaven shines,<\/div><div>And often is his gold complexion dimm’d;<\/div><div>And every fair from fair sometime declines,<\/div><div>By chance or nature’s changing course untrimm’d;<\/div><div>But thy eternal summer shall not fade,<\/div><div>Nor lose possession of that fair thou ow’st;<\/div><div>Nor shall Death brag thou wander’st in his shade,<\/div><div>When in eternal lines to time thou grow’st:<\/div><div>   So long as men can breathe or eyes can see,<\/div><div>   So long lives this, and this gives life to thee.<\/div><\/div><p class=\"srcline\">Shakespeare, Sonnet 18. Public domain.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "In the first four lines, the speaker treats the comparison to “a summer’s day” as", "opts": ["apt, because both are warm and gentle.", "inadequate, because summer is brief and changeable while the beloved is not.", "unflattering, because summer suggests decay.", "irrelevant, because the poem is about death."], "key": "B", "exp": "<p>The beloved is “more lovely and more temperate”, and summer is at once undercut — “Rough winds”, “summer’s lease hath all too short a date”. So the comparison falls short (B). A reverses the claim; C overstates (summer is transient, not decayed); D ignores that the subject is the beloved’s constancy.<\/p>", "id": "p-son18-q1"}, {"stem": "The beloved’s “eternal summer shall not fade” mainly because", "opts": ["nature will protect the beloved.", "the beloved is literally immortal.", "the poem will keep the beloved alive.", "death has agreed to spare the beloved."], "key": "C", "exp": "<p>“When in eternal lines to time thou grow’st… this gives life to thee”: the sonnet itself preserves the beloved (C). A reverses the poem (nature is the threat); B literalises; D misreads “Nor shall Death brag”.<\/p>", "id": "p-son18-q2"}, {"stem": "In the last line, “this” refers to", "opts": ["the summer’s day.", "the beloved’s beauty.", "the poem itself.", "death."], "key": "C", "exp": "<p>“So long lives this, and this gives life to thee” — the enduring thing is the poem, the “eternal lines” just named (C).<\/p>", "id": "p-son18-q3"}, {"stem": "Which best states the poem’s overall argument?", "opts": ["Love is as fleeting as a summer’s day.", "Beauty decays in nature, but art can outlast that decay.", "Nature is more powerful than human art.", "Death cannot be resisted."], "key": "B", "exp": "<p>Everything natural fades (“every fair from fair sometime declines”), yet the beloved survives in verse (B). A contradicts the couplet; C reverses it; D ignores the boast that the beloved will not “wander in his shade”.<\/p>", "id": "p-son18-q4"}]}, {"id": "p-tyger", "cat": "poem", "theme": "Faith & morality", "title": "Blake, “The Tyger”", "src": "Original · Blake, The Tyger (1794), public domain", "stim": "<div class=\"lines\"><div>Tyger Tyger, burning bright,<\/div><div>In the forests of the night;<\/div><div>What immortal hand or eye,<\/div><div>Could frame thy fearful symmetry?<\/div><div>&nbsp;<\/div><div>And what shoulder, & what art,<\/div><div>Could twist the sinews of thy heart?<\/div><div>And when thy heart began to beat,<\/div><div>What dread hand? & what dread feet?<\/div><div>&nbsp;<\/div><div>What the hammer? what the chain,<\/div><div>In what furnace was thy brain?<\/div><div>What the anvil? what dread grasp,<\/div><div>Dare its deadly terrors clasp!<\/div><div>&nbsp;<\/div><div>When the stars threw down their spears<\/div><div>And water’d heaven with their tears:<\/div><div>Did he smile his work to see?<\/div><div>Did he who made the Lamb make thee?<\/div><div>&nbsp;<\/div><div>Tyger Tyger burning bright,<\/div><div>In the forests of the night:<\/div><div>What immortal hand or eye,<\/div><div>Dare frame thy fearful symmetry?<\/div><\/div><p class=\"srcline\">Blake, The Tyger, Songs of Experience. Public domain.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "The poem is built chiefly out of", "opts": ["a series of unanswered questions.", "a step-by-step argument.", "a narrative of events.", "a set of instructions."], "key": "A", "exp": "<p>Nearly every line is an unanswered question — “What immortal hand or eye”, “In what furnace was thy brain?”, “Did he who made the Lamb make thee?” (A). There is no reasoning (B), narrative (C) or command (D).<\/p>", "id": "p-tyger-q1"}, {"stem": "The phrase “fearful symmetry” most nearly captures", "opts": ["a flaw in the tiger’s design.", "awe mixing terror with admiration of its perfect form.", "a wish to tame the tiger.", "a scientific description."], "key": "B", "exp": "<p>“Symmetry” praises perfect form while “fearful” holds the terror it inspires — dread and wonder together (B). A misreads “symmetry”; C and D are unsupported.<\/p>", "id": "p-tyger-q2"}, {"stem": "The line “Did he who made the Lamb make thee?” chiefly raises the question of", "opts": ["which animal is more beautiful.", "whether one creator could make both gentleness and terror.", "whether the tiger is real.", "how tigers are hunted."], "key": "B", "exp": "<p>Against the gentle Lamb, the line asks how a single maker could produce both innocence and ferocity — the source of power and evil (B).<\/p>", "id": "p-tyger-q3"}, {"stem": "The “hammer”, “chain”, “furnace” and “anvil” present creation as", "opts": ["effortless and natural.", "a violent act of forging by a powerful maker.", "an accident.", "a gentle, nurturing process."], "key": "B", "exp": "<p>The blacksmith’s tools make creation a feat of violent forging needing “dread grasp” (B); the repeated “dare” stresses deliberate daring, not accident (C) or gentleness (A, D).<\/p>", "id": "p-tyger-q4"}]}, {"id": "p-ozy", "cat": "poem", "theme": "Power, politics & society", "title": "Shelley, “Ozymandias”", "src": "Original · Shelley, Ozymandias (1818), public domain", "stim": "<div class=\"lines\"><div>I met a traveller from an antique land,<\/div><div>Who said—“Two vast and trunkless legs of stone<\/div><div>Stand in the desert. . . . Near them, on the sand,<\/div><div>Half sunk a shattered visage lies, whose frown,<\/div><div>And wrinkled lip, and sneer of cold command,<\/div><div>Tell that its sculptor well those passions read<\/div><div>Which yet survive, stamped on these lifeless things,<\/div><div>The hand that mocked them, and the heart that fed;<\/div><div>And on the pedestal, these words appear:<\/div><div>My name is Ozymandias, King of Kings;<\/div><div>Look on my Works, ye Mighty, and despair!<\/div><div>Nothing beside remains. Round the decay<\/div><div>Of that colossal Wreck, boundless and bare<\/div><div>The lone and level sands stretch far away.”<\/div><\/div><p class=\"srcline\">Shelley, Ozymandias. Public domain.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "The inscription “Look on my Works, ye Mighty, and despair!” is made ironic by", "opts": ["the traveller’s admiration for the statue.", "the fact that “Nothing beside remains”.", "the skill of the sculptor.", "the king’s long reign."], "key": "B", "exp": "<p>The boast commands awe at great works, but all that is left is a shattered wreck in empty sand — “Nothing beside remains” (B). The sculptor’s skill (C) and any admiration (A) are beside the ironic contrast; the reign’s length (D) is not the point.<\/p>", "id": "p-ozy-q1"}, {"stem": "The “sneer of cold command” survives because", "opts": ["the king is still feared.", "the sculptor captured and “well those passions read”.", "the words were re-carved.", "the desert preserves bodies."], "key": "B", "exp": "<p>The expression endures “stamped on these lifeless things” because the sculptor read and fixed the king’s passions in stone (B).<\/p>", "id": "p-ozy-q2"}, {"stem": "The poem’s main point is that", "opts": ["great art is immortal.", "political power and pride are ultimately defeated by time.", "deserts destroy all monuments.", "sculptors outlive kings."], "key": "B", "exp": "<p>A “King of Kings” and his empire are reduced to a ruin swallowed by sand: worldly power and pride do not last (B). C literalises the setting; A and D over-read the sculptor detail.<\/p>", "id": "p-ozy-q3"}, {"stem": "The detail that the statue is “trunkless” and a “shattered visage” mainly serves to", "opts": ["show the sculptor was careless.", "emphasise how completely the king’s power has crumbled.", "suggest a recent earthquake.", "prove the statue was unfinished."], "key": "B", "exp": "<p>The broken, scattered fragments dramatise the total collapse of the once-mighty ruler (B); nothing blames the sculptor (A) or dates the damage (C, D).<\/p>", "id": "p-ozy-q4"}]}, {"id": "p-dickinson", "cat": "poem", "theme": "Death, time & mortality", "title": "Dickinson, “Because I could not stop for Death”", "src": "Original · Dickinson (c.1863), public domain", "stim": "<div class=\"lines\"><div>Because I could not stop for Death –<\/div><div>He kindly stopped for me –<\/div><div>The Carriage held but just Ourselves –<\/div><div>And Immortality.<\/div><div>&nbsp;<\/div><div>We slowly drove – He knew no haste<\/div><div>And I had put away<\/div><div>My labor and my leisure too,<\/div><div>For His Civility –<\/div><div>&nbsp;<\/div><div>We passed the School, where Children strove<\/div><div>At Recess – in the Ring –<\/div><div>We passed the Fields of Gazing Grain –<\/div><div>We passed the Setting Sun –<\/div><div>&nbsp;<\/div><div>We paused before a House that seemed<\/div><div>A Swelling of the Ground –<\/div><div>The Roof was scarcely visible –<\/div><div>The Cornice – in the Ground –<\/div><div>&nbsp;<\/div><div>Since then – ’tis Centuries – and yet<\/div><div>Feels shorter than the Day<\/div><div>I first surmised the Horses’ Heads<\/div><div>Were toward Eternity –<\/div><\/div><p class=\"srcline\">Emily Dickinson. Public domain.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "Death is presented in the poem as", "opts": ["a violent attacker.", "a courteous gentleman caller.", "an abstract idea only.", "a frightening skeleton."], "key": "B", "exp": "<p>Death “kindly stopped”, drives with “no haste” and shows “Civility” — a polite suitor in a carriage (B), not violent (A) or merely abstract (C).<\/p>", "id": "p-dickinson-q1"}, {"stem": "The journey past the School, the “Fields of Gazing Grain” and the “Setting Sun” suggests", "opts": ["a tour of the countryside.", "the stages of a human life passing by.", "the speaker is lost.", "the seasons of a year."], "key": "B", "exp": "<p>Childhood (school), maturity (ripe grain) and old age/ending (setting sun) pass in order — a life reviewed (B).<\/p>", "id": "p-dickinson-q2"}, {"stem": "The “House that seemed / A Swelling of the Ground” is best understood as", "opts": ["a farmhouse.", "a grave.", "the speaker’s childhood home.", "a church."], "key": "B", "exp": "<p>A barely-visible roof with its “Cornice – in the Ground” describes a grave, the journey’s stopping place (B).<\/p>", "id": "p-dickinson-q3"}, {"stem": "The final stanza’s treatment of time implies that", "opts": ["the journey took exactly one day.", "centuries in death feel shorter than that first day — time has become eternal.", "the speaker regrets dying.", "the horses have stopped."], "key": "B", "exp": "<p>“’Tis Centuries – and yet / Feels shorter than the Day” collapses ordinary time: the speaker now moves “toward Eternity” (B).<\/p>", "id": "p-dickinson-q4"}]}, {"id": "f-pp", "cat": "fiction", "theme": "Humour & satire", "title": "Austen, Pride and Prejudice (opening)", "src": "Original · Austen, Pride and Prejudice (1813), public domain", "stim": "<p>It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.<\/p><p>However little known the feelings or views of such a man may be on his first entering a neighbourhood, this truth is so well fixed in the minds of the surrounding families, that he is considered the rightful property of some one or other of their daughters.<\/p><p class=\"srcline\">Austen, Pride and Prejudice. Public domain.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "The opening sentence is best read as", "opts": ["a sincere universal law.", "ironic — a view really held by match-making families.", "the single man’s own opinion.", "a warning against marriage."], "key": "B", "exp": "<p>The grand “truth universally acknowledged” is undercut by the second paragraph, which locates the belief in “the minds of the surrounding families” (B). A takes the irony at face value; C is wrong (his views are “little known”); D invents a theme.<\/p>", "id": "f-pp-q1"}, {"stem": "Calling the man “the rightful property of some one or other of their daughters” reveals", "opts": ["that the daughters own him legally.", "the families’ presumptuous, acquisitive view of a bachelor.", "the narrator’s approval.", "the man’s wish to marry."], "key": "B", "exp": "<p>“Rightful property” mocks how families claim a wealthy newcomer as a prize before he shows any interest (B). A literalises; C mistakes irony for endorsement; D is unsupported.<\/p>", "id": "f-pp-q2"}, {"stem": "The narrator’s tone toward the families is", "opts": ["openly hostile.", "warmly admiring.", "gently mocking.", "entirely neutral."], "key": "C", "exp": "<p>The mock-solemn “truth universally acknowledged” and dry “rightful property” tease without venom (C).<\/p>", "id": "f-pp-q3"}]}, {"id": "f-totc", "cat": "fiction", "theme": "Power, politics & society", "title": "Dickens, A Tale of Two Cities (opening)", "src": "Original · Dickens, A Tale of Two Cities (1859), public domain", "stim": "<p>It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness, it was the epoch of belief, it was the epoch of incredulity, it was the season of Light, it was the season of Darkness, it was the spring of hope, it was the winter of despair, we had everything before us, we had nothing before us — in short, the period was so far like the present period, that some of its noisiest authorities insisted on its being received, for good or for evil, in the superlative degree of comparison only.<\/p><p class=\"srcline\">Dickens, A Tale of Two Cities. Public domain.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "The piled-up opposites (“best of times… worst of times”) mainly serve to", "opts": ["show the writer cannot decide.", "present the age as one of extreme contradiction.", "prove the period was dull.", "describe two countries."], "key": "B", "exp": "<p>The relentless antitheses paint an age pulling violently in opposite directions at once (B). A mistakes a device for indecision; C and D misread it.<\/p>", "id": "f-totc-q1"}, {"stem": "The closing clause — the period “was so far like the present period” — implies that", "opts": ["the past age is unlike today.", "such confident extremes also mark the writer’s own time.", "nothing has changed since.", "the authorities were usually right."], "key": "B", "exp": "<p>By comparing the age to “the present period” and its “noisiest authorities”, Dickens turns the mirror on his own day (B).<\/p>", "id": "f-totc-q2"}, {"stem": "The phrase “noisiest authorities” is", "opts": ["respectful.", "sceptical and faintly mocking.", "frightened.", "indifferent."], "key": "B", "exp": "<p>“Noisiest” belittles those who allow only “the superlative degree” — a mocking note (B).<\/p>", "id": "f-totc-q3"}]}, {"id": "f-jane", "cat": "fiction", "theme": "Self, identity & belonging", "title": "Brontë, Jane Eyre (opening)", "src": "Original · Brontë, Jane Eyre (1847), public domain", "stim": "<p>There was no possibility of taking a walk that day. We had been wandering, indeed, in the leafless shrubbery an hour in the morning; but since dinner the cold winter wind had brought with it clouds so sombre, and a rain so penetrating, that further out-door exercise was now out of the question.<\/p><p>I was glad of it: I never liked long walks, especially on chilly afternoons: dreadful to me was the coming home in the raw twilight, with nipped fingers and toes, and a heart saddened by the chidings of Bessie, the nurse, and humbled by the consciousness of my physical inferiority to Eliza, John, and Georgiana Reed.<\/p><p class=\"srcline\">Brontë, Jane Eyre. Public domain.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "The narrator is “glad” there is no walk mainly because", "opts": ["she dislikes the Reed children’s company and the misery of returning cold and scolded.", "she prefers to read indoors.", "she is unwell that day.", "she expects visitors."], "key": "A", "exp": "<p>She dreads “coming home… with nipped fingers” and “the chidings of Bessie”, feeling “inferiority to… the Reed” children (A). B, C and D are not stated.<\/p>", "id": "f-jane-q1"}, {"stem": "The weather in the first paragraph chiefly functions to", "opts": ["set a cheerful mood.", "mirror the bleak, unwelcoming world the narrator lives in.", "explain a plot event.", "show the season precisely."], "key": "B", "exp": "<p>The “sombre” clouds and “penetrating” rain match the cold household and the narrator’s unhappiness (B).<\/p>", "id": "f-jane-q2"}, {"stem": "The passage suggests the narrator’s position in the household is", "opts": ["central and cherished.", "marginal and looked down upon.", "rebellious and defiant.", "carefree."], "key": "B", "exp": "<p>Her “inferiority” to the Reed children and Bessie’s “chidings” mark her as an unloved outsider (B).<\/p>", "id": "f-jane-q3"}]}, {"id": "f-moby", "cat": "fiction", "theme": "Self, identity & belonging", "title": "Melville, Moby-Dick (opening)", "src": "Original · Melville, Moby-Dick (1851), public domain", "stim": "<p>Call me Ishmael. Some years ago—never mind how long precisely—having little or no money in my purse, and nothing particular to interest me on shore, I thought I would sail about a little and see the watery part of the world. It is a way I have of driving off the spleen and regulating the circulation.<\/p><p>Whenever I find myself growing grim about the mouth; whenever it is a damp, drizzly November in my soul; whenever I find myself involuntarily pausing before coffin warehouses… then, I account it high time to get to sea as soon as I can.<\/p><p class=\"srcline\">Melville, Moby-Dick. Public domain.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "The narrator goes to sea chiefly to", "opts": ["make his fortune.", "relieve a recurring low, restless mood.", "visit distant relatives.", "study marine life."], "key": "B", "exp": "<p>He sails to drive “off the spleen” when “a damp, drizzly November” settles on his soul (B); money is what he lacks (A), not his aim.<\/p>", "id": "f-moby-q1"}, {"stem": "“A damp, drizzly November in my soul” is an example of", "opts": ["literal weather.", "a metaphor for depression or gloom.", "a travel plan.", "a historical date."], "key": "B", "exp": "<p>The weather stands in for an inner state of gloom — metaphor (B).<\/p>", "id": "f-moby-q2"}, {"stem": "“Call me Ishmael” sets a tone that is", "opts": ["formal and distant.", "direct and wry, drawing the reader in.", "angry.", "sorrowful throughout."], "key": "B", "exp": "<p>The casual, self-aware address (and the joke about knocking off hats) is direct and wryly humorous (B), not distant (A) or purely sad (D).<\/p>", "id": "f-moby-q3"}]}, {"id": "n-bacon", "cat": "nonfic", "theme": "Knowledge, language & art", "title": "Bacon, “Of Studies”", "src": "Original · Bacon, Of Studies (1625), public domain", "stim": "<p>Studies serve for delight, for ornament, and for ability. Their chief use for delight, is in privateness and retiring; for ornament, is in discourse; and for ability, is in the judgment and disposition of business.<\/p><p>Read not to contradict and confute; nor to believe and take for granted; nor to find talk and discourse; but to weigh and consider. Some books are to be tasted, others to be swallowed, and some few to be chewed and digested: that is, some books are to be read only in parts; others to be read, but not curiously; and some few to be read wholly, and with diligence and attention.<\/p><p class=\"srcline\">Bacon, Of Studies. Public domain.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "According to Bacon, the three uses of studies are", "opts": ["delight, ornament, and ability.", "wealth, power, and fame.", "memory, logic, and rhetoric.", "reading, writing, and speaking."], "key": "A", "exp": "<p>Stated outright: “Studies serve for delight, for ornament, and for ability” (A).<\/p>", "id": "n-bacon-q1"}, {"stem": "Books to be “chewed and digested” should be", "opts": ["skimmed quickly.", "read only in parts.", "read wholly, with diligence and attention.", "avoided."], "key": "C", "exp": "<p>Bacon glosses his metaphor: the digested few are “read wholly, and with diligence and attention” (C). Skimming is “tasted” (A, B).<\/p>", "id": "n-bacon-q2"}, {"stem": "“Read not to contradict… but to weigh and consider” advises the reader to", "opts": ["argue with every book.", "accept whatever a book says.", "read mainly for conversation.", "judge ideas thoughtfully rather than reflexively."], "key": "D", "exp": "<p>Bacon rejects three reflexive stances in favour of weighing and considering (D); A, B and C are the attitudes he dismisses.<\/p>", "id": "n-bacon-q3"}, {"stem": "The passage’s tone is", "opts": ["measured and advisory.", "angry.", "uncertain.", "mocking."], "key": "A", "exp": "<p>Balanced distinctions and calm counsel give a measured, advisory voice (A).<\/p>", "id": "n-bacon-q4"}]}, {"id": "n-emerson", "cat": "nonfic", "theme": "Self, identity & belonging", "title": "Emerson, “Self-Reliance”", "src": "Original · Emerson, Self-Reliance (1841), public domain", "stim": "<p>There is a time in every man’s education when he arrives at the conviction that envy is ignorance; that imitation is suicide; that he must take himself for better, for worse, as his portion.<\/p><p>A foolish consistency is the hobgoblin of little minds, adored by little statesmen and philosophers and divines. Speak what you think now in hard words, and to-morrow speak what to-morrow thinks in hard words again, though it contradict every thing you said to-day. “Ah, so you shall be sure to be misunderstood.” — Is it so bad, then, to be misunderstood? Pythagoras was misunderstood, and Socrates, and Jesus… To be great is to be misunderstood.<\/p><p class=\"srcline\">Emerson, Self-Reliance. Public domain.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "“Imitation is suicide” chiefly means that", "opts": ["copying others destroys one’s own self and gifts.", "imitation is physically dangerous.", "artists should never copy technique.", "envy leads to despair."], "key": "A", "exp": "<p>In context it urges self-trust: to merely imitate is to kill what is original in oneself (A). It is figurative, not literal (B); C over-narrows it.<\/p>", "id": "n-emerson-q1"}, {"stem": "By “A foolish consistency is the hobgoblin of little minds”, Emerson argues that", "opts": ["one should never change one’s mind.", "clinging to past positions merely to seem consistent is small-minded.", "consistency is always foolish.", "great minds are always consistent."], "key": "B", "exp": "<p>He attacks a *foolish* consistency — refusing to revise one’s views to appear consistent (B). He does not condemn all consistency (C), and allows contradiction (so not A/D).<\/p>", "id": "n-emerson-q2"}, {"stem": "“To be great is to be misunderstood” is supported by", "opts": ["a scientific study.", "a list of great figures who were misunderstood.", "a personal anecdote.", "a quotation from the Bible."], "key": "B", "exp": "<p>He cites Pythagoras, Socrates, Jesus and others as misunderstood greats (B).<\/p>", "id": "n-emerson-q3"}, {"stem": "The overall message of the passage is", "opts": ["trust and follow your own thought, even at the cost of being misunderstood.", "always seek the approval of others.", "consistency is the highest virtue.", "envy can be useful."], "key": "A", "exp": "<p>Self-trust over conformity, accepting misunderstanding as its price (A); B, C and D are the opposite of his argument.<\/p>", "id": "n-emerson-q4"}]}, {"id": "n-thoreau", "cat": "nonfic", "theme": "Self, identity & belonging", "title": "Thoreau, “Walden”", "src": "Original · Thoreau, Walden (1854), public domain", "stim": "<p>I went to the woods because I wished to live deliberately, to front only the essential facts of life, and see if I could not learn what it had to teach, and not, when I came to die, discover that I had not lived.<\/p><p>I wanted to live deep and suck out all the marrow of life, to live so sturdily and Spartan-like as to put to rout all that was not life, to cut a broad swath and shave close, to drive life into a corner, and reduce it to its lowest terms.<\/p><p class=\"srcline\">Thoreau, Walden. Public domain.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "Thoreau went to the woods in order to", "opts": ["escape other people permanently.", "live deliberately and face only life’s essentials.", "study forest plants.", "avoid paying taxes."], "key": "B", "exp": "<p>He states it directly: “to live deliberately, to front only the essential facts of life” (B).<\/p>", "id": "n-thoreau-q1"}, {"stem": "“Suck out all the marrow of life” means to", "opts": ["waste time.", "extract the fullest, deepest experience from living.", "eat simply.", "live cautiously."], "key": "B", "exp": "<p>The image means drawing the richest essence from life (B), the opposite of caution (D) or waste (A).<\/p>", "id": "n-thoreau-q2"}, {"stem": "To “reduce it to its lowest terms” suggests a wish to", "opts": ["make life complicated.", "strip life down to what is essential.", "give up on life.", "earn a living."], "key": "B", "exp": "<p>Like “put to rout all that was not life”, it means paring life to essentials (B).<\/p>", "id": "n-thoreau-q3"}, {"stem": "The tone of the passage is", "opts": ["resigned and weary.", "earnest and resolute.", "ironic.", "mournful."], "key": "B", "exp": "<p>The vigorous verbs (“drive life into a corner”, “put to rout”) give an earnest, determined tone (B).<\/p>", "id": "n-thoreau-q4"}]}, {"id": "pr-closest", "cat": "proverb", "theme": "Work, money & ambition", "title": "Proverbs: closest in meaning", "src": "Original · Traditional proverbs (public domain)", "stim": "<p>For each question, choose the option closest in meaning to the given proverb.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "“A stitch in time saves nine.”", "opts": ["Better late than never.", "Dealing with a problem early prevents a bigger one later.", "Many hands make light work.", "Haste makes waste."], "key": "B", "exp": "<p>Mending a small tear now avoids a large repair later — act early to prevent worse (B). A excuses delay; D warns against rushing; C is about teamwork.<\/p>", "id": "pr-closest-q1"}, {"stem": "“Don’t count your chickens before they hatch.”", "opts": ["Plan carefully for the future.", "Don’t rely on something good until it has actually happened.", "Hard work always pays off.", "Save for a rainy day."], "key": "B", "exp": "<p>Eggs may not hatch, so don’t assume a result before it is certain (B). A and D are prudent but different; C is unrelated.<\/p>", "id": "pr-closest-q2"}, {"stem": "“The grass is always greener on the other side.”", "opts": ["Travel broadens the mind.", "People tend to think others’ situations are better than their own.", "Hard work makes things grow.", "Change is always good."], "key": "B", "exp": "<p>It captures the illusion that others have it better (B), not a claim that change is good (D).<\/p>", "id": "pr-closest-q3"}]}, {"id": "pr-aph", "cat": "proverb", "theme": "Knowledge, language & art", "title": "Four aphorisms on learning", "src": "Original · Original aphorisms", "stim": "<p>Read the four statements.<\/p><p>I. A question kept open teaches longer than an answer closed too soon.<\/p><p>II. We forget most quickly the things we were only told, and least quickly the things we worked out.<\/p><p>III. To explain is to discover the edges of your own understanding.<\/p><p>IV. Certainty is cheap; it is doubt that has to be earned.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "Statement I values", "opts": ["giving students answers quickly.", "staying with a question rather than settling it prematurely.", "avoiding questions.", "memorising answers."], "key": "B", "exp": "<p>An “open” question “teaches longer than an answer closed too soon”: it prizes sustained enquiry over quick closure (B).<\/p>", "id": "pr-aph-q1"}, {"stem": "Statement II implies that we learn best by", "opts": ["being told facts.", "working things out for ourselves.", "repeating what we hear.", "reading quickly."], "key": "B", "exp": "<p>We remember “least quickly the things we worked out” — active effort sticks (B).<\/p>", "id": "pr-aph-q2"}, {"stem": "Statement III suggests that explaining something", "opts": ["proves you fully understand it.", "reveals the limits of your own understanding.", "is a waste of time.", "should be avoided."], "key": "B", "exp": "<p>Explaining shows you “the edges of your own understanding” — where it runs out (B), not that mastery is complete (A).<\/p>", "id": "pr-aph-q3"}, {"stem": "Statement IV implies that", "opts": ["doubt is worthless.", "genuine, reasoned doubt is harder to reach than easy certainty.", "certainty is valuable.", "one should never be certain."], "key": "B", "exp": "<p>“Certainty is cheap; it is doubt that has to be earned” prizes hard-won doubt over easy confidence (B).<\/p>", "id": "pr-aph-q4"}]}, {"id": "a-phones", "cat": "argue", "theme": "Knowledge, language & art", "title": "Should phones be banned in schools?", "src": "Original · Original comment set", "stim": "<p>The comments relate to the question: Should smartphones be banned in schools?<\/p><p>I. Phones are a constant distraction; attention fragments the moment a notification arrives.<\/p><p>II. Banning a tool does not teach its responsible use; students must learn to manage it.<\/p><p>III. In an emergency, parents want to reach their children directly.<\/p><p>IV. The research on phones and grades is mixed, and bans are hard to enforce fairly.<\/p><p>V. A phone is a library, calculator and dictionary in one; used well, it extends the classroom.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "Which comment most directly supports a ban?", "opts": ["I", "II", "III", "V"], "key": "A", "exp": "<p>Comment I argues phones fragment attention — a direct case for removing them (A). II, III and V argue against or complicate a ban.<\/p>", "id": "a-phones-q1"}, {"stem": "Which comment opposes a ban by appealing to skill-building?", "opts": ["I", "II", "III", "IV"], "key": "B", "exp": "<p>II says banning “does not teach its responsible use” — students should learn to manage the tool (B).<\/p>", "id": "a-phones-q2"}, {"stem": "Comments II and V are similar in that both", "opts": ["treat the phone as a danger to be removed.", "see the phone as a tool whose value depends on how it is used.", "focus on emergencies.", "rely on research evidence."], "key": "B", "exp": "<p>Both frame the phone as a tool — to be managed (II) or harnessed (V) — rather than simply banned (B). III is about emergencies; IV about evidence.<\/p>", "id": "a-phones-q3"}, {"stem": "Comment IV mainly cautions that", "opts": ["phones always harm grades.", "the evidence is not clear-cut and a ban may be unfair to enforce.", "phones should be encouraged.", "teachers dislike phones."], "key": "B", "exp": "<p>It notes the research is “mixed” and bans are “hard to enforce fairly” — a caution against a confident policy either way (B).<\/p>", "id": "a-phones-q4"}]}, {"id": "d-study", "cat": "data", "theme": "Data & models", "title": "Study hours and test scores", "src": "Original · Original data (fictional)", "stim": "<p>Table 1 shows, for a fictional class of students, the average hours spent studying per week and their average test score (out of 100).<\/p><table style=\"border-collapse:collapse;width:100%;font-family:var(--sans);font-size:14px\"><thead><tr><th style=\"text-align:left;border-bottom:1px solid var(--line);padding:6px\">Weekly study hours<\/th><th style=\"text-align:left;border-bottom:1px solid var(--line);padding:6px\">Average score<\/th><th style=\"text-align:left;border-bottom:1px solid var(--line);padding:6px\">Students<\/th><\/tr><\/thead><tbody><tr><td style=\"padding:6px\">0–2<\/td><td style=\"padding:6px\">52<\/td><td style=\"padding:6px\">8<\/td><\/tr><tr><td style=\"padding:6px\">3–5<\/td><td style=\"padding:6px\">61<\/td><td style=\"padding:6px\">14<\/td><\/tr><tr><td style=\"padding:6px\">6–8<\/td><td style=\"padding:6px\">70<\/td><td style=\"padding:6px\">16<\/td><\/tr><tr><td style=\"padding:6px\">9–11<\/td><td style=\"padding:6px\">78<\/td><td style=\"padding:6px\">9<\/td><\/tr><tr><td style=\"padding:6px\">12+<\/td><td style=\"padding:6px\">80<\/td><td style=\"padding:6px\">3<\/td><\/tr><\/tbody><\/table><p class=\"srcline\">Original, fictional data.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "As weekly study hours rise across the bands, the average score", "opts": ["falls steadily.", "rises, but by smaller amounts at the top.", "stays the same.", "rises fastest at the very top."], "key": "B", "exp": "<p>Scores climb 52→61→70→78→80, but the gains shrink (9, 9, 8, then only 2): rising with diminishing returns (B), not accelerating at the top (D).<\/p>", "id": "d-study-q1"}, {"stem": "Most students in the class study", "opts": ["0–2 hours.", "between 3 and 8 hours.", "9–11 hours.", "12+ hours."], "key": "B", "exp": "<p>The 3–5 (14) and 6–8 (16) bands hold 30 of the 50 students — the majority (B).<\/p>", "id": "d-study-q2"}, {"stem": "Which claim is best supported by the table?", "opts": ["Studying 12+ hours guarantees the top score.", "More study is associated with higher average scores in this class.", "Study hours have no effect on scores.", "Students who study least score highest."], "key": "B", "exp": "<p>The table shows an association between more study and higher average scores (B). It cannot prove a guarantee (A) or causation, and C and D contradict the figures.<\/p>", "id": "d-study-q3"}]}, {"id": "p-road", "cat": "poem", "theme": "Self, identity & belonging", "title": "Frost, “The Road Not Taken”", "src": "Original · Frost, The Road Not Taken (1916), public domain", "stim": "<div class=\"lines\"><div>Two roads diverged in a yellow wood,<\/div><div>And sorry I could not travel both<\/div><div>And be one traveler, long I stood<\/div><div>And looked down one as far as I could<\/div><div>To where it bent in the undergrowth;<\/div><div>&nbsp;<\/div><div>Then took the other, as just as fair,<\/div><div>And having perhaps the better claim,<\/div><div>Because it was grassy and wanted wear;<\/div><div>Though as for that the passing there<\/div><div>Had worn them really about the same,<\/div><div>&nbsp;<\/div><div>And both that morning equally lay<\/div><div>In leaves no step had trodden black.<\/div><div>Oh, I kept the first for another day!<\/div><div>Yet knowing how way leads on to way,<\/div><div>I doubted if I should ever come back.<\/div><div>&nbsp;<\/div><div>I shall be telling this with a sigh<\/div><div>Somewhere ages and ages hence:<\/div><div>Two roads diverged in a wood, and I—<\/div><div>I took the one less traveled by,<\/div><div>And that has made all the difference.<\/div><\/div><p class=\"srcline\">Frost, The Road Not Taken. Public domain.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "The second and third stanzas suggest the two roads were, in fact,", "opts": ["utterly different from each other.", "almost the same, worn “really about the same”.", "both impassable.", "clearly marked."], "key": "B", "exp": "<p>The speaker admits “the passing there / Had worn them really about the same” and both “equally lay” — the roads were nearly identical (B). This undercuts the idea of a dramatic choice.<\/p>", "id": "p-road-q1"}, {"stem": "The closing claim that taking “the one less traveled by… has made all the difference” is best read as", "opts": ["a plain statement of fact.", "a future self-dramatising story, told “with a sigh”.", "regret at a wrong turn.", "advice to the reader."], "key": "B", "exp": "<p>He imagines “telling this with a sigh / … ages and ages hence” — a story he will later tell himself, framing a near-arbitrary choice as decisive (B). The poem has already shown the roads were the same.<\/p>", "id": "p-road-q2"}, {"stem": "The main irony of the poem is that", "opts": ["the speaker never actually chose.", "a choice presented as momentous was between near-identical options.", "both roads led to the same place.", "the speaker regrets nothing."], "key": "B", "exp": "<p>The grand ending clashes with the earlier admission that the roads were worn “about the same”: the meaning is imposed afterward (B).<\/p>", "id": "p-road-q3"}, {"stem": "“Way leads on to way” mainly conveys that", "opts": ["roads connect to other roads.", "one choice makes returning to the alternative unlikely.", "the wood is a maze.", "travel is tiring."], "key": "B", "exp": "<p>Knowing “how way leads on to way”, he “doubted if I should ever come back” — choices foreclose going back (B).<\/p>", "id": "p-road-q4"}]}, {"id": "p-daffodils", "cat": "poem", "theme": "Knowledge, language & art", "title": "Wordsworth, “I Wandered Lonely as a Cloud”", "src": "Original · Wordsworth (1807), public domain", "stim": "<div class=\"lines\"><div>I wandered lonely as a cloud<\/div><div>That floats on high o’er vales and hills,<\/div><div>When all at once I saw a crowd,<\/div><div>A host, of golden daffodils;<\/div><div>Beside the lake, beneath the trees,<\/div><div>Fluttering and dancing in the breeze.<\/div><div>&nbsp;<\/div><div>Continuous as the stars that shine<\/div><div>And twinkle on the milky way,<\/div><div>They stretched in never-ending line<\/div><div>Along the margin of a bay:<\/div><div>Ten thousand saw I at a glance,<\/div><div>Tossing their heads in sprightly dance.<\/div><div>&nbsp;<\/div><div>For oft, when on my couch I lie<\/div><div>In vacant or in pensive mood,<\/div><div>They flash upon that inward eye<\/div><div>Which is the bliss of solitude;<\/div><div>And then my heart with pleasure fills,<\/div><div>And dances with the daffodils.<\/div><\/div><p class=\"srcline\">Wordsworth. Public domain.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "The daffodils are chiefly described through images of", "opts": ["stillness and silence.", "lively movement and dancing.", "decay.", "darkness."], "key": "B", "exp": "<p>“Fluttering and dancing”, “Tossing their heads in sprightly dance” — all motion and life (B).<\/p>", "id": "p-daffodils-q1"}, {"stem": "The final stanza shows the memory of the daffodils", "opts": ["fading over time.", "returning to comfort the poet later, in solitude.", "causing the poet sadness.", "being forgotten."], "key": "B", "exp": "<p>They “flash upon that inward eye… the bliss of solitude”, so his heart “dances with the daffodils” again (B) — the scene’s lasting gift.<\/p>", "id": "p-daffodils-q2"}, {"stem": "“That inward eye” refers to", "opts": ["the poet’s actual eyesight.", "memory and imagination.", "a telescope.", "the lake’s reflection."], "key": "B", "exp": "<p>The “inward eye” is the mind’s recollection that revives the scene (B).<\/p>", "id": "p-daffodils-q3"}, {"stem": "The poem’s overall movement is from", "opts": ["joy to despair.", "loneliness to remembered joy.", "doubt to certainty about nature.", "crowd to solitude with no change."], "key": "B", "exp": "<p>It opens “lonely as a cloud” and closes with a heart that “dances” on recollection — isolation transformed into joy (B).<\/p>", "id": "p-daffodils-q4"}]}, {"id": "p-dulce", "cat": "poem", "theme": "War & history", "title": "Owen, “Dulce et Decorum Est”", "src": "Original · Owen (c.1918), public domain", "stim": "<div class=\"lines\"><div>Bent double, like old beggars under sacks,<\/div><div>Knock-kneed, coughing like hags, we cursed through sludge,<\/div><div>Till on the haunting flares we turned our backs,<\/div><div>And towards our distant rest began to trudge.<\/div><div>Men marched asleep. Many had lost their boots,<\/div><div>But limped on, blood-shod. All went lame; all blind;<\/div><div>Drunk with fatigue; deaf even to the hoots<\/div><div>Of gas-shells dropping softly behind.<\/div><div>&nbsp;<\/div><div>Gas! GAS! Quick, boys!—An ecstasy of fumbling,<\/div><div>Fitting the clumsy helmets just in time;<\/div><div>But someone still was yelling out and stumbling<\/div><div>And flound’ring like a man in fire or lime.—<\/div><div>Dim, through the misty panes and thick green light,<\/div><div>As under a green sea, I saw him drowning.<\/div><div>&nbsp;<\/div><div>If in some smothering dreams you too could pace<\/div><div>Behind the wagon that we flung him in,<\/div><div>And watch the white eyes writhing in his face…<\/div><div>My friend, you would not tell with such high zest<\/div><div>To children ardent for some desperate glory,<\/div><div>The old Lie: Dulce et decorum est<\/div><div>Pro patria mori.<\/div><\/div><p class=\"srcline\">Wilfred Owen. Public domain. (Latin: “It is sweet and fitting to die for one’s country.”)<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "The opening similes (“like old beggars”, “coughing like hags”) present the soldiers as", "opts": ["heroic and strong.", "broken, exhausted and aged beyond their years.", "eager for battle.", "well rested."], "key": "B", "exp": "<p>Bent, knock-kneed, coughing and trudging through sludge, the men are wrecked and prematurely old (B) — the opposite of glory.<\/p>", "id": "p-dulce-q1"}, {"stem": "Owen calls “Dulce et decorum est / Pro patria mori” “The old Lie” in order to", "opts": ["praise dying for one’s country.", "reject the idea that such death is sweet and fitting.", "describe Latin grammar.", "encourage children to enlist."], "key": "B", "exp": "<p>After the gas death, he denounces the slogan as a lie told “to children ardent for some desperate glory” (B).<\/p>", "id": "p-dulce-q2"}, {"stem": "The gas-attack stanza is made vivid chiefly by", "opts": ["abstract argument.", "concrete sensory images of a man drowning in green light.", "statistics.", "calm description."], "key": "B", "exp": "<p>“Misty panes and thick green light… I saw him drowning” renders the horror through direct sensory detail (B).<\/p>", "id": "p-dulce-q3"}, {"stem": "The poem’s purpose is best described as", "opts": ["celebrating military tradition.", "exposing the gap between patriotic rhetoric and the reality of war.", "giving medical advice about gas.", "mourning a lost homeland."], "key": "B", "exp": "<p>It sets the “high zest” of the slogan against the squalid, agonising death to expose the rhetoric as false (B).<\/p>", "id": "p-dulce-q4"}]}, {"id": "f-telltale", "cat": "fiction", "theme": "Self, identity & belonging", "title": "Poe, “The Tell-Tale Heart” (opening)", "src": "Original · Poe (1843), public domain", "stim": "<p>True!—nervous—very, very dreadfully nervous I had been and am; but why will you say that I am mad? The disease had sharpened my senses—not destroyed—not dulled them. Above all was the sense of hearing acute. I heard all things in the heaven and in the earth. I heard many things in hell. How, then, am I mad? Hearken! and observe how healthily—how calmly I can tell you the whole story.<\/p><p class=\"srcline\">Poe, The Tell-Tale Heart. Public domain.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "The narrator insists repeatedly that he is", "opts": ["ill but not mad.", "a doctor.", "asleep.", "a stranger to the reader."], "key": "A", "exp": "<p>He admits the “disease” and his nerves yet protests “why will you say that I am mad?” — ill, he claims, but sane (A).<\/p>", "id": "f-telltale-q1"}, {"stem": "His protests of calm and health have the effect of", "opts": ["reassuring the reader of his sanity.", "making the reader doubt his reliability.", "proving he is a physician.", "ending the story."], "key": "B", "exp": "<p>The frantic dashes, exclamations and over-insistence on calm make him seem exactly the unreliable, unstable narrator he denies being (B).<\/p>", "id": "f-telltale-q2"}, {"stem": "The claim “I heard many things in hell” chiefly works to", "opts": ["establish a religious setting.", "signal the narrator’s disturbed, distorted perception.", "describe a real place.", "lighten the tone."], "key": "B", "exp": "<p>The boast of supernatural hearing marks a mind unmoored from reality (B).<\/p>", "id": "f-telltale-q3"}, {"stem": "This is an example of", "opts": ["an omniscient narrator.", "an unreliable first-person narrator.", "a neutral reporter.", "a second-person narrator."], "key": "B", "exp": "<p>A first-person speaker whose self-account we are led to distrust is the classic unreliable narrator (B).<\/p>", "id": "f-telltale-q4"}]}, {"id": "f-dorian", "cat": "fiction", "theme": "Humour & satire", "title": "Wilde, The Picture of Dorian Gray (preface)", "src": "Original · Wilde (1890), public domain", "stim": "<p>The artist is the creator of beautiful things. To reveal art and conceal the artist is art’s aim. The critic is he who can translate into another manner or a new material his impression of beautiful things.<\/p><p>There is no such thing as a moral or an immoral book. Books are well written, or badly written. That is all. The nineteenth century dislike of realism is the rage of Caliban seeing his own face in a glass.<\/p><p class=\"srcline\">Wilde, preface to The Picture of Dorian Gray. Public domain.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "“There is no such thing as a moral or an immoral book” expresses the view that", "opts": ["books should teach morality.", "a book should be judged by its craft, not its morality.", "all books are immoral.", "critics are useless."], "key": "B", "exp": "<p>The next sentence—“Books are well written, or badly written. That is all.”—makes craft the only measure (B).<\/p>", "id": "f-dorian-q1"}, {"stem": "“To reveal art and conceal the artist is art’s aim” suggests the artist should", "opts": ["make the work about themselves.", "disappear behind the finished work.", "refuse all critics.", "write only moral tales."], "key": "B", "exp": "<p>Art reveals itself while the maker vanishes — the artist should not intrude (B).<\/p>", "id": "f-dorian-q2"}, {"stem": "The jibe about “the rage of Caliban seeing his own face in a glass” mocks", "opts": ["people who dislike mirrors.", "those offended by realism because it reflects them.", "artists who copy nature.", "critics who praise beauty."], "key": "B", "exp": "<p>Caliban raging at his reflection figures the public that resents realism for showing it to itself (B).<\/p>", "id": "f-dorian-q3"}, {"stem": "The passage’s stance is best described as", "opts": ["aestheticism — art for art’s sake.", "strict moralism.", "scientific realism.", "political argument."], "key": "A", "exp": "<p>Judging art by beauty and craft rather than message is the aestheticist “art for art’s sake” position (A).<\/p>", "id": "f-dorian-q4"}]}, {"id": "f-huck", "cat": "fiction", "theme": "Self, identity & belonging", "title": "Twain, Huckleberry Finn (opening)", "src": "Original · Twain (1884), public domain", "stim": "<p>You don’t know about me without you have read a book by the name of “The Adventures of Tom Sawyer;” but that ain’t no matter. That book was made by Mr. Mark Twain, and he told the truth, mainly. There was things which he stretched, but mainly he told the truth. That is nothing. I never seen anybody but lied one time or another, without it was Aunt Polly, or the widow, or maybe Mary.<\/p><p class=\"srcline\">Twain, Adventures of Huckleberry Finn. Public domain.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "The narration is distinctive chiefly for its", "opts": ["formal, scholarly English.", "colloquial, ungrammatical first-person voice.", "use of legal terms.", "poetic metre."], "key": "B", "exp": "<p>“You don’t know about me without you have read…”, “I never seen anybody but lied” — a vivid vernacular voice (B).<\/p>", "id": "f-huck-q1"}, {"stem": "Huck’s remark that Twain “told the truth, mainly… There was things which he stretched” shows", "opts": ["Twain lied throughout.", "a wry, qualified honesty, aware that stories get stretched.", "Huck distrusts all books.", "the book is non-fiction."], "key": "B", "exp": "<p>The hedging “mainly” and “stretched” give a knowing, humorous take on storytelling truth (B).<\/p>", "id": "f-huck-q2"}, {"stem": "By saying almost everyone “lied one time or another”, Huck implies that", "opts": ["he is the only honest person.", "lying is a common human trait he observes plainly.", "Aunt Polly is dishonest.", "books are untrustworthy."], "key": "B", "exp": "<p>He matter-of-factly notes near-universal lying, excepting a few — a child’s blunt observation of adults (B).<\/p>", "id": "f-huck-q3"}, {"stem": "The opening establishes Huck as", "opts": ["an educated adult narrator.", "a plain-spoken boy who addresses the reader directly.", "an anonymous observer.", "a villain."], "key": "B", "exp": "<p>The direct address and dialect mark a candid young narrator speaking to us (B).<\/p>", "id": "f-huck-q4"}]}, {"id": "n-modest", "cat": "nonfic", "theme": "Humour & satire", "title": "Swift, “A Modest Proposal”", "src": "Original · Swift (1729), public domain", "stim": "<p>I have been assured by a very knowing American of my acquaintance in London, that a young healthy child well nursed is at a year old a most delicious, nourishing, and wholesome food, whether stewed, roasted, baked, or boiled.<\/p><p>I grant this food will be somewhat dear, and therefore very proper for landlords, who, as they have already devoured most of the parents, seem to have the best title to the children.<\/p><p class=\"srcline\">Swift, A Modest Proposal. Public domain.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "The “proposal” to eat children is intended to be read as", "opts": ["a sincere economic plan.", "savage satire, not a literal suggestion.", "a recipe.", "a factual report."], "key": "B", "exp": "<p>Swift adopts a calm, reasonable voice to propose something monstrous — the gap signals satire (B), not sincerity.<\/p>", "id": "n-modest-q1"}, {"stem": "The jibe that landlords “have already devoured most of the parents” attacks", "opts": ["cannibal tribes.", "landlords who have ruined tenants economically.", "farmers.", "the English language."], "key": "B", "exp": "<p>“Devoured” is figurative: landlords have consumed the parents through rents and exploitation (B), the real target of the satire.<\/p>", "id": "n-modest-q2"}, {"stem": "The cool, businesslike tone (“somewhat dear… very proper for landlords”) works to", "opts": ["make the plan sound practical.", "heighten the horror through ironic understatement.", "confuse the reader.", "praise the landlords."], "key": "B", "exp": "<p>Discussing atrocity in the language of trade makes the irony — and the outrage — sharper (B).<\/p>", "id": "n-modest-q3"}, {"stem": "Swift’s real purpose is to", "opts": ["sell a cookbook.", "shock readers into noticing the real suffering of the Irish poor.", "defend landlords.", "promote population growth."], "key": "B", "exp": "<p>By proposing the unthinkable in reasonable terms, he exposes the callousness of actual attitudes to Irish poverty (B).<\/p>", "id": "n-modest-q4"}]}, {"id": "n-liberty", "cat": "nonfic", "theme": "Power, politics & society", "title": "Mill, “On Liberty”", "src": "Original · Mill (1859), public domain", "stim": "<p>The only purpose for which power can be rightfully exercised over any member of a civilized community, against his will, is to prevent harm to others. His own good, either physical or moral, is not a sufficient warrant.<\/p><p>The only part of the conduct of anyone, for which he is amenable to society, is that which concerns others. In the part which merely concerns himself, his independence is, of right, absolute. Over himself, over his own body and mind, the individual is sovereign.<\/p><p class=\"srcline\">Mill, On Liberty. Public domain.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "Mill’s central principle is that society may coerce an individual only to", "opts": ["improve his moral character.", "prevent harm to others.", "protect him from himself.", "enforce the majority’s tastes."], "key": "B", "exp": "<p>Power is rightful only “to prevent harm to others”; the person’s “own good… is not a sufficient warrant” (B). A and C are exactly what he rules out.<\/p>", "id": "n-liberty-q1"}, {"stem": "“Over himself… the individual is sovereign” means that", "opts": ["the state owns the individual.", "in self-regarding matters a person’s independence is absolute.", "individuals may harm others freely.", "no one has any rights."], "key": "B", "exp": "<p>In “the part which merely concerns himself”, independence is “of right, absolute” (B).<\/p>", "id": "n-liberty-q2"}, {"stem": "By this principle, conduct that only concerns oneself", "opts": ["may be freely regulated by society.", "is not something one is “amenable to society” for.", "should be punished.", "must be approved by a majority."], "key": "B", "exp": "<p>One is answerable to society only for conduct that “concerns others”, not purely self-regarding acts (B).<\/p>", "id": "n-liberty-q3"}, {"stem": "The passage is best described as a defence of", "opts": ["unlimited state power.", "individual liberty limited only by the harm principle.", "moral paternalism.", "majority rule over private life."], "key": "B", "exp": "<p>Mill defends individual freedom, bounded solely by harm to others (B) — the “harm principle”.<\/p>", "id": "n-liberty-q4"}]}, {"id": "n-commonsense", "cat": "nonfic", "theme": "Power, politics & society", "title": "Paine, “Common Sense”", "src": "Original · Paine (1776), public domain", "stim": "<p>Society in every state is a blessing, but government even in its best state is but a necessary evil; in its worst state an intolerable one.<\/p><p>Government, like dress, is the badge of lost innocence; the palaces of kings are built on the ruins of the bowers of paradise. For were the impulses of conscience clear, uniform, and irresistibly obeyed, man would need no other lawgiver.<\/p><p class=\"srcline\">Paine, Common Sense. Public domain.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "Paine distinguishes society from government by holding that", "opts": ["both are blessings.", "society is a blessing, while government is at best a necessary evil.", "government is a blessing and society an evil.", "they are the same thing."], "key": "B", "exp": "<p>Explicitly: “Society… is a blessing, but government even in its best state is but a necessary evil” (B).<\/p>", "id": "n-commonsense-q1"}, {"stem": "“Government… is the badge of lost innocence” implies that government exists because", "opts": ["people are naturally perfect.", "human conscience is not reliably obeyed, so laws are needed.", "kings deserve palaces.", "dress is important."], "key": "B", "exp": "<p>He adds that if conscience were “irresistibly obeyed, man would need no other lawgiver” — government answers human fallibility (B).<\/p>", "id": "n-commonsense-q2"}, {"stem": "Calling government “a necessary evil” suggests Paine sees it as", "opts": ["wholly good.", "regrettable but needed, to be kept minimal.", "wholly unnecessary.", "the highest human achievement."], "key": "B", "exp": "<p>“Necessary” concedes its need; “evil” marks it as a regrettable restraint to be limited (B).<\/p>", "id": "n-commonsense-q3"}, {"stem": "The tone of the passage is", "opts": ["neutral and procedural.", "pointed and argumentative.", "mournful.", "playful."], "key": "B", "exp": "<p>The aphoristic contrasts and strong claims make a pointed, persuasive case (B).<\/p>", "id": "n-commonsense-q4"}]}, {"id": "pr-odd", "cat": "proverb", "theme": "Faith & morality", "title": "Proverbs: the odd one out", "src": "Original · Traditional proverbs (public domain)", "stim": "<p>In each question, three proverbs share a meaning and one does not. Choose the odd one out.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "Which does NOT fit with the others?", "opts": ["Look before you leap.", "Measure twice, cut once.", "Discretion is the better part of valour.", "Strike while the iron is hot."], "key": "D", "exp": "<p>The first three all counsel caution and forethought; “Strike while the iron is hot” urges seizing the moment quickly (D) — the odd one out.<\/p>", "id": "pr-odd-q1"}, {"stem": "Which does NOT fit with the others?", "opts": ["Many hands make light work.", "Two heads are better than one.", "There is strength in numbers.", "Too many cooks spoil the broth."], "key": "D", "exp": "<p>Three praise cooperation; “Too many cooks spoil the broth” warns that too many people ruin a task (D).<\/p>", "id": "pr-odd-q2"}, {"stem": "Which does NOT fit with the others?", "opts": ["Honesty is the best policy.", "Tell the truth and shame the devil.", "A clear conscience fears no accuser.", "All that glitters is not gold."], "key": "D", "exp": "<p>Three endorse honesty; “All that glitters is not gold” warns that appearances deceive (D).<\/p>", "id": "pr-odd-q3"}]}, {"id": "pr-tone", "cat": "proverb", "theme": "Humour & satire", "title": "Aphorisms: identifying tone", "src": "Original · Original aphorisms", "stim": "<p>Read each saying and identify its tone or attitude.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "“The early bird gets the worm — but the second mouse gets the cheese.” The addition to the proverb is", "opts": ["earnest and motivational.", "wry, undercutting the usual moral with a joke.", "angry.", "sorrowful."], "key": "B", "exp": "<p>The twist about the “second mouse” playfully subverts the go-getter maxim — a wry, comic tone (B).<\/p>", "id": "pr-tone-q1"}, {"stem": "“Experience is a hard teacher: she gives the test first and the lesson afterward.” The tone is", "opts": ["rueful and reflective.", "triumphant.", "hostile.", "indifferent."], "key": "A", "exp": "<p>The inversion of test-and-lesson reflects ruefully on how we learn too late (A).<\/p>", "id": "pr-tone-q2"}, {"stem": "“Those who say it cannot be done should not interrupt those doing it.” The attitude is", "opts": ["humble.", "gently defiant of doubters.", "despairing.", "neutral."], "key": "B", "exp": "<p>It brushes aside naysayers with light defiance (B).<\/p>", "id": "pr-tone-q3"}]}, {"id": "a-free-uni", "cat": "argue", "theme": "Work, money & ambition", "title": "Should university be free?", "src": "Original · Original comment set", "stim": "<p>The comments relate to the question: Should university education be free for all students?<\/p><p>I. If education is a public good that lifts the whole economy, the public should fund it.<\/p><p>II. “Free” simply shifts the cost to taxpayers, many of whom never attend university.<\/p><p>III. Fees deter capable students from poorer families, wasting talent.<\/p><p>IV. If demand surged, quality and places might suffer without more funding.<\/p><p>V. Those who gain higher lifetime earnings can reasonably repay part of the cost.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "Which comment most directly supports free university?", "opts": ["I", "II", "IV", "V"], "key": "A", "exp": "<p>I argues education is a public good the public should fund — a direct case for free tuition (A). II, IV, V raise costs or objections.<\/p>", "id": "a-free-uni-q1"}, {"stem": "Which two comments both appeal to who should bear the cost?", "opts": ["I and III", "II and V", "III and IV", "I and IV"], "key": "B", "exp": "<p>II (taxpayers bear it) and V (beneficiaries repay) both turn on who should pay (B). III is about access; IV about capacity.<\/p>", "id": "a-free-uni-q2"}, {"stem": "Comment III opposes fees mainly on the grounds that they", "opts": ["lower university quality.", "discourage able students from poorer backgrounds.", "cost taxpayers money.", "reduce lifetime earnings."], "key": "B", "exp": "<p>III says fees “deter capable students from poorer families, wasting talent” (B).<\/p>", "id": "a-free-uni-q3"}, {"stem": "Comment IV raises a concern about", "opts": ["fairness to taxpayers.", "whether the system could cope with increased demand.", "graduate earnings.", "public-good arguments."], "key": "B", "exp": "<p>IV warns that surging demand could strain “quality and places” without more funding (B).<\/p>", "id": "a-free-uni-q4"}]}, {"id": "a-ai-art", "cat": "argue", "theme": "Knowledge, language & art", "title": "Can AI-generated work count as art?", "src": "Original · Original comment set", "stim": "<p>The comments relate to the question: Can work generated by AI count as genuine art?<\/p><p>I. Art is defined by human intention and expression, which a program lacks.<\/p><p>II. Viewers respond to the finished work, not to how it was made.<\/p><p>III. The artist is whoever shapes the prompts and selects the results — the tool is just new.<\/p><p>IV. If the machine only recombines existing images, it imitates rather than creates.<\/p><p>V. Every new medium, from photography to film, was once denied the name of art.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "Which comment denies AI work the status of art by appealing to human intention?", "opts": ["I", "II", "III", "V"], "key": "A", "exp": "<p>I makes “human intention and expression” the definition of art, which the program “lacks” (A).<\/p>", "id": "a-ai-art-q1"}, {"stem": "Comments III and V both suggest that", "opts": ["AI cannot create.", "objections to AI art may be premature, as with earlier new media and tools.", "viewers cannot judge art.", "art needs no maker."], "key": "B", "exp": "<p>III frames AI as “just new” and V recalls that photography and film were doubted too — both imply resistance may fade (B).<\/p>", "id": "a-ai-art-q2"}, {"stem": "Comment II shifts the basis for judging art to", "opts": ["the creator’s identity.", "the audience’s response to the finished work.", "the cost of production.", "the tools used."], "key": "B", "exp": "<p>II says viewers respond “to the finished work, not to how it was made” (B).<\/p>", "id": "a-ai-art-q3"}, {"stem": "Comment IV questions AI art on the ground that it", "opts": ["lacks an audience.", "recombines and imitates rather than genuinely creates.", "is too expensive.", "excludes human prompts."], "key": "B", "exp": "<p>IV claims the machine “only recombines existing images”, so it “imitates rather than creates” (B).<\/p>", "id": "a-ai-art-q4"}]}, {"id": "d-commute", "cat": "data", "theme": "Data & models", "title": "Commute mode and travel time", "src": "Original · Original data (fictional)", "stim": "<p>Table 2 shows, for a fictional survey of 200 city workers, the mode of commuting, the share who use it, and the average one-way travel time.<\/p><table style=\"border-collapse:collapse;width:100%;font-family:var(--sans);font-size:14px\"><thead><tr><th style=\"text-align:left;border-bottom:1px solid var(--line);padding:6px\">Mode<\/th><th style=\"text-align:left;border-bottom:1px solid var(--line);padding:6px\">Share of workers<\/th><th style=\"text-align:left;border-bottom:1px solid var(--line);padding:6px\">Avg one-way time (min)<\/th><\/tr><\/thead><tbody><tr><td style=\"padding:6px\">Car<\/td><td style=\"padding:6px\">40%<\/td><td style=\"padding:6px\">35<\/td><\/tr><tr><td style=\"padding:6px\">Train<\/td><td style=\"padding:6px\">25%<\/td><td style=\"padding:6px\">42<\/td><\/tr><tr><td style=\"padding:6px\">Bus<\/td><td style=\"padding:6px\">15%<\/td><td style=\"padding:6px\">48<\/td><\/tr><tr><td style=\"padding:6px\">Bicycle<\/td><td style=\"padding:6px\">12%<\/td><td style=\"padding:6px\">25<\/td><\/tr><tr><td style=\"padding:6px\">Walk<\/td><td style=\"padding:6px\">8%<\/td><td style=\"padding:6px\">18<\/td><\/tr><\/tbody><\/table><p class=\"srcline\">Original, fictional data.<\/p>", "imgs": [], "view": "text", "qs": [{"stem": "How many of the 200 workers commute by train?", "opts": ["25", "42", "50", "75"], "key": "C", "exp": "<p>25% of 200 = 50 workers (C). 42 is the average time, not a count.<\/p>", "id": "d-commute-q1"}, {"stem": "Which mode has the shortest average one-way time?", "opts": ["Car", "Bicycle", "Walk", "Train"], "key": "C", "exp": "<p>Walking averages 18 minutes, the lowest in the table (C); cycling is next at 25.<\/p>", "id": "d-commute-q2"}, {"stem": "Which statement is best supported by the table?", "opts": ["Most workers commute by public transport (train or bus).", "The most popular mode is not the slowest.", "Cycling is the most common mode.", "Buses are the fastest option."], "key": "B", "exp": "<p>Car is most popular (40%) but not slowest (bus is, at 48 min) (B). Train+bus = 40%, not “most” (so not A); cycling is 12% (not C); buses are slowest (not D).<\/p>", "id": "d-commute-q3"}, {"stem": "The combined share of workers who walk or cycle is", "opts": ["8%", "12%", "20%", "40%"], "key": "C", "exp": "<p>Walk 8% + bicycle 12% = 20% (C).<\/p>", "id": "d-commute-q4"}]}]}</script>
+
+<script>
+(function(){
+const D=JSON.parse(document.getElementById('data').textContent);
+const U=D.units, CATS=D.cats;
+const QX={}; U.forEach(u=>u.qs.forEach((q,i)=>{QX[q.id]={u,q,i}}));
+const KEY='mindquill-v1', AKEY='mindquill-accounts', CKEY='mindquill-current';
+let S={a:{},f:{},mode:'tutor'};
+let currentUser=null;
+function pkey(){return KEY+'::'+(currentUser||'guest')}
+function loadS(){S={a:{},f:{},mode:'tutor'};try{const s=JSON.parse(localStorage.getItem(pkey())||'null'); if(s&&s.a) S=Object.assign(S,s);}catch(e){}}
+function save(){try{localStorage.setItem(pkey(),JSON.stringify(S))}catch(e){} if(DB&&currentUser){clearTimeout(dbWriteTimer);dbWriteTimer=setTimeout(pushUp,800);}}
+function accounts(){try{return JSON.parse(localStorage.getItem(AKEY)||'{}')||{}}catch(e){return {}}}
+function saveAccounts(a){try{localStorage.setItem(AKEY,JSON.stringify(a))}catch(e){}}
+/* ---- shared database sync (claude.ai runtime); falls back to localStorage ---- */
+let DB=null, dbWriteTimer=null;
+function pushUp(){ if(!DB||!currentUser) return; try{ DB.collection('progress').doc(currentUser).set({a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',u:Date.now()}).catch(function(){}); }catch(e){} }
+function mergeState(d){ if(!d) return; S.a=Object.assign({},d.a||{},S.a||{}); S.f=Object.assign({},d.f||{},S.f||{}); S.lessons=Object.assign({},d.lessons||{},S.lessons||{}); if(!S.mode&&d.mode)S.mode=d.mode; }
+function refreshVisible(){ try{ if(!$('pageS1').classList.contains('hidden')) renderSection1(); if(!$('pageProgress').classList.contains('hidden')) renderProgress(); }catch(e){} }
+async function syncDown(){ if(!DB||!currentUser) return; try{ const snap=await DB.collection('progress').doc(currentUser).get(); if(snap.exists) mergeState(snap.data()); save(); refreshVisible(); }catch(e){} }
+(async function(){ try{ if(window.claude&&claude.use){ DB=await claude.use('db'); } }catch(e){ DB=null; } if(DB&&currentUser) syncDown(); })();
+try{const th=localStorage.getItem(KEY+'-theme'); if(th) document.documentElement.dataset.theme=th;}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function cueify(s){ if(!s) return s; return String(s).replace(/>[^<]+|^[^<]+/g,function(seg){ var pre=seg[0]===">"?">":""; var text=pre?seg.slice(1):seg; return pre+text.replace(/(\u2018[^\u2018\u2019]{1,80}?\u2019)|(\u201c[^\u201c\u201d]{1,80}?\u201d)|("[^"]{1,80}?")/g,function(m){ var inner=m.slice(1,-1); if(!inner.trim()) return m; return '<span class="cue" data-cue="'+inner.replace(/"/g,'&quot;')+'">'+m+'</span>'; }); }); }
+
+const total=U.reduce((n,u)=>n+u.qs.length,0);
+const allIds=U.flatMap(u=>u.qs.map(q=>q.id));
+function order(ids){const set=new Set(ids);return allIds.filter(i=>set.has(i))}
+function uStat(u){let ok=0,bad=0,fl=0;u.qs.forEach(q=>{const a=S.a[q.id];if(a){a.ok?ok++:bad++} if(S.f[q.id])fl++});return {ok,bad,fl,n:u.qs.length}}
+
+const SHORT={poem:'Poetry',fiction:'Fiction',nonfic:'Non-fiction',proverb:'Proverbs',argue:'Arguments',data:'Data',cartoon:'Cartoons',review:'Review',extra:'Extra'};
+const CATICON={
+ "poem":"<svg viewBox='0 0 24 24'><path d='M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z'/><path d='M16 8 2 22'/><path d='M17.5 15H9'/></svg>",
+ "fiction":"<svg viewBox='0 0 24 24'><path d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20'/></svg>",
+ "nonfic":"<svg viewBox='0 0 24 24'><path d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/><path d='M14 2v4a2 2 0 0 0 2 2h4'/><path d='M10 9H8'/><path d='M16 13H8'/><path d='M16 17H8'/></svg>",
+ "proverb":"<svg viewBox='0 0 24 24'><path d='M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z'/><path d='M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z'/></svg>",
+ "argue":"<svg viewBox='0 0 24 24'><path d='M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'/><path d='M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1'/></svg>",
+ "data":"<svg viewBox='0 0 24 24'><path d='M3 3v16a2 2 0 0 0 2 2h16'/><path d='M18 17V9'/><path d='M13 17V5'/><path d='M8 17v-3'/></svg>",
+ "review":"<svg viewBox='0 0 24 24'><path d='M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z'/><path d='m15 5 4 4'/></svg>",
+ "extra":"<svg viewBox='0 0 24 24'><path d='M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z'/><path d='m9 12 2 2 4-4'/></svg>"};
+const THEMEICON={"Love & relationships":"<svg viewBox='0 0 24 24'><path d='M12 20S4 15 4 9.2A3.5 3.5 0 0 1 12 7a3.5 3.5 0 0 1 8 2.2C20 15 12 20 12 20z'/></svg>","Death, time & mortality":"<svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='8'/><path d='M12 8v4l3 2'/></svg>","Power, politics & society":"<svg viewBox='0 0 24 24'><path d='M4 18h16M4 18l1.5-9 4 4L12 6l2.5 7 4-4L20 18'/></svg>","War & history":"<svg viewBox='0 0 24 24'><path d='M6 21V4h11l-2.5 3.5L17 11H6'/></svg>","Medicine, health & ethics":"<svg viewBox='0 0 24 24'><path d='M12 5v14M5 12h14'/></svg>","Self, identity & belonging":"<svg viewBox='0 0 24 24'><circle cx='12' cy='8' r='3.2'/><path d='M5.5 20c.6-3.6 3-5.5 6.5-5.5s5.9 1.9 6.5 5.5'/></svg>","Knowledge, language & art":"<svg viewBox='0 0 24 24'><path d='M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2z'/><path d='M6 4v14'/></svg>","Faith & morality":"<svg viewBox='0 0 24 24'><path d='M12 4l2.4 5 5.1.7-3.75 3.5.9 5-4.65-2.5L7.35 18.2l.9-5L4.5 9.7 9.6 9z'/></svg>","Work, money & ambition":"<svg viewBox='0 0 24 24'><rect x='3' y='8' width='18' height='11' rx='2'/><path d='M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2'/></svg>","Humour & satire":"<svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='8'/><path d='M8.8 14c.8 1.1 2 1.6 3.2 1.6s2.4-.5 3.2-1.6'/><path d='M9.2 10h.01M14.8 10h.01'/></svg>","Data & models":"<svg viewBox='0 0 24 24'><path d='M5 20V11M12 20V5M19 20v-6'/></svg>","_":"<svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='7'/></svg>"};
+
+function hash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function diffOf(u){return ['easy','medium','hard'][hash(u.id)%3]}
+function timeOf(u){return Math.max(3,Math.round(u.qs.length*1.6))+' min'}
+
+/* intro */
+$('introText').innerHTML=`${total} original practice questions across ${U.length} topics, grouped by theme — built on public-domain and original material, each with a full explanation. Choose a topic or press play on any set below.`;
+
+/* ---------------- Section 1 rendering ---------------- */
+let query='';
+function matchQuery(u){ if(!query) return true; const q=query.toLowerCase(); return (u.title+' '+u.src+' '+(u.stim||'').replace(/<[^>]+>/g,'')+' '+u.theme).toLowerCase().includes(q); }
+function catsPresent(){ return CATS.filter(c=>U.some(u=>u.cat===c.id)); }
+
+function renderTopics(){
+  let h='';
+  catsPresent().forEach(c=>{
+    const us=U.filter(u=>u.cat===c.id); if(query && !us.some(matchQuery)) return;
+    const nq=us.reduce((n,u)=>n+u.qs.length,0);
+    let ok=0,bad=0; us.forEach(u=>{const s=uStat(u);ok+=s.ok;bad+=s.bad});
+    const sc=ok+bad?`${ok}/${ok+bad} correct`:`${us.length} sets`;
+    h+=`<button class="topic" data-startcat="${c.id}"><span class="ic">${CATICON[c.id]||''}</span><b>${esc(SHORT[c.id]||c.name)}</b><small>${nq} questions · ${sc}</small><span class="arr">▶</span></button>`;
+  });
+  $('topics').innerHTML=h||'<div class="empty">No topics match your search.</div>';
+}
+function renderSection1(){
+  document.querySelectorAll('#pageS1 [data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===S.mode));
+  renderTopics();
+}
+
+/* Section 3 (learning resources) is static HTML — no render needed */
+
+$('topics').addEventListener('click',e=>{const b=e.target.closest('[data-startcat]'); if(b){const cid=b.dataset.startcat; const ids=U.filter(u=>u.cat===cid).flatMap(u=>u.qs.map(q=>q.id)); const c=CATS.find(x=>x.id===cid); start(ids, c?c.name:'Topic');}});
+document.querySelectorAll('#pageS1 [data-mode]').forEach(b=>b.addEventListener('click',()=>{S.mode=b.dataset.mode;save();renderSection1()}));
+$('randomBtn').addEventListener('click',()=>{const n=Math.min(20,allIds.length),ids=allIds.slice();for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=ids[i];ids[i]=ids[j];ids[j]=t;}start(ids.slice(0,n),'Random mix · all topics')});
+
+/* search */
+$('search').addEventListener('input',e=>{query=e.target.value.trim(); showPage('s1'); renderTopics();});
+
+/* ---------------- Progress ---------------- */
+function ring(pct,size){const r=(size-8)/2,c=2*Math.PI*r,off=c*(1-pct/100);return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--soft)" stroke-width="7"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="50%" text-anchor="middle" dy=".35em" font-size="${size*0.26}" font-weight="800" fill="var(--ink)">${pct}%</text></svg>`;}
+function renderProgress(){
+  let ans=0,ok=0; Object.values(S.a).forEach(a=>{ans++;if(a.ok)ok++}); const fl=Object.keys(S.f).length;
+  const acc=ans?Math.round(100*ok/ans):0, cov=Math.round(100*ans/total);
+  const disp=(accounts()[currentUser]&&accounts()[currentUser].name)||'there';
+  let h=`<h2 class="sectitle" style="margin-top:4px"><span>Welcome back, ${esc(disp)}!</span></h2>`+
+    `<div class="pgrid">`+
+    `<div class="ptile"><span class="ring">${ring(cov,70)}</span><div><b>${ans}/${total}</b><span>Questions done</span></div></div>`+
+    `<div class="ptile"><span class="tic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><div><b>${acc}%</b><span>Accuracy</span></div></div>`+
+    `<div class="ptile"><span class="tic"><svg viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>${ok}</b><span>Correct</span></div></div>`+
+    `<div class="ptile"><span class="tic"><svg viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg></span><div><b>${fl}</b><span>Flagged</span></div></div>`+
+    `</div><div class="two">`;
+  // per-category bars
+  h+=`<div class="panelbox"><h3>Your progress by topic</h3>`;
+  catsPresent().forEach(c=>{
+    const us=U.filter(u=>u.cat===c.id); let cn=0,cok=0,cbad=0; us.forEach(u=>{const s=uStat(u);cn+=s.n;cok+=s.ok;cbad+=s.bad});
+    const pct=Math.round(100*(cok+cbad)/cn);
+    h+=`<div class="pbar"><div class="lab"><span class="ico"><span class="c">${CATICON[c.id]||''}</span>${esc(SHORT[c.id]||c.name)}</span><span class="pc">${cok+cbad}/${cn} · ${cok+cbad?Math.round(100*cok/(cok+cbad))+'% correct':'not started'}</span></div><div class="track"><i style="width:${pct}%"></i></div></div>`;
+  });
+  h+=`</div>`;
+  // up next
+  h+=`<div class="panelbox plan"><h3>Up next</h3>`;
+  const next=U.filter(u=>{const s=uStat(u);return s.ok+s.bad<s.n}).slice(0,5);
+  if(!next.length){ h+='<p class="muted" style="margin:0">You’ve attempted every topic — nice work. Use Reset below to start fresh.</p>'; }
+  else next.forEach(u=>{const s=uStat(u),done=s.ok+s.bad>0; h+=`<button class="pi ${done?'':''}" data-unit="${esc(u.id)}" style="width:100%;border:0;background:none;text-align:left;cursor:pointer"><span class="bx">${done?'<svg viewBox=\'0 0 24 24\'><path d=\'M20 6L9 17l-5-5\'/></svg>':''}</span><span class="tx">${esc(u.title)}<small>${esc(SHORT[u.cat]||'')} · ${u.qs.length} questions</small></span></button>`});
+  h+=`<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="btnk sm" data-go="s1">Go to practice →</button><button class="btnk ghost sm" id="resetBtn2">Reset progress</button></div>`;
+  h+=`</div></div>`;
+  $('pageProgress').innerHTML=h;
+  const rb=$('resetBtn2'); if(rb) rb.addEventListener('click',()=>{if(confirm('Clear all saved answers and flags?')){S.a={};S.f={};save();renderProgress();}});
+  $('pageProgress').querySelectorAll('[data-unit]').forEach(b=>b.addEventListener('click',()=>{const u=U.find(x=>x.id===b.dataset.unit);if(u)start(u.qs.map(q=>q.id),u.title)}));
+}
+
+/* ---------------- navigation ---------------- */
+const PAGES={home:'pageHome',s1:'pageS1',s2:'pageS2',s3:'pageS3',resources:'pageResources',progress:'pageProgress'};
+function showPage(p){
+  if(!PAGES[p]) p='home';
+  Object.keys(PAGES).forEach(k=>$(PAGES[k]).classList.toggle('hidden',k!==p));
+  document.querySelectorAll('.navi[data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===p));
+  if(p==='s1') renderSection1();
+  if(p==='progress') renderProgress();
+  closeNav();
+  try{$('home').querySelector('.main').scrollTo(0,0);window.scrollTo(0,0);}catch(e){}
+}
+document.querySelectorAll('.navi[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'); if(g){showPage(g.dataset.go);} const s=e.target.closest('[data-soon]'); if(s){showPage(s.closest('[data-soon]').dataset.soon.includes('Written')?'s2':'s3');}});
+$('s1sub').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;showPage('s1');const map={top:'pageS1',topics:'topics'};const el=$(map[b.dataset.sub]);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:b.dataset.sub==='top'?'start':'center'}),60);});
+
+/* theme + mobile nav */
+$('themeBtn').addEventListener('click',()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem(KEY+'-theme',r.dataset.theme)}catch(e){}});
+function closeNav(){$('home').classList.remove('navopen')}
+$('menuBtn').addEventListener('click',()=>$('home').classList.toggle('navopen'));
+$('scrim').addEventListener('click',closeNav);
+
+/* ---------------- exam engine ---------------- */
+let X=null, timerH=null;
+function start(ids,title,modeOverride,defView){
+  X={ids,title,i:0,t0:Date.now(),mode:modeOverride||S.mode,picked:{},struck:{},view:{},defView:defView||null,ended:false};
+  ids.forEach(id=>{if(S.a[id]) X.picked[id]=S.a[id].c});
+  const firstOpen=ids.findIndex(id=>!S.a[id]); X.i=firstOpen<0?0:firstOpen;
+  $('home').classList.add('hidden');$('summary').classList.add('hidden');$('exam').classList.remove('hidden');
+  $('eTitle').textContent=title;
+  clearInterval(timerH); timerH=setInterval(tick,1000); tick();
+  show();
+}
+function tick(){if(!X)return;const s=Math.floor((Date.now()-X.t0)/1000);$('eTimer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function revealed(id){return !!S.a[id] && (X.mode==='tutor'||X.ended)}
+function strip(){
+  let h='',prevU=null;
+  X.ids.forEach((id,k)=>{const {u}=QX[id];const a=S.a[id];let cls='qn';
+    if(k===X.i)cls+=' cur'; if(a&&revealed(id))cls+=a.ok?' ok':' bad'; else if(X.picked[id])cls+=' ans'; if(S.f[id])cls+=' fl'; if(prevU&&prevU!==u.id)cls+=' sep';
+    prevU=u.id; h+=`<button class="${cls}" data-k="${k}" title="${esc(u.title)}">${k+1}</button>`});
+  $('qstrip').innerHTML=h; const c=$('qstrip').querySelector('.cur'); if(c) c.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+$('qstrip').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){X.i=+b.dataset.k;show()}});
+let lastUnit=null;
+function show(){
+  const id=X.ids[X.i], {u,q,i}=QX[id];
+  $('ePos').textContent=`Question ${X.i+1} of ${X.ids.length}`;
+  if(lastUnit!==u.id){
+    lastUnit=u.id;
+    const hasText=!!(u.stim&&u.stim.replace(/<[^>]+>/g,'').trim());
+    const v=X.view[u.id]||(u.orig&&u.orig.length?X.defView:null)||u.view||'text';
+    $('viewSeg').classList.toggle('hidden',!(u.orig&&u.orig.length));
+    document.querySelectorAll('#viewSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+    let h=`<p class="unitsrc">${esc(u.src)}</p>`;
+    if(v==='page'&&u.orig&&u.orig.length){h+=u.orig.map(s=>`<img alt="Original page" src="${s}">`).join('')}
+    else{ if(u.imgs&&u.imgs.length) h+=u.imgs.map(s=>`<img alt="Stimulus" src="${s}">`).join(''); h+=u.stim||''; if(!hasText&&!(u.imgs&&u.imgs.length)) h+='<p class="muted">No separate stimulus: the question contains everything you need.</p>'}
+    $('stim').innerHTML=h; $('leftPane').scrollTop=0;
+    $('stimLabel').textContent=(u.cat==='cartoon'||u.cat==='data')?'Stimulus':'Passage';
+    $('enlargeBtn').classList.toggle('hidden',!$('stim').querySelector('img'));
+  }
+  const picked=X.picked[id], a=S.a[id], rev=revealed(id);
+  const st=X.struck[id]||{};
+  let h=`<div class="qhead">Question ${X.i+1}${u.qs.length>1?` · ${i+1} of ${u.qs.length} in this topic`:''}${S.f[id]?' · <span style="color:var(--flag)">⚑ flagged</span>':''}</div><div class="stem">${cueify(q.stem)}</div><div class="opts">`;
+  [...'ABCD'].forEach((L,k)=>{
+    let cls='opt'; let tag='';
+    if(rev){ if(L===q.key){cls+=' right';tag='Correct answer'} if(a&&a.c===L&&L!==q.key){cls+=' wrong';tag='Your answer'} if(a&&a.c===L&&L===q.key) tag='Your answer ✓'}
+    else if(picked===L) cls+=' pick';
+    if(st[L]&&!rev) cls+=' struck';
+    h+=`<div style="display:flex;gap:4px;align-items:flex-start"><button class="${cls}" data-l="${L}" ${rev?'disabled':''}><span class="L">${L}</span><span class="tx">${q.opts[k]}</span>${tag?`<span class="tag">${tag}</span>`:''}</button>${rev?'':`<button class="strike" data-s="${L}" title="Cross out ${L}">✕</button>`}</div>`});
+  h+='</div>';
+  if(/class="cue"/.test(h)) h+='<p class="muted" style="font-size:12px;margin:10px 0 0">Tip: tap a “quoted” word to find it in the passage.</p>';
+  if(rev){ h+=`<div class="verdict ${a.ok?'ok':'bad'}">${a.ok?'Correct':'Incorrect — the answer is '+q.key}</div><div class="expl"><h4>Explanation</h4>${cueify(q.exp)}</div><button class="minibtn" data-reset style="margin-top:12px">↺ Reset this question</button>`; }
+  if(q.yours&&q.yours!==q.key) h+=`<p class="prev">You previously chose ${q.yours}.</p>`;
+  $('qpane').innerHTML=h; $('rightPane').scrollTop=0; applyCue();
+  $('flagBtn').classList.toggle('on',!!S.f[id]);
+  $('prevBtn').disabled=X.i===0;
+  const last=X.i===X.ids.length-1;
+  if(X.mode==='tutor'&&!rev){ $('mainBtn').textContent='Check answer'; $('mainBtn').disabled=!picked }
+  else { $('mainBtn').textContent=last?'Finish':'Next →'; $('mainBtn').disabled=false }
+  strip();
+}
+$('viewSeg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const {u}=QX[X.ids[X.i]];X.view[u.id]=b.dataset.v;lastUnit=null;show()});
+$('qpane').addEventListener('click',e=>{
+  const id=X.ids[X.i];
+  const cue=e.target.closest('[data-cue]'); if(cue){cueClick(cue.dataset.cue);return}
+  const rb=e.target.closest('[data-reset]'); if(rb){delete S.a[id];delete X.picked[id];delete X.struck[id];save();show();return}
+  const s=e.target.closest('[data-s]'); if(s){const st=X.struck[id]=X.struck[id]||{};st[s.dataset.s]=!st[s.dataset.s];show();return}
+  const o=e.target.closest('.opt[data-l]'); if(!o||o.disabled) return;
+  choose(o.dataset.l);
+});
+function choose(L){const id=X.ids[X.i]; if(revealed(id)) return; X.picked[id]=L; if(X.mode==='exam'){record(id,L)} show()}
+function record(id,L){const {q}=QX[id]; S.a[id]={c:L,ok:L===q.key,t:Date.now()}; save()}
+let pendingCue=null;
+function cueClick(phrase){ const id=X.ids[X.i], {u}=QX[id]; pendingCue=phrase; const cur=X.view[u.id]||(u.orig&&u.orig.length?X.defView:null)||u.view||'text'; if(cur==='page'&&u.orig&&u.orig.length){ X.view[u.id]='text'; lastUnit=null; show(); } else { applyCue(); } }
+function applyCue(){ if(!pendingCue) return; const phrase=pendingCue; pendingCue=null; const stim=$('stim'); if(!stim) return; stim.querySelectorAll('mark.cuehi').forEach(function(m){var p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); if(p.normalize)p.normalize();}); const norm=function(x){return x.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\s+/g,' ').toLowerCase();}; const target=norm(phrase).trim(); if(!target) return false; var pat=target.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+').replace(/'/g,'[\u2018\u2019\x27]').replace(/"/g,'[\u201c\u201d"]'); var re; try{re=new RegExp(pat,'i');}catch(e){return false;} var walk=document.createTreeWalker(stim,NodeFilter.SHOW_TEXT,null),node; while(node=walk.nextNode()){ var m=re.exec(node.nodeValue); if(m){ var r=document.createRange(); r.setStart(node,m.index); r.setEnd(node,m.index+m[0].length); var mk=document.createElement('mark'); mk.className='cuehi'; try{ r.surroundContents(mk); mk.scrollIntoView({block:'center'}); }catch(e){} return true; } } return false; }
+function main(){
+  const id=X.ids[X.i];
+  if(X.mode==='tutor'&&!revealed(id)){ if(!X.picked[id]) return; record(id,X.picked[id]); show(); return }
+  if(X.i<X.ids.length-1){X.i++;show()} else end();
+}
+$('mainBtn').addEventListener('click',main);
+$('prevBtn').addEventListener('click',()=>{if(X.i>0){X.i--;show()}});
+$('flagBtn').addEventListener('click',()=>{const id=X.ids[X.i]; if(S.f[id]) delete S.f[id]; else S.f[id]=1; save(); show()});
+$('endBtn').addEventListener('click',()=>{ if(X.mode==='exam'&&!X.ended){ const un=X.ids.filter(id=>!X.picked[id]).length; if(un&&!confirm(`${un} question${un>1?'s are':' is'} unanswered. End and see results?`)) return } end()});
+$('exitBtn').addEventListener('click',()=>{clearInterval(timerH);X=null;lastUnit=null;$('exam').classList.add('hidden');$('home').classList.remove('hidden');renderSection1();});
+function end(){
+  X.ended=true; clearInterval(timerH);
+  const ids=X.ids, done=ids.filter(id=>S.a[id]), ok=done.filter(id=>S.a[id].ok).length;
+  const secs=Math.floor((Date.now()-X.t0)/1000);
+  let g=ids.map((id,k)=>{const a=S.a[id];return `<button class="qn ${a?(a.ok?'ok':'bad'):''} ${S.f[id]?'fl':''}" data-k="${k}">${k+1}</button>`}).join('');
+  $('sumIn').innerHTML=`<h2>${esc(X.title)}</h2><p class="muted">${X.mode==='exam'?'Timed mode':'Tutor mode'} · ${Math.floor(secs/60)} min ${secs%60} s · about ${done.length?Math.round(secs/done.length):0} s per question (the real test allows about 80 s)</p>
+    <div class="big">${ok} / ${done.length}</div><p class="muted">${ids.length-done.length?`${ids.length-done.length} not answered · `:''}${done.length?Math.round(100*ok/done.length)+'% correct':''}</p>
+    <div class="sumgrid" id="sumGrid">${g}</div><p class="muted" style="font-size:13px">Click a number to review that question with its explanation.</p>
+    <div class="controls" style="margin-top:8px"><button class="btnk" id="sumHome">Back to menu</button><button class="btnk ghost" id="sumRetry">Retry the incorrect ones</button></div>`;
+  $('exam').classList.add('hidden'); $('summary').classList.remove('hidden');
+  $('sumGrid').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;X.i=+b.dataset.k;$('summary').classList.add('hidden');$('exam').classList.remove('hidden');lastUnit=null;show()};
+  $('sumHome').onclick=()=>{X=null;lastUnit=null;$('summary').classList.add('hidden');$('home').classList.remove('hidden');renderSection1()};
+  $('sumRetry').onclick=()=>{const bad=ids.filter(id=>S.a[id]&&!S.a[id].ok); if(!bad.length){alert('Nothing incorrect in this set.');return} bad.forEach(id=>delete S.a[id]); save(); const t=X.title; X=null; lastUnit=null; start(bad,t+' · retry')};
+}
+document.addEventListener('keydown',e=>{
+  if(!X||$('exam').classList.contains('hidden')||e.metaKey||e.ctrlKey||e.altKey) return;
+  if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+  const k=e.key.toUpperCase();
+  if('ABCD'.includes(k)&&k.length===1){choose(k);e.preventDefault()}
+  else if('1234'.includes(k)&&k.length===1){choose('ABCD'['1234'.indexOf(k)]);e.preventDefault()}
+  else if(e.key==='Enter'){main();e.preventDefault()}
+  else if(e.key==='ArrowRight'){if(X.i<X.ids.length-1){X.i++;show()}}
+  else if(e.key==='ArrowLeft'){if(X.i>0){X.i--;show()}}
+  else if(k==='F'){$('flagBtn').click()}
+});
+/* highlighter */
+const pop=$('hlPop'); let rng=null;
+document.addEventListener('mouseup',()=>{setTimeout(()=>{const sel=getSelection(); if(!sel.rangeCount||sel.isCollapsed){pop.classList.add('hidden');return}
+  const r=sel.getRangeAt(0); if(!$('stim').contains(r.commonAncestorContainer)){pop.classList.add('hidden');return}
+  rng=r.cloneRange(); const b=r.getBoundingClientRect(); pop.style.left=Math.max(8,b.left+b.width/2-40)+'px'; pop.style.top=Math.max(8,b.top-36)+'px'; pop.classList.remove('hidden')},0)});
+pop.addEventListener('mousedown',e=>e.preventDefault());
+pop.addEventListener('click',()=>{if(!rng)return; try{const m=document.createElement('mark'); m.appendChild(rng.extractContents()); rng.insertNode(m)}catch(e){} getSelection().removeAllRanges(); pop.classList.add('hidden')});
+$('clearHl').addEventListener('click',()=>{$('stim').querySelectorAll('mark').forEach(m=>{m.replaceWith(...m.childNodes)})});
+/* lightbox */
+(function(){
+  const lb=document.createElement('div'); lb.id='lightbox';
+  lb.innerHTML='<div class="lbbar"><button data-lb="zoom">Zoom</button><button data-lb="close">Close ✕</button></div><img alt="Enlarged page">';
+  document.body.appendChild(lb);
+  const img=lb.querySelector('img');
+  function open(src){if(!src)return; img.src=src; img.classList.remove('big'); lb.classList.add('show'); lb.scrollTop=0;}
+  function close(){lb.classList.remove('show'); img.src='';}
+  $('enlargeBtn').addEventListener('click',()=>{const im=$('stim').querySelector('img'); if(im) open(im.src);});
+  $('stim').addEventListener('click',e=>{const im=e.target.closest('img'); if(im) open(im.src);});
+  lb.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b&&b.dataset.lb==='close'){close();return}if(b&&b.dataset.lb==='zoom'){img.classList.toggle('big');return}if(e.target===img){img.classList.toggle('big');return}if(e.target===lb){close()}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('show'))close()});
+})();
+
+/* ---------------- login / accounts ---------------- */
+let authMode='login';
+function updateUser(){const disp=(accounts()[currentUser]&&accounts()[currentUser].name)||'Guest';document.querySelectorAll('.avatar').forEach(a=>{a.textContent=(disp||'?').charAt(0).toUpperCase();a.title=disp;});const nm=$('userName');if(nm)nm.innerHTML=esc(disp)+'<small>Signed in</small>';}
+function showAuth(){$('auth').classList.remove('hidden');$('home').classList.add('hidden');$('exam').classList.add('hidden');$('summary').classList.add('hidden');$('authErr').textContent='';setTimeout(()=>{try{$('authUser').focus()}catch(e){}},30);}
+function hideAuth(){$('auth').classList.add('hidden');$('home').classList.remove('hidden');}
+function bindToggle(){const t=$('authToggle');if(t)t.onclick=()=>setAuthMode(authMode==='login'?'signup':'login');}
+function setAuthMode(m){authMode=m;$('authTitle').textContent=m==='login'?'Welcome back':'Create your account';$('authSub').textContent=m==='login'?'Sign in to continue your preparation.':'Set a username and password to save your progress.';$('authBtn').textContent=m==='login'?'Sign in':'Create account';$('authPass').setAttribute('autocomplete',m==='login'?'current-password':'new-password');$('authSwitch').innerHTML=m==='login'?'New here? <button id="authToggle" type="button">Create an account</button>':'Already have an account? <button id="authToggle" type="button">Sign in</button>';bindToggle();$('authErr').textContent='';}
+async function hashPw(pw,salt){try{if(window.crypto&&crypto.subtle){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pw));return's'+[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');}}catch(e){}let h=5381;const s=salt+':'+pw;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return'f'+(h>>>0).toString(16);}
+function randSalt(){let a=new Uint8Array(12);try{crypto.getRandomValues(a)}catch(e){for(let i=0;i<12;i++)a[i]=Math.floor(Math.random()*256)}return[...a].map(b=>b.toString(16).padStart(2,'0')).join('');}
+async function doAuth(){
+  const u=$('authUser').value.trim(), p=$('authPass').value, key=u.toLowerCase();
+  if(!u){$('authErr').textContent='Please enter a username.';return}
+  if(p.length<4){$('authErr').textContent='Password must be at least 4 characters.';return}
+  const accs=accounts();
+  let a=accs[key];
+  if(!a && DB){ try{const s=await DB.collection('accounts').doc(key).get(); if(s.exists){a=s.data(); accs[key]=a; saveAccounts(accs);}}catch(e){} }
+  if(authMode==='signup'){
+    if(a){$('authErr').textContent='That username is taken — try signing in instead.';return}
+    const salt=randSalt(), hash=await hashPw(p,salt); const rec={name:u,salt,hash}; accs[key]=rec; saveAccounts(accs); if(DB){try{await DB.collection('accounts').doc(key).set(rec)}catch(e){}} enter(key);
+  } else {
+    if(!a){$('authErr').textContent='No account with that username.';return}
+    const hash=await hashPw(p,a.salt); if(hash!==a.hash){$('authErr').textContent='Incorrect password.';return} enter(key);
+  }
+}
+function enter(key){currentUser=key;try{localStorage.setItem(CKEY,key)}catch(e){}loadS();$('authPass').value='';updateUser();hideAuth();showPage('home');syncDown();}
+function logout(){try{localStorage.removeItem(CKEY)}catch(e){}currentUser=null;S={a:{},f:{},mode:'tutor'};$('authUser').value='';$('authPass').value='';setAuthMode('login');showAuth();}
+setAuthMode('login');
+$('authBtn').addEventListener('click',doAuth);
+$('auth').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doAuth();}});
+$('logoutBtn').addEventListener('click',logout);
+
+/* startup gate */
+(function(){let cu=null;try{cu=localStorage.getItem(CKEY)}catch(e){}
+  if(cu&&accounts()[cu]){currentUser=cu;loadS();updateUser();hideAuth();showPage('home');}
+  else{showAuth();}
+})();
+})();
+</script>
+</body></html>
