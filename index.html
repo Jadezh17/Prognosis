@@ -6,7 +6,7 @@
 <title>Prognosis</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;450;500;600;700&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --sans:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
@@ -799,6 +799,108 @@ input,textarea{caret-color:var(--pri)}
 @media(max-width:560px){.mmhead{flex-wrap:wrap;gap:10px}.mmhead .cst{display:none}.mbar{flex-wrap:wrap}}
 .mbar .ctimer:empty{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+/* ================= v3: minimal (Inter Tight + Inter, hairlines, iridescent bubble) ================= */
+:root{--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--serif:'Inter',-apple-system,'Segoe UI',sans-serif;--disp:'Inter Tight','Inter',sans-serif;
+  --bg:#f7f8fc;--panel:#ffffff;--ink:#141518;--ink2:#2a2c31;--muted:#878a93;--line:#e9eaf0;--soft:#f2f3f8;
+  --pri:#141518;--pri2:#33353b;--pri-bg:#eeeff5;--pri-line:#d9dbe4;--bar:#e9eaf0;--grad:#141518;--shadow:none;--shadow2:0 10px 30px rgba(20,21,24,.06)}
+:root[data-theme="dark"]{--bg:#0f1013;--panel:#15161a;--ink:#f1f2f5;--ink2:#d6d8de;--muted:#8d909a;--line:#24262c;--soft:#1b1c21;--pri:#f1f2f5;--pri2:#d6d8de;--pri-bg:#22242a;--pri-line:#33353d;--bar:#26282e;--grad:#f1f2f5}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1013;--panel:#15161a;--ink:#f1f2f5;--ink2:#d6d8de;--muted:#8d909a;--line:#24262c;--soft:#1b1c21;--pri:#f1f2f5;--pri2:#d6d8de;--pri-bg:#22242a;--pri-line:#33353d;--bar:#26282e;--grad:#f1f2f5}}
+body{font-family:var(--sans);background:var(--bg);letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.hero h1,.pagehd h1,.seccard h3,.ccard b,.tophd .topnm,.caserow .cttl,.sectitle h2,h2.sectitle span,.aicard h3,.authcard h2{font-family:var(--disp);font-weight:400;letter-spacing:-.04em}
+/* tiny uppercase labels */
+.seccard .tag,.pagehd .pill,.stp,.cnt,.caserow .ctype,.navlabel,.side .lab,.tlabel,.seccard .pl,.pagehd .plab,.hstat,.ainote{font-family:var(--sans)}
+.seccard .tag,.pagehd .pill,.caserow .ctype{background:none!important;color:var(--muted)!important;border:0;padding:0;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.stp{background:none!important;color:var(--muted)!important;padding:0;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;gap:7px}
+.stp::before,.stp.done::before,.stp.ring::before,.stp.none.dot::before{content:'';width:6px;height:6px;border-radius:50%;background:#c9cbd3;border:0;font-size:0}
+.stp.done::before{background:var(--ink)}.stp.prog::before,.stp.ring::before{background:linear-gradient(135deg,#b9b4f5,#9fd8e8)}
+.cnt{background:none;font-size:11px!important;letter-spacing:.12em;text-transform:uppercase;font-weight:500!important;padding:0;margin-left:14px}
+/* surfaces: hairlines, no shadows, no tints */
+.side{background:var(--bg);border-right:1px solid var(--line)}
+.brand{font-family:var(--disp);font-weight:500;letter-spacing:-.03em}
+.brand .logo{background:var(--ink);color:var(--panel);border-radius:8px}
+.navi{font-weight:500;color:var(--ink2)}
+.navi svg{stroke-width:1.6}
+.navi.on{background:var(--panel);color:var(--ink);box-shadow:none;outline:1px solid var(--line)}
+.navi.on svg{stroke:var(--ink)}
+.subnav button{color:var(--muted)}
+.subnav button.on{background:none;color:var(--ink);font-weight:500}
+.subnav button.on::after{background:var(--ink)}
+.userbar{background:none;border:1px solid var(--line)}
+.topbar{background:var(--bg);border-bottom:1px solid var(--line)}
+.search{background:var(--panel);border:1px solid var(--line);box-shadow:none}
+.statchip{background:none;border:1px solid var(--line);color:var(--muted);font-weight:500}
+.examchip,.btnk.pri,.hero .btnk,.aicard #aiKeySave,.btnk{background:var(--ink)!important;color:var(--panel)!important;border:0;border-radius:999px;box-shadow:none!important;font-weight:500}
+.btnk.ghost,.btnk.ghost.sm{background:none!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+.fpill,.fchip,.aicard #aiKeyClear{background:none;border:1px solid var(--line);box-shadow:none;color:var(--ink2);font-weight:500;border-radius:999px}
+.fchip.on{background:var(--panel);border-color:var(--ink);color:var(--ink)}
+.timedbar .fpill:first-of-type{background:none;border-color:var(--line);color:var(--ink2)}
+.timedbar .fpill:hover,.timedbar .fpill:first-of-type:hover{background:var(--ink);border-color:var(--ink);color:var(--panel)}
+.seg{box-shadow:none}.seg button.on{background:var(--ink);color:var(--panel)}
+.seccard,.ccard,.topcard,.caserow,.aicard,.cbox,.qpanel,.pane,.vcard,.fbcard{box-shadow:none!important;border:1px solid var(--line);background:var(--panel)}
+.seccard:hover,.ccard:hover,.caserow:hover,.topcard:hover{transform:none;box-shadow:none;border-color:#cfd1da}
+.seccard .ic,.ccard .ti,.tophd .tic,.topic .ic{background:none!important;border:1px solid var(--line);color:var(--ink)!important;--ic:var(--ink);--ac:var(--ink)}
+.seccard .ic svg,.ccard .ti svg,.tophd .tic svg{stroke-width:1.4}
+.pbar2{height:3px;background:var(--bar)}.pbar2>i{background:var(--ink)}
+.crumb{color:var(--muted)}
+/* hero */
+.hero{background:none;border:0;padding:56px 24px 40px;min-height:0;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:visible}
+.hero .in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;max-width:none}
+.hero h1{font-size:clamp(46px,7.2vw,104px);line-height:.98;letter-spacing:-.055em;margin:0 0 18px;max-width:12ch}
+.hero .btnk{padding:11px 22px;font-size:14px}
+.hero .art{width:min(420px,70vw);max-width:none;margin-top:-30px;z-index:1;position:relative}
+.hero .art svg{display:none}
+.bubble{width:100%;aspect-ratio:1;border-radius:46% 54% 52% 48%/50% 46% 54% 50%;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(255,255,255,0) 32%),radial-gradient(circle at 70% 70%,rgba(176,170,245,.55),rgba(176,170,245,0) 45%),radial-gradient(circle at 25% 75%,rgba(150,214,236,.55),rgba(150,214,236,0) 45%),radial-gradient(circle at 75% 25%,rgba(236,186,232,.45),rgba(236,186,232,0) 45%),radial-gradient(circle,rgba(232,234,252,.9) 40%,rgba(232,234,252,0) 72%);
+  filter:blur(2px);box-shadow:inset 0 0 40px rgba(255,255,255,.9),inset -18px -24px 60px rgba(160,150,240,.25),0 30px 80px rgba(150,140,230,.12);animation:wobble 14s ease-in-out infinite}
+@keyframes wobble{0%,100%{border-radius:46% 54% 52% 48%/50% 46% 54% 50%;transform:rotate(0)}33%{border-radius:54% 46% 47% 53%/45% 55% 45% 55%}66%{border-radius:49% 51% 56% 44%/55% 48% 52% 45%;transform:rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){.bubble{animation:none}}
+:root[data-theme="dark"] .bubble{opacity:.55}
+/* section cards */
+.secgrid{gap:16px}
+.seccard{padding:24px;border-radius:16px;gap:12px}
+.seccard h3{font-size:24px;line-height:1.08}
+.seccard p{color:var(--muted);font-size:13.5px}
+.seccard .ic{width:44px;height:44px;border-radius:12px}
+.seccard .ic svg{width:22px;height:22px}
+.seccard .pl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--muted)}
+.seccard .go{color:var(--ink);font-size:13px;font-weight:500}
+/* page headers */
+.pagehd{background:none;border:0;padding:20px 0 8px;min-height:0}
+.pagehd .art{display:none}
+.pagehd h1{font-size:clamp(36px,4.8vw,64px);line-height:1;letter-spacing:-.05em;margin:12px 0 10px}
+.pagehd .hstat{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pagehd .plab{font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.sectitle h2,h2.sectitle span:first-child{font-size:28px!important}
+/* cards */
+.ccard{border-radius:16px;padding:22px}
+.ccard .ti{width:42px;height:42px;border-radius:11px}
+.ccard .ti svg{width:21px;height:21px}
+.ccard b{font-size:22px}
+.ccard small{font-size:12.5px}
+.tophd .topnm{font-size:20px}
+.tophd .tic{width:40px;height:40px}
+.caserow .cttl{font-size:20px}
+.caserow .cstat .t{color:var(--ink2);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.aicard .aion{background:none;color:var(--muted);padding:0;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+/* quiz */
+.stem,.opt,.stim{font-family:var(--sans)}
+.stem{font-size:18px;font-weight:450;letter-spacing:-.01em}
+.opt{border-radius:12px}
+.authcard{box-shadow:none;border:1px solid var(--line)}
+#auth .blob{display:none}
+
+.seccard[data-go] .ic{--ic:var(--ink)!important;--ac:var(--ink)!important;color:var(--ink)!important}
+.pagehd .pbar2{height:3px}
+.sectitle .cnt,h2.sectitle span.cnt{font-family:var(--sans)!important;font-size:11px!important;letter-spacing:.12em!important;text-transform:uppercase;font-weight:500!important}
+.caserow .cst{font-family:var(--sans);letter-spacing:0;font-size:13px;color:var(--muted)}
+.hero .art{width:min(380px,64vw);margin-top:-56px}
+.bubble{filter:blur(1.5px);opacity:.85;
+  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.95),rgba(255,255,255,0) 30%),radial-gradient(circle at 62% 38%,rgba(190,176,240,.35),rgba(190,176,240,0) 38%),radial-gradient(circle at 70% 72%,rgba(200,192,246,.38),rgba(200,192,246,0) 42%),radial-gradient(circle at 26% 70%,rgba(176,222,240,.4),rgba(176,222,240,0) 42%),radial-gradient(circle,rgba(236,238,252,.95) 45%,rgba(236,238,252,.4) 66%,rgba(236,238,252,0) 72%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),inset 0 0 50px rgba(255,255,255,.95),inset -20px -26px 60px rgba(170,160,240,.22),inset 18px 20px 50px rgba(160,215,240,.2)}
+
+.hero{background:none!important;box-shadow:none!important;border:0!important}
+:root[data-theme="dark"] .bubble{opacity:.32}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bubble{opacity:.32}}
 </style>
 </head>
 <body>
@@ -864,7 +966,7 @@ input,textarea{caret-color:var(--pri)}
             <h1>Your reasoning prep, simplified.</h1>
             <button class="btnk" data-go="s1">Start your study journey →</button>
           </div>
-          <div class="art" aria-hidden="true"><svg viewBox="0 0 420 290" ><path d="M70 230c-22-60 4-140 78-168 66-25 128-6 172 28 48 37 68 100 36 146-20 29-60 38-142 38-80 0-128-6-144-44z" fill="var(--pri-bg)"/><path d="M40 264h340" stroke="#2d3047" stroke-width="3" stroke-linecap="round"/><g transform="rotate(-12 110 70)"><rect x="62" y="40" width="98" height="64" rx="5" fill="#fff" stroke="#5b5fe0" stroke-width="3"/><path d="M111 42v60" stroke="#5b5fe0" stroke-width="3"/><rect x="72" y="52" width="14" height="12" rx="2" fill="#f07c6a"/><path d="M72 72h30M72 80h30M72 88h24M120 54h30M120 62h30M120 70h30M120 78h24" stroke="#c9caf6" stroke-width="3" stroke-linecap="round"/></g><path d="M298 62l46-14 40 22-46 16z" fill="#5b5fe0"/><path d="M318 76v20c8 6 26 6 34 0V80" fill="#5b5fe0"/><path d="M384 70v34" stroke="#f07c6a" stroke-width="3"/><circle cx="384" cy="108" r="5" fill="#f07c6a"/><rect x="88" y="214" width="78" height="48" rx="6" fill="#c5c8d4"/><circle cx="127" cy="238" r="5" fill="#fff"/><path d="M200 262c-40 0-70-8-70-48 0-34 26-66 80-66s80 32 80 66c0 40-30 48-90 48z" fill="#5b5fe0"/><rect x="194" y="128" width="30" height="26" rx="10" fill="#f2c6a4"/><circle cx="210" cy="104" r="34" fill="#f5cfae"/><path d="M176 100c-4-30 18-46 40-44 22 2 34 18 30 40-8-12-20-18-34-16-12 2-20 10-36 20z" fill="#2d3047"/><circle cx="198" cy="108" r="3" fill="#2d3047"/><circle cx="222" cy="108" r="3" fill="#2d3047"/><path d="M203 122q7 6 14 0" stroke="#c98a6a" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M160 214l50 12 50-12v46l-50 8-50-8z" fill="#f07c6a"/><path d="M210 226v42" stroke="#d35f4f" stroke-width="3"/><path d="M172 228l30 6M172 238l30 6M248 228l-30 6M248 238l-30 6" stroke="#fbd0c6" stroke-width="3" stroke-linecap="round"/><rect x="270" y="242" width="80" height="10" rx="4" fill="#5b5fe0"/><rect x="276" y="232" width="70" height="10" rx="4" fill="#f07c6a"/><rect x="272" y="252" width="84" height="10" rx="4" fill="#3cc8a8"/><path d="M330 232c0-14 2-26 8-34" stroke="#1f9e84" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="322" cy="208" rx="13" ry="6" transform="rotate(-35 322 208)" fill="#3cc8a8"/><ellipse cx="346" cy="204" rx="13" ry="6" transform="rotate(30 346 204)" fill="#1f9e84"/><ellipse cx="338" cy="190" rx="10" ry="5" transform="rotate(-70 338 190)" fill="#3cc8a8"/><path d="M318 222h26l-3 12h-20z" fill="#eceef3" stroke="#c5c8d4" stroke-width="2"/></svg></div>
+          <div class="art" aria-hidden="true"><div class="bubble"></div><svg viewBox="0 0 420 290" ><path d="M70 230c-22-60 4-140 78-168 66-25 128-6 172 28 48 37 68 100 36 146-20 29-60 38-142 38-80 0-128-6-144-44z" fill="var(--pri-bg)"/><path d="M40 264h340" stroke="#2d3047" stroke-width="3" stroke-linecap="round"/><g transform="rotate(-12 110 70)"><rect x="62" y="40" width="98" height="64" rx="5" fill="#fff" stroke="#5b5fe0" stroke-width="3"/><path d="M111 42v60" stroke="#5b5fe0" stroke-width="3"/><rect x="72" y="52" width="14" height="12" rx="2" fill="#f07c6a"/><path d="M72 72h30M72 80h30M72 88h24M120 54h30M120 62h30M120 70h30M120 78h24" stroke="#c9caf6" stroke-width="3" stroke-linecap="round"/></g><path d="M298 62l46-14 40 22-46 16z" fill="#5b5fe0"/><path d="M318 76v20c8 6 26 6 34 0V80" fill="#5b5fe0"/><path d="M384 70v34" stroke="#f07c6a" stroke-width="3"/><circle cx="384" cy="108" r="5" fill="#f07c6a"/><rect x="88" y="214" width="78" height="48" rx="6" fill="#c5c8d4"/><circle cx="127" cy="238" r="5" fill="#fff"/><path d="M200 262c-40 0-70-8-70-48 0-34 26-66 80-66s80 32 80 66c0 40-30 48-90 48z" fill="#5b5fe0"/><rect x="194" y="128" width="30" height="26" rx="10" fill="#f2c6a4"/><circle cx="210" cy="104" r="34" fill="#f5cfae"/><path d="M176 100c-4-30 18-46 40-44 22 2 34 18 30 40-8-12-20-18-34-16-12 2-20 10-36 20z" fill="#2d3047"/><circle cx="198" cy="108" r="3" fill="#2d3047"/><circle cx="222" cy="108" r="3" fill="#2d3047"/><path d="M203 122q7 6 14 0" stroke="#c98a6a" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M160 214l50 12 50-12v46l-50 8-50-8z" fill="#f07c6a"/><path d="M210 226v42" stroke="#d35f4f" stroke-width="3"/><path d="M172 228l30 6M172 238l30 6M248 228l-30 6M248 238l-30 6" stroke="#fbd0c6" stroke-width="3" stroke-linecap="round"/><rect x="270" y="242" width="80" height="10" rx="4" fill="#5b5fe0"/><rect x="276" y="232" width="70" height="10" rx="4" fill="#f07c6a"/><rect x="272" y="252" width="84" height="10" rx="4" fill="#3cc8a8"/><path d="M330 232c0-14 2-26 8-34" stroke="#1f9e84" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="322" cy="208" rx="13" ry="6" transform="rotate(-35 322 208)" fill="#3cc8a8"/><ellipse cx="346" cy="204" rx="13" ry="6" transform="rotate(30 346 204)" fill="#1f9e84"/><ellipse cx="338" cy="190" rx="10" ry="5" transform="rotate(-70 338 190)" fill="#3cc8a8"/><path d="M318 222h26l-3 12h-20z" fill="#eceef3" stroke="#c5c8d4" stroke-width="2"/></svg></div>
         </div>
         <div class="secgrid">
           <button class="seccard" data-go="s1">
