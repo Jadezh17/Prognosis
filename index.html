@@ -1686,7 +1686,7 @@ function renderTopics(){
     if(s1flt==='prog'&&st!=='prog')return; if(s1flt==='new'&&st!=='none')return; if(s1flt==='star'&&!fl)return;
     n++;
     const pill=st==='done'?'<span class="stp done">Completed</span>':st==='prog'?'<span class="stp prog">In progress</span>':'<span class="stp none">Not started</span>';
-    h+=`<button class="ccard" data-startcat="${c.id}" style="--ic:${CATCOL[c.id]||'#5b5fe0'}"><div class="row1"><span class="ti">${ico(c.id)}</span>${pill}</div><div class="row2"><b>${esc(SHORT[c.id]||c.name)}</b>${CHEV}</div><small>${a} of ${nq} answered</small>${dots(qs)}</button>`;
+    h+=`<button class="ccard" data-startcat="${c.id}" style="--ic:${CATCOL[c.id]||'#5b5fe0'}"><div class="row1"><span class="ti">${ico(c.id)}</span>${pill}</div><div class="row2"><b>${esc(SHORT[c.id]||c.name)}</b>${CHEV}</div><small>${a} of ${nq} answered</small><span class="pbar2"><i style="width:${p}%"></i></span></button>`;
   });
   $('topics').innerHTML=h||'<div class="empty">'+(s1flt==='star'?'No starred questions yet.':'Nothing here yet.')+'</div>';
   const cn=$('s1cnt'); if(cn) cn.textContent=n+(n===1?' category':' categories');
@@ -1890,7 +1890,7 @@ function renderS3Practice(){
     const us=SCI.filter(u=>u.subject===s.id); if(!us.length) return;
     let n=0,ok=0,bad=0; us.forEach(u=>{const st=sciStat(u);n+=st.n;ok+=st.ok;bad+=st.bad;});
     const a=ok+bad, p=n?Math.round(a/n*100):0, pill=a===0?'<span class="stp none">Not started</span>':a>=n?'<span class="stp done">Completed</span>':'<span class="stp prog">In progress</span>';
-    h+=`<button class="ccard" data-scisubj="${s.id}" style="--ic:${{math:'#d9822b',chem:'#3d7be0',bio:'#2e9e62',phys:'#7c5ce6'}[s.id]||'#5b5fe0'}"><div class="row1"><span class="ti">${s.icon}</span>${pill}</div><div class="row2"><b>${esc(s.name)}</b>${CHEV}</div><small>${a} of ${n} answered</small>${dots(us.flatMap(u=>u.qs))}</button>`;
+    h+=`<button class="ccard" data-scisubj="${s.id}" style="--ic:${{math:'#d9822b',chem:'#3d7be0',bio:'#2e9e62',phys:'#7c5ce6'}[s.id]||'#5b5fe0'}"><div class="row1"><span class="ti">${s.icon}</span>${pill}</div><div class="row2"><b>${esc(s.name)}</b>${CHEV}</div><small>${a} of ${n} answered</small><span class="pbar2"><i style="width:${p}%"></i></span></button>`;
   });
   const t=$('s3topics'); if(t) t.innerHTML=h;
   const pr=qProg(SCI); const st=$('s3stat'); if(st) st.textContent=`${pr.n} questions in ${pr.sets} sets, ${pr.p}% done`; setBar('s3bar',pr.p);
