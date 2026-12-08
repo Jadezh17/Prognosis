@@ -1732,8 +1732,10 @@ function showModels(){const fb=$('cFeedback');fb.innerHTML=cCur.qs.map((q,i)=>`<
 async function startRec(){
   const vid=$('recVid'), st=$('recState');
   try{
-    mediaStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
-    vid.srcObject=mediaStream; recChunks=[];
+    mediaStream=await navigator.mediaDevices.getUserMedia({video:true,audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+    /* the live preview must stay silent: after a playback the element is unmuted, and playing the mic back through the speakers is what echoes */
+    if(vid.src){URL.revokeObjectURL(vid.src);vid.removeAttribute('src');}
+    vid.controls=false; vid.muted=true; vid.srcObject=mediaStream; recChunks=[];
     mediaRec=new MediaRecorder(mediaStream);
     mediaRec.ondataavailable=e=>{if(e.data.size)recChunks.push(e.data)};
     mediaRec.onstop=()=>{const blob=new Blob(recChunks,{type:recChunks[0]?recChunks[0].type:'video/webm'});vid.srcObject=null;vid.src=URL.createObjectURL(blob);vid.muted=false;vid.controls=true;};
