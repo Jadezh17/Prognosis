@@ -493,7 +493,7 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
 /* ---- Section 3 practice ---- */
 .s3grp{margin-bottom:22px}
 .s3grp .subjhd{margin:0 2px 12px}
-/* ---- CASPer ---- */
+/* ---- Casper ---- */
 .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:820px){.cgrid{grid-template-columns:1fr}}
 .cbox{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px}
@@ -671,7 +671,7 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
 .tophd .stp{margin-left:auto}
 .tophd .chevr{transition:transform .15s}
 .topcard.open .tophd .chevr{transform:rotate(90deg)}
-/* CASPer */
+/* Casper */
 .caselist{gap:16px}
 .caserow{border-radius:16px;padding:22px 24px;gap:18px}
 .caserow .ctype{font-size:12px;padding:6px 12px;background:var(--pri-bg)!important;color:var(--pri)!important}
@@ -784,7 +784,7 @@ input,textarea{caret-color:var(--pri)}
         <button data-sub="resources">Resources</button>
         <button data-sub="practice">Practice</button>
       </div>
-      <button class="navi" data-page="casper"><svg viewBox="0 0 24 24"><path d="M15 10a3 3 0 1 0-6 0v3a3 3 0 0 0 6 0z"/><path d="M19 10v3a7 7 0 0 1-14 0v-3"/><path d="M12 20v3"/></svg>CASPer<svg class="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button class="navi" data-page="casper"><svg viewBox="0 0 24 24"><path d="M15 10a3 3 0 1 0-6 0v3a3 3 0 0 0 6 0z"/><path d="M19 10v3a7 7 0 0 1-14 0v-3"/><path d="M12 20v3"/></svg>Casper<svg class="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
       <div class="subnav" id="caspersub">
         <button data-sub="guide">Guide</button>
         <button data-sub="practice">Practice</button>
@@ -1004,7 +1004,7 @@ input,textarea{caret-color:var(--pri)}
         <div class="pagehd">
           <span class="blob"></span>
           <div class="in">
-            <span class="pill">CASPer</span>
+            <span class="pill">Casper</span>
             <h1>Situational Judgement Practice</h1>
             <p class="hstat">3 scenario sets · 11 scenarios each</p><div class="plab"><span id="cslab"></span><span id="cspct"></span></div><div class="pbar2"><i id="csbar" style="width:0"></i></div>
           </div>
@@ -1537,7 +1537,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'); if(
 $('s1sub').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;showPage('s1');const map={top:'pageS1',topics:'topics'};const el=$(map[b.dataset.sub]);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:b.dataset.sub==='top'?'start':'center'}),60);});
 (function(){const cs=$('caspersub');if(cs)cs.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;showPage('casper');setSub('casper',b.dataset.sub);});})();
 
-/* ============ CASPer practice ============ */
+/* ============ Casper practice ============ */
 const CASES=[
  {id:'c-cheat',type:'typed',title:'Integrity — a mentee cheating',theme:'Ethics · empathy',
   scenario:'You are a senior peer-mentor in your university’s chemistry lab. During a practical, you notice Aisha — a first-year you’ve mentored all semester, and who has worked hard — quietly copying another student’s numerical results into her own report.',
@@ -1699,7 +1699,7 @@ function heuristicMark(ans,q){
   return{quartile:quart,feedback:fb.slice(0,4),model:q.model};
 }
 async function aiMark(ans,q){
-  const instr='You are an experienced CASPer (Acuity Insights situational-judgement test) marker. CASPer assesses nine tenets: collaboration, communication, empathy, fairness, ethics, motivation, problem solving, resilience, self-awareness — plus "scope" (answering the real problem; starting with the person, not the surface conflict). Candidates answer in ~90 seconds so answers are short; judge DEPTH of reasoning and empathy, not length. Treat "non-judgmental/non-confrontational" as a scripted cue that caps a score. Return ONLY JSON: {"quartile":"Q1|Q2|Q3|Q4","feedback":["2-4 short, specific bullets"],"model":"a rewritten high-Q4 answer, natural and concise, 80-120 words"}.';
+  const instr='You are an experienced Casper (Acuity Insights situational-judgement test) marker. Casper assesses nine tenets: collaboration, communication, empathy, fairness, ethics, motivation, problem solving, resilience, self-awareness — plus "scope" (answering the real problem; starting with the person, not the surface conflict). Candidates answer in ~90 seconds so answers are short; judge DEPTH of reasoning and empathy, not length. Treat "non-judgmental/non-confrontational" as a scripted cue that caps a score. Return ONLY JSON: {"quartile":"Q1|Q2|Q3|Q4","feedback":["2-4 short, specific bullets"],"model":"a rewritten high-Q4 answer, natural and concise, 80-120 words"}.';
   const input=instr+'\n\nSCENARIO: '+cCur.scenario+'\n\nQUESTION: '+q.stem+'\n\nCANDIDATE ANSWER: '+(ans||'(blank)');
   // 1) claude.use('sample')
   try{ if(window.claude&&claude.use){ const sample=await claude.use('sample'); if(sample){ const r=await sample.json(input,{modelTier:'quick'}); if(r&&r.quartile) return r; } } }catch(e){}
@@ -1751,7 +1751,7 @@ async function startRec(){
   }catch(e){ st.innerHTML='Couldn’t access camera/microphone ('+esc(e.name||'blocked')+'). You can type your spoken answer into the boxes instead — on the claude.ai preview, camera access may be blocked, so use the live GitHub site.'; }
 }
 function stopRec(){try{if(mediaRec&&mediaRec.state!=='inactive')mediaRec.stop()}catch(e){} try{if(recognizer)recognizer.stop()}catch(e){} try{if(mediaStream)mediaStream.getTracks().forEach(t=>t.stop())}catch(e){} cStop(); const b=$('recBtn');if(b)b.textContent='● Record'; const rr=$('recReset');if(rr)rr.hidden=false; const st=$('recState');if(st)st.innerHTML='Recorded. Review it above, edit the transcript if needed, then Mark.';}
-/* delegated clicks for CASPer */
+/* delegated clicks for Casper */
 (function(){const m=$('casperMount'); if(!m) return;
   m.addEventListener('click',e=>{
     const cs=e.target.closest('[data-cset]'); if(cs){cSet=CASPER_SETS.find(s=>s.id===cs.dataset.cset);cIdx=0;cCur=CASES.find(c=>c.id===cSet.cases[0]);renderCase();window.scrollTo(0,0);return;}
