@@ -1180,7 +1180,6 @@ input,textarea{caret-color:var(--pri)}
                   <tr><td>Western Sydney University</td><td class="n">10</td><td class="n">8</td></tr>
                 </tbody>
               </table></div>
-              <p>Based on published guides from recent years. Formats change between intakes, so check each school’s current interview information before your interview.</p>
             </div>
           </div>
         </div>
@@ -1292,7 +1291,6 @@ input,textarea{caret-color:var(--pri)}
   <h3>Account</h3>
   <p class="muted" id="acctEmail" style="margin:4px 0 16px"></p>
   <h4 style="margin:0 0 6px">Move progress from an old username account</h4>
-  <p class="muted" style="font-size:13px;margin:0 0 10px">One-time import from the old username sign-in. It adds to your current progress.</p>
   <div class="field"><input id="oldUser" placeholder="Old username" autocomplete="off"></div>
   <div class="field"><input id="oldPass" type="password" placeholder="Old password" autocomplete="off"></div>
   <p class="autherr" id="oldErr"></p>
@@ -1467,7 +1465,7 @@ function renderTopics(){
     const pill=st==='done'?'<span class="stp done">Completed</span>':st==='prog'?'<span class="stp prog">In Progress</span>':'<span class="stp none">Not Started</span>';
     h+=`<button class="ccard" data-startcat="${c.id}" style="--ic:${CATCOL[c.id]||'#5b5fe0'}"><div class="row1"><span class="ti">${ico(c.id)}</span>${pill}</div><div class="row2"><b>${esc(SHORT[c.id]||c.name)}</b>${CHEV}</div><small>${a} / ${nq} questions · ${us.length} sets</small><span class="pbar2"><i style="width:${p}%"></i></span></button>`;
   });
-  $('topics').innerHTML=h||'<div class="empty">'+(s1flt==='star'?'No starred questions yet — flag a question with F while practising.':'Nothing here yet.')+'</div>';
+  $('topics').innerHTML=h||'<div class="empty">'+(s1flt==='star'?'No starred questions yet.':'Nothing here yet.')+'</div>';
   const cn=$('s1cnt'); if(cn) cn.textContent=n+(n===1?' category':' categories');
   const pr=qProg(U); const it=$('introText'); if(it) it.textContent=`${pr.n} questions · ${pr.sets} sets · ${pr.p}% Completed`; setBar('s1bar',pr.p); const lb=$('s1lab'); if(lb) lb.textContent=pr.p+'% Overall Progress';
 }
@@ -1601,7 +1599,7 @@ const S2BANK={"A": [{"t": "Law and justice", "c": [{"q": "Laws are like cobwebs,
 let bankIdx={A:-1,B:-1};
 function buildBankPrompt(task,set){
   const items=set.c.map((x,i)=>`<blockquote><b style="font-style:normal;color:var(--lavink)">Comment ${i+1}</b><br>${esc(x.q)}${x.a?`<br><span style="font-style:normal;font-size:12px;color:var(--muted)">— ${esc(x.a)}</span>`:''}</blockquote>`).join('');
-  const instr=`<b>Writing Task ${task} · Theme: ${esc(set.t)}.</b> Consider the following comments and develop a piece of writing in response to one or more of them. Your writing will be judged on the quality of your response to the theme, how well you organise and present your point of view, and how effectively you express yourself.`;
+  const instr=`<b>Task ${task} · ${esc(set.t)}</b>`;
   $('promptBox').innerHTML=`<div class="pquotes">${items}</div><p class="pinstr">${instr}</p>`;
   $('promptBox').dataset.on='1'; s2task=task;
   const seg=$('taskSeg'); if(seg) seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.task===task));
@@ -1787,8 +1785,8 @@ function renderCase(){
     body+=`<div class="cbar"><span class="ctimer" id="cTimerEl">3:30</span><button class="fpill" id="cStartBtn">Pause</button><span class="sp" style="flex:1"></span><span class="cwc" id="cWc">0 words</span></div>`;
     c.qs.forEach((q,i)=>{ body+=`<div class="qblock"><div class="ql"><span>Q${i+1}.</span> ${esc(q.stem)}</div><textarea class="cta" data-ans="${i}" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="Type your response…"></textarea></div>`; });
   } else {
-    body+=`<div class="recwrap"><video class="recvid" id="recVid" autoplay muted playsinline></video><div class="cbar"><span class="ctimer" id="cTimerEl">${cfmt(VSECS)}</span><button class="btnk sm" id="recBtn">Begin scenario</button><span class="sp" style="flex:1"></span><span class="cwc" id="cWc">0 words</span></div><div id="recState" class="aistat">Timed like the real test: 30 seconds to reflect on the scene, then for each question 10 seconds to read it and 1 minute to answer. Recording starts by itself.</div></div>`;
-    c.qs.forEach((q,i)=>{ body+=`<div class="qblock vq" data-vq="${i}"><div class="ql"><span>Q${i+1}.</span> <span class="vstem">${esc(q.stem)}</span></div><textarea class="cta" data-ans="${i}" spellcheck="false" placeholder="Your words appear here as you speak. You can tidy them up afterwards."></textarea><div class="vrow"><button class="fpill" data-vplay="${i}" hidden>Watch answer</button><button class="fpill" data-vredo="${i}" hidden>Re-record</button></div></div>`; });
+    body+=`<div class="recwrap"><video class="recvid" id="recVid" autoplay muted playsinline></video><div class="cbar"><span class="ctimer" id="cTimerEl">${cfmt(VSECS)}</span><button class="btnk sm" id="recBtn">Begin scenario</button><span class="sp" style="flex:1"></span><span class="cwc" id="cWc">0 words</span></div><div id="recState" class="aistat">30 s to reflect, then 10 s to read and 1 min to answer each question.</div></div>`;
+    c.qs.forEach((q,i)=>{ body+=`<div class="qblock vq" data-vq="${i}"><div class="ql"><span>Q${i+1}.</span> <span class="vstem">${esc(q.stem)}</span></div><textarea class="cta" data-ans="${i}" spellcheck="false" placeholder="Your transcript appears here."></textarea><div class="vrow"><button class="fpill" data-vplay="${i}" hidden>Watch answer</button><button class="fpill" data-vredo="${i}" hidden>Re-record</button></div></div>`; });
   }
   body+=`<div class="cbar"><button class="btnk sm" id="cMark">Mark my answer</button><button class="btnk ghost sm" id="cModelBtn">Show model answers</button><span class="sp" style="flex:1"></span>${cSet&&cIdx>0?'<button class="btnk ghost sm" id="cPrev">← Previous</button>':''}${cSet?`<button class="btnk sm" id="cNext">${cIdx<cSet.cases.length-1?'Next scenario →':'Finish set'}</button>`:''}</div><div id="cFeedback"></div>`;
   m.innerHTML=body;
@@ -1876,10 +1874,10 @@ function vPaint(){const m=$('casperMount');if(!m||!cCur||cCur.type!=='video')ret
   const L={idle:'Begin scenario',starting:'',reflect:'',read:'Start recording now',rec:'Submit answer',done:''};
   b.textContent=L[vPhase];b.hidden=!L[vPhase];b.classList.toggle('ghost',vPhase==='rec');
   if(st){const q='Question '+(vQ+1)+' of '+n;
-    if(vPhase==='reflect')st.innerHTML='Reflection time — think about the scene. Question 1 appears when the timer ends.';
+    if(vPhase==='reflect')st.innerHTML='Reflection time';
     else if(vPhase==='read')st.innerHTML=q+': read the question. Recording starts automatically when the timer ends.';
     else if(vPhase==='rec')st.innerHTML='<span class="recdot"></span>Recording '+q.toLowerCase()+' — it submits automatically at 0:00.';
-    else if(vPhase==='done')st.innerHTML='Scenario complete. In the real test you can’t watch back or redo answers — here you can, using the buttons under each question. Tidy the transcripts if speech-to-text missed words, then Mark.';}
+    else if(vPhase==='done')st.innerHTML='Scenario complete.';}
 }
 function vSet(phase,secs){vPhase=phase;clearInterval(vTimerH);vTimerH=null;cLeft=secs||0;cpaint();vPaint();
   if(secs>0)vTimerH=setInterval(()=>{cLeft--;cpaint();if(cLeft<=0){clearInterval(vTimerH);vTimerH=null;vAdvance();}},1000);}
@@ -1965,8 +1963,7 @@ function renderMMI(){
   m.innerHTML=`<div class="mmode"><div class="seg" role="group" aria-label="Interview format"><button data-mmode="person"${md==='person'?' class="on"':''}>In person</button><button data-mmode="online"${md==='online'?' class="on"':''}>Online, recorded</button></div><span class="cst">${modeNote}</span></div>`+
     `<button class="caserow mcirc" id="mCircuit"><span class="ctype mt mt-motivation">Mock</span><span class="cttl">Run a mock circuit<br><span class="cst">6 stations of different types, back to back, with no pause between them</span></span>${CHEV}</button>`+
     `<div class="mfilters">${chips}</div>`+
-    `<div class="caselist">${list.map(x=>`<button class="caserow" data-mst="${x.id}">${mTag(x.type)}<span class="cttl">${esc(x.title)}<br><span class="cst">${x.qs.length} interviewer questions</span></span>${mStatusPill(x.id)}${CHEV}</button>`).join('')}</div>`+
-    `<p class="mtip">Practise out loud. Ask a friend to read the interviewer questions, or record yourself on your phone and watch it back once.</p>`;
+    `<div class="caselist">${list.map(x=>`<button class="caserow" data-mst="${x.id}">${mTag(x.type)}<span class="cttl">${esc(x.title)}<br><span class="cst">${x.qs.length} interviewer questions</span></span>${mStatusPill(x.id)}${CHEV}</button>`).join('')}</div>`;
 }
 function mOpen(id){mStop();mSt=MMI.find(x=>x.id===id);mQ=0;renderStation();mBegin('read',MMI_TIME[mMode()].read);try{$('home').querySelector('.main').scrollTo(0,0);window.scrollTo(0,0);}catch(_){}}
 function renderStation(){
@@ -1976,7 +1973,7 @@ function renderStation(){
     `<div class="caserow on mmhead" style="cursor:default">${mTag(x.type)}<span class="cttl">${esc(x.title)}</span><span class="cst" style="margin-left:auto">${md==='person'?'In person':'Online, recorded'}</span></div>`+
     `<div class="scenario"><span class="slbl">Station brief</span>${esc(x.brief)}</div>`+
     `<div class="cbar mbar"><span class="ctimer" id="mTimer"></span><span class="mphase" id="mPhaseLbl"></span><span class="sp" style="flex:1"></span><button class="btnk sm" id="mGo"></button></div>`+
-    `<div id="mQs"></div><textarea class="cta mnotes" id="mNotes" spellcheck="false" placeholder="Jot down key points while you read (optional) — the interviewer won’t see these."></textarea><div id="mReview"></div>`;
+    `<div id="mQs"></div><textarea class="cta mnotes" id="mNotes" spellcheck="false" placeholder="Notes (optional)"></textarea><div id="mReview"></div>`;
   const n=$('mNotes'); const r=mState()[x.id]; if(n){n.value=(S.mmiNotes||{})[x.id]||'';n.addEventListener('input',()=>{(S.mmiNotes||(S.mmiNotes={}))[x.id]=n.value;clearTimeout(window._msv);window._msv=setTimeout(save,700);});}
   mPaint();
 }
@@ -2008,7 +2005,7 @@ function mPaint(){
   const rv=$('mReview'); if(!rv) return;
   if(mPhase!=='review'){rv.innerHTML='';return;}
   const prev=mState()[x.id]; const ticks=(prev&&prev.ticks)||[];
-  rv.innerHTML=`<div class="cbox mself"><h3>Self-check</h3><p>Tick each point your answer covered. Be strict: only tick it if you said it out loud.</p>${x.covers.map((c,i)=>`<label class="mchk"><input type="checkbox" data-mcov="${i}"${ticks.includes(i)?' checked':''}><span>${esc(c)}</span></label>`).join('')}</div>`+
+  rv.innerHTML=`<div class="cbox mself"><h3>Self-check</h3><p>Tick what you covered.</p>${x.covers.map((c,i)=>`<label class="mchk"><input type="checkbox" data-mcov="${i}"${ticks.includes(i)?' checked':''}><span>${esc(c)}</span></label>`).join('')}</div>`+
     `<div class="modelans"><span class="ml">How a strong answer could sound</span><p>${esc(x.model)}</p></div>`+
     (x.actor?`<div class="modelans"><span class="ml">What the actor was told</span><p>${esc(x.actor)}</p></div>`:'')+
     `<div class="cbar"><button class="btnk sm" id="mSave">Save self-check</button><button class="btnk ghost sm" id="mAgain">Try this station again</button><span class="sp" style="flex:1"></span>${mCirc?`<button class="btnk sm" id="mNextSt">${mCi<mCirc.length-1?'Next station →':'Finish circuit'}</button>`:''}</div><p class="aistat" id="mSaved"></p>`;
@@ -2178,7 +2175,7 @@ function showAuth(){$('auth').classList.remove('hidden');$('home').classList.add
 function hideAuth(){$('auth').classList.add('hidden');$('home').classList.remove('hidden');}
 const AUTHM={
   login:{t:'Welcome back',s:'',b:'Sign in',f:['fEmail','fPass','fRemember'],sw:'New here? <button id="authToggle" type="button" data-m="signup">Create an account</button>'},
-  signup:{t:'Create your account',s:'We’ll email you a link to verify your address and set your password.',b:'Send verification email',f:['fName','fEmail'],sw:'Already have an account? <button id="authToggle" type="button" data-m="login">Sign in</button>'},
+  signup:{t:'Create your account',s:'We’ll email you a link to set your password.',b:'Send verification email',f:['fName','fEmail'],sw:'Already have an account? <button id="authToggle" type="button" data-m="login">Sign in</button>'},
   reset:{t:'Reset your password',s:'We’ll email you a link to set a new password.',b:'Send reset link',f:['fEmail'],sw:'<button id="authToggle" type="button" data-m="login">Back to sign in</button>'},
   setpw:{t:'Set your password',s:'Your email is verified. Choose a password to finish.',b:'Save password',f:['fPass','fPass2','fRemember'],sw:''},
   sent:{t:'Check your email',s:'',b:'',f:[],sw:'<button id="authToggle" type="button" data-m="login">Back to sign in</button>'}
