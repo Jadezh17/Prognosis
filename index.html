@@ -901,6 +901,73 @@ h1,h2,h3,.hero h1,.pagehd h1,.seccard h3,.ccard b,.tophd .topnm,.caserow .cttl,.
 .hero{background:none!important;box-shadow:none!important;border:0!important}
 :root[data-theme="dark"] .bubble{opacity:.32}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bubble{opacity:.32}}
+
+/* v3.1: no bubble, larger type, full-width tiles */
+.hero .art,.bubble{display:none!important}
+.hero{padding:48px 24px 36px}
+body{font-size:17px;line-height:1.6}
+.content{max-width:none!important;padding:8px 36px 72px}
+/* sidebar + top bar */
+.navi{font-size:17px;padding:12px 14px}
+.subnav button{font-size:16px;padding:9px 12px}
+.side .lab,.navlabel{font-size:12.5px}
+.brand{font-size:22px}
+.userbar .un{font-size:16px}
+.search input{font-size:16px}
+.examchip{font-size:15px;padding:11px 18px}
+.statchip{font-size:15px}
+/* labels */
+.seccard .tag,.pagehd .pill,.caserow .ctype,.stp,.cnt,.sectitle .cnt,h2.sectitle span.cnt,.seccard .pl,.pagehd .hstat,.pagehd .plab,.aicard .aion,.caserow .cstat .t{font-size:13px!important;letter-spacing:.1em!important}
+/* home */
+.hero h1{font-size:clamp(52px,7.5vw,112px)}
+.hero .btnk{font-size:16px;padding:13px 26px}
+.secgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.seccard{padding:28px}
+.seccard h3{font-size:28px}
+.seccard p{font-size:16px}
+.seccard .go{font-size:15.5px}
+.seccard .ic{width:52px;height:52px}.seccard .ic svg{width:26px;height:26px}
+/* page headers + section titles */
+.pagehd h1{font-size:clamp(40px,5.2vw,72px)}
+.sectitle h2,h2.sectitle span:first-child{font-size:32px!important}
+.timedbar .tlabel{font-size:17px}
+.timedbar .fpill,.fchip{font-size:16px;padding:10px 20px}
+/* tiles fill the row */
+.topics,#s3topics{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))!important;gap:18px}
+.topgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ccard{padding:24px}
+.ccard b{font-size:25px}
+.ccard small{font-size:15px}
+.ccard .ti{width:48px;height:48px}.ccard .ti svg{width:24px;height:24px}
+.tophd{padding:20px 22px}
+.tophd .topnm{font-size:22px}
+.caserow{padding:24px 26px}
+.caserow .cttl{font-size:22px}
+.caserow .cst{font-size:15px}
+.aicard h3{font-size:24px}.aicard .aistat{font-size:17px}.aicard .ainote{font-size:15px}
+.aicard .keyrow input{font-size:16px}
+/* practice screens */
+.stem{font-size:20px;line-height:1.5}
+.opt{font-size:17.5px;line-height:1.5;padding:14px 16px}
+.stim{font-size:18px;line-height:1.7}
+.stim .desc,.stim .srcline,.src,.unitsrc{font-size:14.5px}
+.cta{font-size:17px}
+.ql{font-size:17px}
+.ehead .ttl{font-size:18px}
+.ehead .pos,.timer{font-size:15px}
+.qstrip button{font-size:14px}
+.btnk,.btnk.sm{font-size:16px}
+.fpill{font-size:15.5px}
+.muted,.aistat{font-size:15.5px}
+.authcard h2{font-size:28px}.authcard .field input{font-size:16px}.authcard .field label{font-size:14px}
+@media (max-width:900px){.secgrid{grid-template-columns:1fr}.topgrid{grid-template-columns:1fr}.content{padding:8px 18px 60px}}
+
+.topics,#s3topics{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media (max-width:1100px){.topics,#s3topics{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:600px){.topics,#s3topics{grid-template-columns:1fr!important}}
+.pagehd .pbar2,.pagehd .plab{max-width:none}
+
+.ebody{max-width:none!important;width:100%;padding-left:20px;padding-right:20px}
 </style>
 </head>
 <body>
