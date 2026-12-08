@@ -711,6 +711,14 @@ h2.sectitle{justify-content:flex-start}
 @media (max-width:1280px){#s3topics{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){#s3topics{grid-template-columns:1fr}}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .stp.done{background:#173322;color:#6fd39a}:root:not([data-theme="light"]) .stp.prog{background:#1c2540;color:#93b2f2}}
+
+.authok{color:var(--ok);font-size:13px;text-align:center;margin:4px 0 0;min-height:0}
+#authForgot{margin-top:10px}#authForgot button{font-weight:600}
+.userbar{cursor:pointer}.userbar:hover{border-color:var(--pri-line)}
+#acctModal{position:fixed;inset:0;background:rgba(15,16,25,.45);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}
+#acctModal.hidden{display:none}
+#acctModal .modalcard{background:var(--panel);border-radius:20px;padding:26px;max-width:440px;width:100%;box-shadow:var(--shadow2)}
+#acctModal .field input{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--panel);color:var(--ink);font-size:15px}
 </style>
 </head>
 <body>
@@ -1015,16 +1023,30 @@ h2.sectitle{justify-content:flex-start}
     <div class="brand"><span class="logo">P</span>Prognosis</div>
     <h2 id="authTitle">Welcome back</h2>
     <p class="sub" id="authSub"></p>
-    <div class="field"><label for="authUser">Username</label><input id="authUser" autocomplete="username" placeholder="username"></div>
-    <div class="field" id="emailField" style="display:none"><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
-    <div class="field"><label for="authPass">Password</label><input id="authPass" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+    <div class="field" id="fName"><label for="authName">Name</label><input id="authName" autocomplete="nickname" placeholder="What should we call you?"></div>
+    <div class="field" id="fEmail"><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+    <div class="field" id="fPass"><label for="authPass">Password</label><input id="authPass" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+    <div class="field" id="fPass2"><label for="authPass2">Confirm password</label><input id="authPass2" type="password" autocomplete="new-password" placeholder="••••••••"></div>
     <div class="pwmeter" id="pwMeter" style="display:none"><div class="pwtrack"><i id="pwFill"></i></div><span id="pwLabel"></span></div>
-    <label class="remember"><input type="checkbox" id="authRemember"><span>Remember me on this device</span></label>
+    <label class="remember" id="fRemember"><input type="checkbox" id="authRemember" checked><span>Keep me signed in on this device</span></label>
     <p class="autherr" id="authErr"></p>
+    <p class="authok" id="authOk"></p>
     <button class="btnk" id="authBtn">Sign in</button>
-    <p class="authswitch" id="authSwitch">New here? <button id="authToggle" type="button">Create an account</button></p>
+    <p class="authswitch" id="authForgot"><button id="forgotBtn" type="button">Forgot password?</button></p>
+    <p class="authswitch" id="authSwitch"></p>
   </div>
 </div>
+
+<div class="modal hidden" id="acctModal"><div class="modalcard">
+  <h3>Account</h3>
+  <p class="muted" id="acctEmail" style="margin:4px 0 16px"></p>
+  <h4 style="margin:0 0 6px">Move progress from an old username account</h4>
+  <p class="muted" style="font-size:13px;margin:0 0 10px">One-time import from the old username sign-in. It adds to your current progress.</p>
+  <div class="field"><input id="oldUser" placeholder="Old username" autocomplete="off"></div>
+  <div class="field"><input id="oldPass" type="password" placeholder="Old password" autocomplete="off"></div>
+  <p class="autherr" id="oldErr"></p>
+  <div style="display:flex;gap:10px;justify-content:flex-end"><button class="fpill" id="acctClose">Close</button><button class="btnk pri" id="oldImport" style="padding:10px 18px">Import</button></div>
+</div></div>
 
 <!-- ===== quiz overlay ===== -->
 <div id="exam" class="hidden">
@@ -1119,16 +1141,26 @@ let S={a:{},f:{},mode:'tutor'};
 let currentUser=null;
 function pkey(){return KEY+'::'+(currentUser||'guest')}
 function loadS(){S={a:{},f:{},mode:'tutor'};try{const s=JSON.parse(localStorage.getItem(pkey())||'null'); if(s&&s.a) S=Object.assign(S,s);}catch(e){}}
-function save(){try{setTimeout(renderStats,0)}catch(e){}try{localStorage.setItem(pkey(),JSON.stringify(S))}catch(e){} if(useSupa){ if(currentUser&&sbPass){clearTimeout(dbWriteTimer);dbWriteTimer=setTimeout(supaSave,800);} } else if(DB&&currentUser){clearTimeout(dbWriteTimer);dbWriteTimer=setTimeout(pushUp,800);}}
+function save(){try{setTimeout(renderStats,0)}catch(e){}try{localStorage.setItem(pkey(),JSON.stringify(S))}catch(e){} if(useSupa){ if(currentUser&&sbSess){clearTimeout(dbWriteTimer);dbWriteTimer=setTimeout(supaSave,800);} } else if(DB&&currentUser){clearTimeout(dbWriteTimer);dbWriteTimer=setTimeout(pushUp,800);}}
 function accounts(){try{return JSON.parse(localStorage.getItem(AKEY)||'{}')||{}}catch(e){return {}}}
 function saveAccounts(a){try{localStorage.setItem(AKEY,JSON.stringify(a))}catch(e){}}
 /* ---- Supabase shared backend (works on any host, including the public site) ---- */
 const SUPA_URL='https://ytmzdbipkmjxjugbollx.supabase.co';
 const SUPA_KEY='sb_publishable_SPg4OPL8J32LEWx-4z0eHw_2tSTOLsM';
 const useSupa=!!(SUPA_URL&&SUPA_KEY);
-let sbPass=null;
+let sbPass=null, sbSess=null, sbUser=null, sbRefreshTimer=null; const SKEY='prognosis-session', PWKEY='prognosis-setpw';
 async function sbRpc(fn,body){ const r=await fetch(SUPA_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}); const t=await r.text(); if(!r.ok) throw new Error('rpc '+r.status+' '+t); return t?JSON.parse(t):null; }
-function supaSave(){ if(!useSupa||!currentUser||!sbPass) return; try{ sbRpc('mq_save',{p_username:currentUser,p_password:sbPass,p_data:{a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null,s2:S.s2||{},cas:S.cas||{}}}).catch(function(){}); }catch(e){} }
+/* Supabase Auth: passwords are sent only over HTTPS to Supabase, which stores bcrypt hashes. The app keeps a short-lived
+   access token in memory and, if "keep me signed in" is ticked, only the refresh token in this browser — never the password. */
+async function sbAuth(path,body,method){const t=sbSess&&sbSess.access_token;const r=await fetch(SUPA_URL+'/auth/v1/'+path,{method:method||(body?'POST':'GET'),headers:Object.assign({'apikey':SUPA_KEY,'Content-Type':'application/json'},t?{'Authorization':'Bearer '+t}:{}),body:body?JSON.stringify(body):undefined});const x=await r.text();let j=null;try{j=x?JSON.parse(x):null}catch(e){}if(!r.ok){throw new Error((j&&(j.msg||j.error_description||j.message||j.error))||('HTTP '+r.status));}return j;}
+function redirectURL(){return location.origin+location.pathname;}
+function storeSess(s,remember){sbSess=s;sbUser=s.user||sbUser;const keep={refresh_token:s.refresh_token};try{localStorage.removeItem(SKEY);sessionStorage.removeItem(SKEY);(remember?localStorage:sessionStorage).setItem(SKEY,JSON.stringify(keep));}catch(e){}clearTimeout(sbRefreshTimer);sbRefreshTimer=setTimeout(refreshSess,Math.max(60,(s.expires_in||3600)-120)*1000);}
+function savedRefresh(){try{const s=JSON.parse(localStorage.getItem(SKEY)||sessionStorage.getItem(SKEY)||'null');return s&&s.refresh_token?{t:s.refresh_token,remember:!!localStorage.getItem(SKEY)}:null}catch(e){return null}}
+async function refreshSess(){const r=savedRefresh();if(!r)return false;try{const s=await sbAuth('token?grant_type=refresh_token',{refresh_token:r.t});storeSess(s,r.remember);return true;}catch(e){return false;}}
+async function sbRest(path,opt){const r=await fetch(SUPA_URL+'/rest/v1/'+path,Object.assign({},opt,{headers:Object.assign({'apikey':SUPA_KEY,'Authorization':'Bearer '+sbSess.access_token,'Content-Type':'application/json'},(opt&&opt.headers)||{})}));const x=await r.text();if(!r.ok)throw new Error('rest '+r.status+' '+x);return x?JSON.parse(x):null;}
+async function loadRemote(){const rows=await sbRest('progress?select=data&user_id=eq.'+encodeURIComponent(sbUser.id));return rows&&rows[0]?rows[0].data:null;}
+function supaSave(){ if(!useSupa||!sbSess||!sbUser) return; const data={a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null,s2:S.s2||{},cas:S.cas||{}};
+  sbRest('progress',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sbUser.id,data,updated_at:new Date().toISOString()})}).catch(async e=>{ if(/\b401\b/.test(String(e))&&await refreshSess()) supaSave(); }); }
 /* ---- shared database sync (claude.ai runtime); falls back to localStorage ---- */
 let DB=null, dbWriteTimer=null;
 function pushUp(){ if(!DB||!currentUser) return; try{ DB.collection('progress').doc(currentUser).set({a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null,s2:S.s2||{},cas:S.cas||{},u:Date.now()}).catch(function(){}); }catch(e){} }
@@ -1406,7 +1438,7 @@ function ring(pct,size){const r=(size-8)/2,c=2*Math.PI*r,off=c*(1-pct/100);retur
 function renderProgress(){
   let ans=0,ok=0; allIds.forEach(id=>{const a=S.a[id];if(a){ans++;if(a.ok)ok++}}); const fl=allIds.filter(id=>S.f[id]).length;
   const acc=ans?Math.round(100*ok/ans):0, cov=Math.round(100*ans/total);
-  const disp=(accounts()[currentUser]&&accounts()[currentUser].name)||'there';
+  const disp=(sbUser&&sbUser.user_metadata&&sbUser.user_metadata.name)||'there';
   let h=`<h2 class="sectitle" style="margin-top:4px"><span>Welcome back, ${esc(disp)}!</span></h2>`+
     `<div class="pgrid">`+
     `<div class="ptile"><span class="ring">${ring(cov,70)}</span><div><b>${ans}/${total}</b><span>Questions done</span></div></div>`+
@@ -1572,10 +1604,10 @@ function renderCase(){
   body+=`<div class="scenario"><span class="slbl">Scenario</span>${esc(c.scenario)}</div>`;
   if(c.type==='typed'){
     body+=`<div class="cbar"><span class="ctimer" id="cTimerEl">3:30</span><button class="fpill" id="cStartBtn">Pause</button><span class="sp" style="flex:1"></span><span class="cwc" id="cWc">0 words</span></div>`;
-    c.qs.forEach((q,i)=>{ body+=`<div class="qblock"><div class="ql"><span>Q${i+1}.</span> ${esc(q.stem)}</div><textarea class="cta" data-ans="${i}" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="Type your response…"></textarea>${exBlock(q)}</div>`; });
+    c.qs.forEach((q,i)=>{ body+=`<div class="qblock"><div class="ql"><span>Q${i+1}.</span> ${esc(q.stem)}</div><textarea class="cta" data-ans="${i}" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="Type your response…"></textarea></div>`; });
   } else {
     body+=`<div class="recwrap"><video class="recvid" id="recVid" autoplay muted playsinline></video><div class="cbar"><span class="ctimer" id="cTimerEl">3:30</span><button class="fpill" id="recBtn">● Record</button><button class="fpill" id="recReset" hidden>Re-record</button><span class="sp" style="flex:1"></span><span class="cwc" id="cWc">0 words</span></div><div id="recState" class="aistat">Click a question’s box, then record.</div></div>`;
-    c.qs.forEach((q,i)=>{ body+=`<div class="qblock"><div class="ql"><span>Q${i+1}.</span> ${esc(q.stem)}</div><textarea class="cta" data-ans="${i}" spellcheck="false" placeholder="Your transcript appears here as you speak — you can edit it."></textarea>${exBlock(q)}</div>`; });
+    c.qs.forEach((q,i)=>{ body+=`<div class="qblock"><div class="ql"><span>Q${i+1}.</span> ${esc(q.stem)}</div><textarea class="cta" data-ans="${i}" spellcheck="false" placeholder="Your transcript appears here as you speak — you can edit it."></textarea></div>`; });
   }
   body+=`<div class="cbar"><button class="btnk sm" id="cMark">Mark my answer</button><button class="btnk ghost sm" id="cModelBtn">Show model answers</button><span class="sp" style="flex:1"></span>${cSet&&cIdx>0?'<button class="btnk ghost sm" id="cPrev">← Previous</button>':''}${cSet?`<button class="btnk sm" id="cNext">${cIdx<cSet.cases.length-1?'Next scenario →':'Finish set'}</button>`:''}</div><div id="cFeedback"></div>`;
   m.innerHTML=body;
@@ -1583,7 +1615,6 @@ function renderCase(){
   ccount(); cStop(); cLeft=(c.id in cLeftMap)?cLeftMap[c.id]:210; cpaint();
   if(c.type==='typed'){ if(cLeft>0) cStart(); else cTimeUp(); }
 }
-function exBlock(q){return `<details class="exans"><summary>See an example of a strong (Q4) answer</summary><p>${esc(q.model)}</p></details>`;}
 function ccount(){const m=$('casperMount');if(!m)return;clearTimeout(window._csv);window._csv=setTimeout(save,700);let w=0;m.querySelectorAll('.cta').forEach((t,i)=>{if(cCur)(cAns[cCur.id]=cAns[cCur.id]||[])[i]=t.value;const v=t.value.trim();w+=v?v.split(/\s+/).length:0;});const el=$('cWc');if(el)el.textContent=w+(w===1?' word':' words');}
 function getAnswers(){const m=$('casperMount');const out=[];cCur.qs.forEach((q,i)=>{const t=m.querySelector('[data-ans="'+i+'"]');let v='';if(t){v=(t.value!==undefined?t.value:t.textContent)||'';}if(v.trim()==='(your transcript appears here — you can edit it)')v='';out.push(v.trim());});return out;}
 /* ---- marking ---- */
@@ -1831,68 +1862,93 @@ $('clearHl').addEventListener('click',()=>{$('stim').querySelectorAll('mark').fo
 
 /* ---------------- login / accounts ---------------- */
 let authMode='login';
-function updateUser(){const acc=accounts()[currentUser];const disp=(acc&&acc.name)||(currentUser?currentUser.charAt(0).toUpperCase()+currentUser.slice(1):'Guest');document.querySelectorAll('.avatar').forEach(a=>{a.textContent=(disp||'?').charAt(0).toUpperCase();a.title=disp;});const nm=$('userName');if(nm)nm.innerHTML=esc(disp)+'';renderExamChip();}
-function showAuth(){$('auth').classList.remove('hidden');$('home').classList.add('hidden');$('exam').classList.add('hidden');$('summary').classList.add('hidden');$('authErr').textContent='';setTimeout(()=>{try{$('authUser').focus()}catch(e){}},30);}
+function updateUser(){const md=(sbUser&&sbUser.user_metadata)||{};const disp=md.name||(sbUser&&sbUser.email?sbUser.email.split('@')[0]:'Guest');document.querySelectorAll('.avatar').forEach(a=>{a.textContent=(disp||'?').charAt(0).toUpperCase();a.title=disp;});const nm=$('userName');if(nm)nm.innerHTML=esc(disp)+'';renderExamChip();}
+function showAuth(){$('auth').classList.remove('hidden');$('home').classList.add('hidden');$('exam').classList.add('hidden');$('summary').classList.add('hidden');$('authErr').textContent='';setTimeout(()=>{try{(authMode==='signup'?$('authName'):authMode==='setpw'?$('authPass'):$('authEmail')).focus()}catch(e){}},30);}
 function hideAuth(){$('auth').classList.add('hidden');$('home').classList.remove('hidden');}
-function bindToggle(){const t=$('authToggle');if(t)t.onclick=()=>setAuthMode(authMode==='login'?'signup':'login');}
-function setAuthMode(m){authMode=m;$('authTitle').textContent=m==='login'?'Welcome back':'Create your account';$('authSub').textContent=m==='login'?'':'';$('authBtn').textContent=m==='login'?'Sign in':'Create account';$('authPass').setAttribute('autocomplete',m==='login'?'current-password':'new-password');$('authSwitch').innerHTML=m==='login'?'New here? <button id="authToggle" type="button">Create an account</button>':'Already have an account? <button id="authToggle" type="button">Sign in</button>';bindToggle();$('authErr').textContent='';$('emailField').style.display=m==='signup'?'block':'none';updateMeter();}
+const AUTHM={
+  login:{t:'Welcome back',s:'',b:'Sign in',f:['fEmail','fPass','fRemember'],sw:'New here? <button id="authToggle" type="button" data-m="signup">Create an account</button>'},
+  signup:{t:'Create your account',s:'We’ll email you a link to verify your address and set your password.',b:'Send verification email',f:['fName','fEmail'],sw:'Already have an account? <button id="authToggle" type="button" data-m="login">Sign in</button>'},
+  reset:{t:'Reset your password',s:'We’ll email you a link to set a new password.',b:'Send reset link',f:['fEmail'],sw:'<button id="authToggle" type="button" data-m="login">Back to sign in</button>'},
+  setpw:{t:'Set your password',s:'Your email is verified. Choose a password to finish.',b:'Save password',f:['fPass','fPass2','fRemember'],sw:''},
+  sent:{t:'Check your email',s:'',b:'',f:[],sw:'<button id="authToggle" type="button" data-m="login">Back to sign in</button>'}
+};
+function setAuthMode(m,msg){authMode=m;const c=AUTHM[m];$('authTitle').textContent=c.t;$('authSub').textContent=msg||c.s;$('authBtn').textContent=c.b;$('authBtn').style.display=c.b?'':'none';
+  ['fName','fEmail','fPass','fPass2','fRemember'].forEach(id=>$(id).style.display=c.f.includes(id)?'':'none');
+  $('authForgot').style.display=m==='login'?'':'none';$('authPass').setAttribute('autocomplete',m==='setpw'?'new-password':'current-password');
+  $('authSwitch').innerHTML=c.sw;bindToggle();$('authErr').textContent='';$('authOk').textContent='';updateMeter();}
+function bindToggle(){const b=$('authToggle');if(b)b.onclick=()=>setAuthMode(b.dataset.m);}
 function pwStrength(p){let s=0;if(p.length>=8)s++;if(p.length>=12)s++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s++;if(/\d/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;return Math.min(s,4);}
 const PWINFO=[{l:'Too short',c:'var(--bad)',w:'12%'},{l:'Weak',c:'var(--bad)',w:'32%'},{l:'Fair',c:'var(--flag)',w:'56%'},{l:'Good',c:'var(--mid)',w:'80%'},{l:'Strong',c:'var(--ok)',w:'100%'}];
-function updateMeter(){const el=$('pwMeter');if(!el)return;const p=$('authPass').value;if(authMode!=='signup'||!p){el.style.display='none';return;}el.style.display='flex';const info=PWINFO[pwStrength(p)];$('pwFill').style.width=info.w;$('pwFill').style.background=info.c;$('pwLabel').textContent=info.l;$('pwLabel').style.color=info.c;}
+function updateMeter(){const el=$('pwMeter');if(!el)return;const p=$('authPass').value;if(authMode!=='setpw'||!p){el.style.display='none';return;}el.style.display='flex';const info=PWINFO[pwStrength(p)];$('pwFill').style.width=info.w;$('pwFill').style.background=info.c;$('pwLabel').textContent=info.l;$('pwLabel').style.color=info.c;}
 async function hashPw(pw,salt){try{if(window.crypto&&crypto.subtle){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pw));return's'+[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');}}catch(e){}let h=5381;const s=salt+':'+pw;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return'f'+(h>>>0).toString(16);}
 function randSalt(){let a=new Uint8Array(12);try{crypto.getRandomValues(a)}catch(e){for(let i=0;i<12;i++)a[i]=Math.floor(Math.random()*256)}return[...a].map(b=>b.toString(16).padStart(2,'0')).join('');}
 async function doAuth(){
-  const u=$('authUser').value.trim(), p=$('authPass').value, key=u.toLowerCase();
-  if(!u){$('authErr').textContent='Please enter a username.';return}
-  if(p.length<4){$('authErr').textContent='Password must be at least 4 characters.';return}
-  if(useSupa){
-    $('authErr').textContent=''; $('authBtn').disabled=true;
-    try{
-      if(authMode==='signup'){
-        const email=$('authEmail').value.trim();
-        if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$('authErr').textContent='Please enter a valid email address.';$('authBtn').disabled=false;return}
-        let ok;
-        try{ ok=await sbRpc('mq_signup',{p_username:u,p_password:p,p_email:email}); }
-        catch(e){ if(/\b404\b|PGRST202/.test(String(e))){ ok=await sbRpc('mq_signup',{p_username:u,p_password:p}); } else { throw e; } }
-        if(ok===false){$('authErr').textContent='That username is taken — try signing in instead.';$('authBtn').disabled=false;return}
-        sbPass=p; currentUser=key; S={a:{},f:{},mode:'tutor',lessons:{}};
-      } else {
-        const prog=await sbRpc('mq_login',{p_username:u,p_password:p});
-        if(prog===null){$('authErr').textContent='Wrong username or password.';$('authBtn').disabled=false;return}
-        sbPass=p; currentUser=key; S={a:{},f:{},mode:'tutor',lessons:{}}; mergeState(prog);
-      }
-    }catch(e){$('authErr').textContent='Could not reach the server — check your connection and try again.';$('authBtn').disabled=false;return}
-    $('authBtn').disabled=false; $('authErr').textContent='';
-    try{ if($('authRemember').checked){localStorage.setItem(RKEY,JSON.stringify({u:currentUser,p:sbPass}))}else{localStorage.removeItem(RKEY)} }catch(e){}
-    try{localStorage.setItem(CKEY,currentUser)}catch(e){}
-    try{localStorage.setItem(pkey(),JSON.stringify(S))}catch(e){}
-    $('authPass').value=''; $('authEmail').value=''; updateMeter(); updateUser(); hideAuth(); showPage('home');
-    return;
+  const err=t=>{$('authErr').textContent=t;$('authBtn').disabled=false;}, email=$('authEmail').value.trim(), p=$('authPass').value;
+  $('authErr').textContent=''; $('authBtn').disabled=true;
+  try{
+    if(authMode==='signup'||authMode==='reset'){
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return err('Please enter a valid email address.');
+      if(authMode==='signup'){const name=$('authName').value.trim(); if(!name) return err('Please enter your name.');
+        await sbAuth('otp?redirect_to='+encodeURIComponent(redirectURL()),{email,create_user:true,data:{name}});}
+      else await sbAuth('recover?redirect_to='+encodeURIComponent(redirectURL()),{email});
+      try{localStorage.setItem(PWKEY,'1')}catch(e){}
+      setAuthMode('sent',`We sent a link to ${email}. Open it on this device to ${authMode==='reset'?'set a new password':'verify your email and set your password'}. It can take a minute — check your spam folder too.`);
+    } else if(authMode==='login'){
+      if(!email||!p) return err('Enter your email and password.');
+      const s=await sbAuth('token?grant_type=password',{email,password:p});
+      storeSess(s,$('authRemember').checked); await enterSupa();
+    } else if(authMode==='setpw'){
+      if(p.length<8) return err('Use at least 8 characters.');
+      if(pwStrength(p)<2) return err('That password is too easy to guess — add length, numbers or symbols.');
+      if(p!==$('authPass2').value) return err('The passwords don’t match.');
+      const u=await sbAuth('user',{password:p},'PUT'); if(u) sbUser=u;
+      try{localStorage.removeItem(PWKEY)}catch(e){}
+      storeSess(sbSess,$('authRemember').checked); await enterSupa();
+    }
+  }catch(e){
+    const m=String(e.message||e);
+    if(/Invalid login/i.test(m)) return err('Wrong email or password.');
+    if(/not confirmed/i.test(m)) return err('Please verify your email first — check your inbox for the link.');
+    if(/rate limit|security purposes/i.test(m)) return err('Too many emails sent — please wait a minute and try again.');
+    if(/Failed to fetch|NetworkError|Load failed/i.test(m)) return err('Could not reach the server — check your connection.');
+    return err(m);
   }
-  const accs=accounts();
-  let a=accs[key];
-  if(!a && DB){ try{const s=await DB.collection('accounts').doc(key).get(); if(s.exists){a=s.data(); accs[key]=a; saveAccounts(accs);}}catch(e){} }
-  if(authMode==='signup'){
-    if(a){$('authErr').textContent='That username is taken — try signing in instead.';return}
-    const salt=randSalt(), hash=await hashPw(p,salt); const rec={name:u,salt,hash}; accs[key]=rec; saveAccounts(accs); if(DB){try{await DB.collection('accounts').doc(key).set(rec)}catch(e){}} enter(key);
-  } else {
-    if(!a){$('authErr').textContent='No account with that username.';return}
-    const hash=await hashPw(p,a.salt); if(hash!==a.hash){$('authErr').textContent='Incorrect password.';return} enter(key);
-  }
+  $('authBtn').disabled=false; $('authPass').value=''; $('authPass2').value='';
 }
-function enter(key){currentUser=key;try{localStorage.setItem(CKEY,key)}catch(e){}loadS();$('authPass').value='';updateUser();hideAuth();showPage('home');syncDown();}
-function logout(){try{localStorage.removeItem(CKEY)}catch(e){}try{localStorage.removeItem(RKEY)}catch(e){}currentUser=null;sbPass=null;S={a:{},f:{},mode:'tutor'};$('authUser').value='';$('authPass').value='';if($('authRemember'))$('authRemember').checked=false;setAuthMode('login');showAuth();}
-async function autoLoginSupa(u,p){ try{ const prog=await sbRpc('mq_login',{p_username:u,p_password:p}); if(prog!==null){ sbPass=p; currentUser=u; S={a:{},f:{},mode:'tutor',lessons:{}}; mergeState(prog); try{localStorage.setItem(CKEY,u)}catch(e){} updateUser(); hideAuth(); showPage('home'); return; } }catch(e){} showAuth(); }
+async function enterSupa(){
+  if(!sbUser||!sbUser.id){ sbUser=await sbAuth('user'); }
+  currentUser=sbUser.id; loadS();
+  try{ const d=await loadRemote(); if(d) mergeState(d); }catch(e){}
+  save(); updateUser(); hideAuth(); showPage('home');
+}
+function logout(){try{if(sbSess)sbAuth('logout',{}).catch(()=>{})}catch(e){}clearTimeout(sbRefreshTimer);try{localStorage.removeItem(SKEY);sessionStorage.removeItem(SKEY);localStorage.removeItem(CKEY);localStorage.removeItem(RKEY);}catch(e){}currentUser=null;sbSess=null;sbUser=null;S={a:{},f:{},mode:'tutor'};$('authEmail').value='';$('authPass').value='';setAuthMode('login');showAuth();}
 setAuthMode('login');
 $('authBtn').addEventListener('click',doAuth);
 $('authPass').addEventListener('input',updateMeter);
+$('forgotBtn').addEventListener('click',()=>setAuthMode('reset'));
+document.querySelector('.userbar').addEventListener('click',()=>{if(!sbUser)return;$('acctEmail').textContent='Signed in as '+(sbUser.email||'');$('oldErr').textContent='';$('acctModal').classList.remove('hidden');});
+$('acctClose').addEventListener('click',()=>$('acctModal').classList.add('hidden'));
+$('oldImport').addEventListener('click',async()=>{const u=$('oldUser').value.trim(),pw=$('oldPass').value;if(!u||!pw){$('oldErr').textContent='Enter the old username and password.';return;}$('oldErr').textContent='Importing…';try{const d=await sbRpc('mq_login',{p_username:u,p_password:pw});if(d===null){$('oldErr').textContent='Wrong old username or password.';return;}mergeState(d);save();supaSave();$('oldPass').value='';$('oldErr').textContent='Imported. Your old progress is now on this account.';refreshVisible();renderHome&&renderHome();}catch(e){$('oldErr').textContent='Could not import — the old sign-in may have been removed.';}});
 $('auth').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doAuth();}});
 $('logoutBtn').addEventListener('click',logout);
 
 /* startup gate */
-(function(){ if(useSupa){ let rm=null;try{rm=JSON.parse(localStorage.getItem(RKEY)||'null')}catch(e){} if(rm&&rm.u&&rm.p){ if($('authRemember'))$('authRemember').checked=true; autoLoginSupa(rm.u,rm.p); } else { showAuth(); } return; } let cu=null;try{cu=localStorage.getItem(CKEY)}catch(e){}
-  if(cu&&accounts()[cu]){currentUser=cu;loadS();updateUser();hideAuth();showPage('home');}
-  else{showAuth();}
+(async function(){
+  setAuthMode('login');
+  try{localStorage.removeItem(RKEY)}catch(e){}  /* old builds stored the password here; remove it */
+  const hp=new URLSearchParams(location.hash.slice(1));
+  if(hp.get('error')||hp.get('error_description')){history.replaceState(null,'',redirectURL());showAuth();setAuthMode('login');$('authErr').textContent=/expired/i.test(hp.get('error_description')||'')?'That link has expired — request a new one.':(hp.get('error_description')||'Sign-in link failed.').replace(/\+/g,' ');return;}
+  if(hp.get('access_token')){
+    const type=hp.get('type'); history.replaceState(null,'',redirectURL());
+    sbSess={access_token:hp.get('access_token'),refresh_token:hp.get('refresh_token'),expires_in:+hp.get('expires_in')||3600};
+    try{ sbUser=await sbAuth('user'); }catch(e){ showAuth(); $('authErr').textContent='That link is no longer valid — request a new one.'; return; }
+    let need=type==='recovery'||type==='signup'||type==='invite'; try{ if(localStorage.getItem(PWKEY)) need=true; }catch(e){}
+    if(need){ showAuth(); setAuthMode('setpw'); return; }
+    storeSess(sbSess,true); await enterSupa(); return;
+  }
+  if(await refreshSess()){ try{ await enterSupa(); return; }catch(e){} }
+  showAuth();
+
 })();
 })();
 </script>
