@@ -767,6 +767,37 @@ input,textarea{caret-color:var(--pri)}
 .vq.vlive textarea{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 18%,transparent)}
 .vrow{display:flex;gap:8px;margin-top:8px}.vrow [hidden]{display:none}
 #recBtn[hidden]{display:none}
+/* MMI */
+.ctype.mt,.caserow .ctype.mt{--c:var(--pri);display:inline-block;flex:none;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.4;border-radius:999px;padding:4px 9px;background:color-mix(in srgb,var(--c) 13%,transparent)!important;color:var(--c)!important}
+.ctype.mt-ethics,.caserow .ctype.mt-ethics{--c:var(--red)!important}.ctype.mt-roleplay,.caserow .ctype.mt-roleplay{--c:var(--teal)!important}.ctype.mt-explain,.caserow .ctype.mt-explain{--c:#c2620a!important}.ctype.mt-health,.caserow .ctype.mt-health{--c:#2563eb!important}.ctype.mt-personal,.caserow .ctype.mt-personal{--c:#8b46c9!important}.ctype.mt-task,.caserow .ctype.mt-task{--c:var(--muted)!important}
+[data-theme="dark"] .caserow .ctype.mt-explain,[data-theme="dark"] .ctype.mt-explain{--c:#f0a35c!important}[data-theme="dark"] .caserow .ctype.mt-health,[data-theme="dark"] .ctype.mt-health{--c:#7aa7f7!important}[data-theme="dark"] .caserow .ctype.mt-personal,[data-theme="dark"] .ctype.mt-personal{--c:#c79af0!important}
+.mtypes{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px 22px}
+.mtypes p{margin:8px 0 0}
+.msteps{margin:0;padding-left:20px;font-size:13px;line-height:1.55;color:var(--ink2)}
+.msteps li{margin:0 0 6px}
+.mtopics{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px 22px;margin-bottom:6px}
+.mtopics div{font-size:13px;line-height:1.5}.mtopics b{display:block;color:var(--ink)}.mtopics span{color:var(--ink2)}
+.mtable{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.mtable table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.mtable th{text-align:left;font-size:12px;color:var(--muted);font-weight:700;padding:10px 14px;border-bottom:1px solid var(--line)}
+.mtable td{padding:9px 14px;border-bottom:1px solid var(--line);color:var(--ink2)}.mtable tr:last-child td{border-bottom:0}
+.mtable td span{color:var(--muted)}.mtable .n{text-align:right;width:120px}
+.mmode{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:4px 0 16px}
+.mmode .cst{font-size:13px;color:var(--muted);max-width:620px}
+.mcirc{margin-bottom:16px;border-color:var(--pri-line)}
+.mfilters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.mtip{font-size:13px;color:var(--muted);margin:16px 2px 0}
+.mphase{font-size:13.5px;font-weight:600;color:var(--ink2)}
+.mq .ql span{color:var(--muted);font-weight:700;margin-right:4px}
+.mq.now{background:var(--panel);border:1px solid var(--pri-line);border-radius:14px;padding:14px 16px}
+.mq.now .ql{font-size:16px;line-height:1.5}
+.mnotes{min-height:90px;margin-top:6px}
+.mself{margin-top:14px}
+.mchk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.mchk:last-child{border-bottom:0}.mchk input{margin-top:3px;flex:none;width:16px;height:16px}
+#mGo[hidden]{display:none}
+@media(max-width:560px){.mmhead{flex-wrap:wrap;gap:10px}.mmhead .cst{display:none}.mbar{flex-wrap:wrap}}
+.mbar .ctimer:empty{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
 </head>
@@ -795,6 +826,11 @@ input,textarea{caret-color:var(--pri)}
       </div>
       <button class="navi" data-page="casper"><svg viewBox="0 0 24 24"><path d="M15 10a3 3 0 1 0-6 0v3a3 3 0 0 0 6 0z"/><path d="M19 10v3a7 7 0 0 1-14 0v-3"/><path d="M12 20v3"/></svg>Casper<svg class="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
       <div class="subnav" id="caspersub">
+        <button data-sub="guide">Guide</button>
+        <button data-sub="practice">Practice</button>
+      </div>
+      <button class="navi" data-page="mmi"><svg viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg>MMI<svg class="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+      <div class="subnav" id="mmisub">
         <button data-sub="guide">Guide</button>
         <button data-sub="practice">Practice</button>
       </div>
@@ -997,6 +1033,164 @@ input,textarea{caret-color:var(--pri)}
         <div class="topics" id="s3topics"></div>
         </div>
       </section>
+      <section id="pageMMI" class="hidden">
+        <button class="crumb" data-go="home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Back to Home</button>
+        <div class="pagehd">
+          <span class="blob"></span>
+          <div class="in">
+            <span class="pill">MMI</span>
+            <h1>Multiple Mini Interview</h1>
+            <p class="hstat" id="mmiStat">Timed stations with interviewer follow-ups</p><div class="plab"><span id="mmilab"></span><span id="mmipct"></span></div><div class="pbar2"><i id="mmibar" style="width:0"></i></div>
+          </div>
+          <div class="art" aria-hidden="true"><svg viewBox="0 0 260 200"><circle cx="130" cy="96" r="96" fill="var(--pri-bg)"/><rect x="44" y="52" width="104" height="66" rx="18" fill="#5b5fe0"/><path d="M70 118l-8 22 28-22z" fill="#5b5fe0"/><path d="M68 76h56M68 94h38" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect x="118" y="92" width="100" height="62" rx="18" fill="#3cc8a8"/><path d="M196 154l10 20-30-20z" fill="#3cc8a8"/><circle cx="146" cy="123" r="6" fill="#fff"/><circle cx="168" cy="123" r="6" fill="#fff"/><circle cx="190" cy="123" r="6" fill="#fff"/><circle cx="214" cy="58" r="16" fill="#f07c6a"/><path d="M214 49v10l6 4" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></svg></div>
+        </div>
+
+        <div class="subview" data-view="guide">
+          <h2 class="sectitle"><span>Guide</span></h2>
+          <div class="cgrid">
+            <div class="cbox">
+              <h3>The format</h3>
+              <ul class="cfacts">
+                <li><b>5–10 stations</b> a short, separate interview at each</li>
+                <li><b>5–10 min</b> per station, plus 1–2 min to read the brief</li>
+                <li><b>1 assessor</b> per station, who hasn’t seen your other stations</li>
+                <li><b>Scores are added up</b> — one weak station rarely sinks you</li>
+                <li><b>Online versions</b> (e.g. Melbourne): about 4 questions per station, 15 s to think, 1 min to answer, no redos</li>
+              </ul>
+            </div>
+            <div class="cbox">
+              <h3>What assessors mark</h3>
+              <div class="tenets"><span class="tenet">Communication</span><span class="tenet">Reasoning &amp; judgement</span><span class="tenet">Empathy</span><span class="tenet">Professionalism</span><span class="tenet">Insight</span><span class="tenet">Overall impression</span></div>
+              <p>Most stations have no single right answer. Marks go to how you reason, how you treat the people in the scenario, and whether you can see the weak points in your own view. There is no mark for reciting facts.</p>
+            </div>
+
+            <div class="cbox" style="grid-column:1/-1">
+              <h3>The station types</h3>
+              <div class="mtypes">
+                <div><span class="ctype mt mt-motivation">Motivation</span><p><b>Why medicine, why here.</b> Use one real experience, show what you did to test the idea, and be honest about the hard parts.</p></div>
+                <div><span class="ctype mt mt-ethics">Ethics</span><p><b>A dilemma with competing duties.</b> Name the issues and the people affected, gather information, weigh the options, decide, and say what your choice costs.</p></div>
+                <div><span class="ctype mt mt-roleplay">Role-play</span><p><b>An actor plays a patient or colleague.</b> Treat it as a real conversation: listen, name the emotion, then solve the problem.</p></div>
+                <div><span class="ctype mt mt-explain">Explain it simply</span><p><b>Explain something technical to a non-expert.</b> Use an analogy, keep it in small chunks, and check they understood.</p></div>
+                <div><span class="ctype mt mt-health">Health in Australia</span><p><b>Current issues.</b> Rural health, Aboriginal and Torres Strait Islander health, Medicare, AI. Know the main factors, not statistics.</p></div>
+                <div><span class="ctype mt mt-personal">Personal</span><p><b>“Tell me about a time…”</b> Keep the story short and leave most of your time for what you learned.</p></div>
+                <div><span class="ctype mt mt-task">Teamwork &amp; tasks</span><p><b>Instructions, pictures, group problems.</b> They’re marked on how clearly you communicate, not on finishing the task.</p></div>
+              </div>
+            </div>
+
+            <div class="cbox">
+              <h3>Ethics: a structure that works</h3>
+              <ol class="msteps">
+                <li><b>Name the tension.</b> Who is affected, and which duties pull against each other?</li>
+                <li><b>Ask what you don’t know.</b> Say what you’d find out before acting.</li>
+                <li><b>Weigh the options.</b> Consider at least two, with pros and cons.</li>
+                <li><b>Decide and justify.</b> Commit to an answer, and keep safety at the centre.</li>
+                <li><b>Name the cost.</b> Who loses out, and how would you support them?</li>
+              </ol>
+              <p>Check your reasoning against the four principles: <b>autonomy, beneficence, non-maleficence, justice</b>. Ground it in Australian guidance: the Medical Board’s <i>Good Medical Practice</i> code, consent and capacity, confidentiality and its limits, and conscientious objection.</p>
+            </div>
+            <div class="cbox">
+              <h3>Role-play: the conversation</h3>
+              <ol class="msteps">
+                <li><b>Open.</b> Give your name and role, confirm who they are, and sit down.</li>
+                <li><b>Ask before telling.</b> Find out what they know and what worries them.</li>
+                <li><b>Respond to the emotion first.</b> “It sounds like this week has been awful.”</li>
+                <li><b>Plain language in chunks.</b> Give important news early, then pause.</li>
+                <li><b>Check understanding.</b> Ask them to say it back in their own words.</li>
+                <li><b>Close safely.</b> Agree next steps and when to come back.</li>
+              </ol>
+            </div>
+            <div class="cbox">
+              <h3>Personal questions</h3>
+              <ol class="msteps">
+                <li><b>Situation.</b> One or two sentences only.</li>
+                <li><b>What you did.</b> Say “I”, not “we”.</li>
+                <li><b>Result.</b> What happened, honestly.</li>
+                <li><b>Reflection.</b> Spend most of your time here: what you learned, and how it applies to medicine.</li>
+              </ol>
+              <p>Prepare 8–10 stories you can adapt: conflict, failure, leadership, a mistake, helping someone vulnerable, a time you changed your mind.</p>
+            </div>
+            <div class="cbox">
+              <h3>Delivery</h3>
+              <ul class="cfacts">
+                <li><b>Signpost</b> “There are three things I’d consider…”</li>
+                <li><b>Say why</b> after every “what” — the reasoning is what scores</li>
+                <li><b>Land somewhere</b> rather than hedging forever</li>
+                <li><b>Pause</b> instead of saying “um”; slow down at your key sentence</li>
+                <li><b>Ask</b> if a prompt is unclear — that’s allowed</li>
+              </ul>
+            </div>
+
+            <div class="cbox" style="grid-column:1/-1">
+              <h3>Australian health topics to know</h3>
+              <div class="mtopics">
+                <div><b>Rural &amp; remote health</b><span>Workforce shortages, distance, rural training pathways, telehealth.</span></div>
+                <div><b>Aboriginal &amp; Torres Strait Islander health</b><span>Closing the Gap, cultural safety, community-controlled health services.</span></div>
+                <div><b>Medicare &amp; access</b><span>Bulk billing, out-of-pocket costs, the pressure on GPs and emergency departments.</span></div>
+                <div><b>Ageing &amp; aged care</b><span>Dementia, chronic disease, quality of care, end-of-life choices.</span></div>
+                <div><b>Mental health</b><span>Youth mental health, access to services, and doctors’ own wellbeing.</span></div>
+                <div><b>Voluntary assisted dying</b><span>Autonomy versus protecting vulnerable people, and conscientious objection.</span></div>
+                <div><b>Vaccination &amp; misinformation</b><span>Hesitancy, trust, and how to talk with worried parents.</span></div>
+                <div><b>AI &amp; digital health</b><span>AI scribes, privacy, consent, and who is responsible when it’s wrong.</span></div>
+              </div>
+              <p>Follow the news through something you’ll actually keep up with, such as a podcast, ABC news or Four Corners. Interviewers want informed opinions, not statistics.</p>
+            </div>
+
+            <div class="cbox">
+              <h3>Common mistakes</h3>
+              <ul class="cfacts">
+                <li><b>What without why</b> — saying what you’d do without explaining your reasons</li>
+                <li><b>No structure</b> — four minutes without a clear beginning, middle and end</li>
+                <li><b>Defending every challenge</b> — changing your view with good reason shows insight</li>
+                <li><b>Rehearsed scripts</b> — they sound rehearsed and miss the actual question</li>
+                <li><b>Skipping part of the question</b> — each part carries marks</li>
+                <li><b>Talking about the patient, not to them</b> in role-plays</li>
+              </ul>
+            </div>
+            <div class="cbox">
+              <h3>How to prepare</h3>
+              <ul class="cfacts">
+                <li><b>Start early</b> — weeks or months ahead, not days</li>
+                <li><b>Practise out loud</b> with different people; their feedback varies</li>
+                <li><b>Record yourself</b> and watch it back once</li>
+                <li><b>Use strict timing</b> — run full circuits with the timer below</li>
+                <li><b>Build a story bank</b> and a view on each health topic</li>
+                <li><b>Sleep, eat, arrive early</b> — and treat each station as a fresh start</li>
+              </ul>
+            </div>
+
+            <div class="cbox" style="grid-column:1/-1">
+              <h3>Stations by university</h3>
+              <div class="mtable"><table>
+                <thead><tr><th>University</th><th class="n">Stations</th><th class="n">Minutes each</th></tr></thead>
+                <tbody>
+                  <tr><td>Australian National University <span>(plus a group task)</span></td><td class="n">6</td><td class="n">6</td></tr>
+                  <tr><td>Bond University</td><td class="n">4</td><td class="n">7</td></tr>
+                  <tr><td>Charles Sturt University</td><td class="n">6</td><td class="n">8</td></tr>
+                  <tr><td>Curtin University</td><td class="n">8</td><td class="n">8</td></tr>
+                  <tr><td>Deakin University</td><td class="n">6</td><td class="n">5</td></tr>
+                  <tr><td>Griffith University</td><td class="n">5</td><td class="n">7</td></tr>
+                  <tr><td>Macquarie University</td><td class="n">4</td><td class="n">8</td></tr>
+                  <tr><td>Monash University</td><td class="n">6</td><td class="n">10</td></tr>
+                  <tr><td>University of Melbourne <span>(online, recorded)</span></td><td class="n">8</td><td class="n">5–6</td></tr>
+                  <tr><td>University of Newcastle / New England</td><td class="n">7</td><td class="n">7</td></tr>
+                  <tr><td>University of Notre Dame</td><td class="n">7</td><td class="n">8</td></tr>
+                  <tr><td>University of Queensland</td><td class="n">8</td><td class="n">9</td></tr>
+                  <tr><td>University of Sydney</td><td class="n">5</td><td class="n">7</td></tr>
+                  <tr><td>University of Western Australia</td><td class="n">8</td><td class="n">7</td></tr>
+                  <tr><td>Western Sydney University</td><td class="n">10</td><td class="n">8</td></tr>
+                </tbody>
+              </table></div>
+              <p>Based on published guides from recent years. Formats change between intakes, so check each school’s current interview information before your interview.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subview hidden" data-view="practice">
+          <h2 class="sectitle"><span>Practice</span><span class="cnt" id="mmiCnt"></span></h2>
+          <div id="mmiMount"></div>
+        </div>
+      </section>
+
       <section id="pageResources" class="hidden">
         <button class="crumb" data-go="home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Back to Home</button>
         <div class="card soon"><span class="ic ic-blue"><svg viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg></span><h2>Resources</h2><p>All passages are original or public-domain.</p></div>
@@ -1524,7 +1718,7 @@ function renderProgress(){
 }
 
 /* ---------------- navigation ---------------- */
-const PAGES={home:'pageHome',s1:'pageS1',s2:'pageS2',s3:'pageS3',casper:'pageCasper',resources:'pageResources',progress:'pageProgress',admin:'pageAdmin'};
+const PAGES={home:'pageHome',s1:'pageS1',s2:'pageS2',s3:'pageS3',casper:'pageCasper',resources:'pageResources',progress:'pageProgress',admin:'pageAdmin',mmi:'pageMMI'};
 function setSub(sec,view){const pg=$(PAGES[sec]);if(!pg)return;pg.querySelectorAll('.subview').forEach(v=>v.classList.toggle('hidden',v.dataset.view!==view));const sub=$(sec+'sub');if(sub)sub.querySelectorAll('[data-sub]').forEach(b=>b.classList.toggle('on',b.dataset.sub===view));try{window.scrollTo(0,0);$('home').querySelector('.main').scrollTo(0,0);}catch(e){}}
 function showPage(p){
   if(!PAGES[p]) p='home';
@@ -1534,11 +1728,12 @@ function showPage(p){
   if(p==='s1') renderSection1();
   if(p==='s2') renderSection2();
   if(p==='s3') renderS3Practice();
-  if(p==='casper') renderCasper();   if(p==='admin') renderAdmin();
+  if(p==='casper') renderCasper();   if(p==='admin') renderAdmin();   if(p==='mmi') renderMMI();
   if(p==='progress') renderProgress();
   document.querySelectorAll('.subnav button').forEach(b=>b.classList.remove('on')); if(p==='s1'){const b=document.querySelector('#s1sub [data-sub]'); if(b) b.classList.add('on');}
   if(p==='s2'||p==='s3') setSub(p,'resources');
   if(p==='casper') setSub('casper','guide');
+  if(p==='mmi') setSub('mmi','guide');
   closeNav();
   try{$('home').querySelector('.main').scrollTo(0,0);window.scrollTo(0,0);}catch(e){}
 }
@@ -1729,6 +1924,95 @@ function stopRec(timeUp){
     const vp=e.target.closest('[data-vplay]'); if(vp){const u=(vClips[cCur.id]||[])[+vp.dataset.vplay];const v=$('recVid');if(u&&v){v.srcObject=null;v.src=u;v.muted=false;v.controls=true;v.play().catch(()=>{});v.scrollIntoView({block:'nearest',behavior:'smooth'});}return;}
     if(e.target.closest('#aiKeySave')){const v=$('aiKeyInput').value.trim();if(v&&v.indexOf('•')<0){try{localStorage.setItem('casper-aikey',v)}catch(e){}$('aiKeyInput').value='••••••••';}updateAiStat();return;}
     if(e.target.closest('#aiKeyClear')){try{localStorage.removeItem('casper-aikey')}catch(e){}$('aiKeyInput').value='';updateAiStat();return;}
+  });
+})();
+
+const MMI_TYPES={"motivation": "Motivation", "ethics": "Ethics", "roleplay": "Role-play", "explain": "Explain it simply", "health": "Health in Australia", "personal": "Personal", "task": "Teamwork & tasks"};
+const MMI=[{"id": "m-why", "type": "motivation", "title": "Why medicine, and why not something else?", "brief": "This station explores your motivation to study medicine. There is no scenario. The interviewer will ask you a series of questions.", "qs": ["Why do you want to become a doctor?", "Many of the things you’ve described could be achieved as a nurse, paramedic or physiotherapist. Why medicine specifically?", "What do you think will be the hardest part of being a doctor for you personally?", "What have you done to find out what a career in medicine is really like?"], "covers": ["A specific, personal reason (an experience, not a cliché)", "Shows understanding of what doctors actually do day to day", "Distinguishes medicine from other health roles respectfully, without putting them down", "Honest about a real challenge (e.g. long training, uncertainty, emotional load) and how you’d cope", "Evidence of exploring the career: shadowing, volunteering, talking to doctors, health work", "Links back to the kind of doctor you want to be"], "model": "Open with one concrete experience that sparked your interest, then show what you have done since to test it — for example, volunteering, health work or talking with doctors about their days. Explain what draws you to medicine specifically: the responsibility for diagnosis and overall care, the scientific problem-solving, and the continuity of relationships with patients. Speak about other health professions with respect — they are your future teammates — and explain why the doctor’s role suits you rather than why it is ‘better’. Finish with an honest challenge, like managing uncertainty or long training years, and what you already do to look after yourself."}, {"id": "m-whyschool", "type": "motivation", "title": "Why this medical program?", "brief": "The interviewer is interested in why you have applied to this particular medical program and what you would bring to it.", "qs": ["Why have you chosen to apply to this medical program?", "This program has a strong focus on rural and regional health. What does that mean to you?", "What would you contribute to your cohort outside of your academic work?", "If you are not offered a place this year, what will you do?"], "covers": ["Specific features of the program (curriculum, placements, rural focus, community) — not just rankings", "Connects those features to your own experiences and goals", "Understands rural/regional health challenges (workforce shortage, distance, access)", "Offers a genuine contribution (skills, perspective, community involvement)", "Resilient, constructive plan B that shows commitment without desperation"], "model": "Name two or three concrete features of the program and connect each to something about you — for example, a rural placement program and the fact that you grew up somewhere with long waits for a GP. Show you understand that rural health is about workforce shortages, distance, and higher rates of chronic disease, not just ‘working in the country’. For your contribution, choose something real: peer mentoring, a language, a sport, a community you belong to. If not offered a place, describe a constructive plan — seeking feedback, strengthening weaker areas, gaining more health experience — which shows commitment and resilience."}, {"id": "m-confidential", "type": "ethics", "title": "A friend’s secret about their driving", "brief": "You are a second-year medical student. Your close friend Jordan has epilepsy and recently told you they had a seizure two weeks ago. Jordan drives to university every day and asks you not to tell anyone, because they’ll lose their licence and their part-time job.", "qs": ["What are the issues in this situation?", "What would you do?", "Jordan says that if you tell anyone, the friendship is over. Does that change anything?", "Is there ever a situation in which you would break a confidence? How do you decide?"], "covers": ["Identifies the competing issues: Jordan’s safety, public safety, trust/friendship, Jordan’s livelihood", "Gathers information first (has Jordan seen their doctor? Are they still driving?)", "Talks to Jordan privately, with empathy for what losing the licence would mean", "Knows the rule: people with recent seizures shouldn’t drive; the treating doctor and driver-licensing authority have roles", "Encourages Jordan to stop driving and see their doctor; offers practical help (lifts, transport)", "Recognises when safety outweighs confidentiality and how to escalate appropriately", "Acknowledges the cost to the friendship and stays kind"], "model": "Name the tension: I owe Jordan loyalty and confidentiality, but a seizure behind the wheel could kill Jordan or someone else. I’d speak to Jordan privately, acknowledge how frightening losing independence and income would be, and check what they know — whether their doctor is aware and whether they’re still driving. I’d explain that the national fitness-to-drive standards say people shouldn’t drive for a period after a seizure, and encourage them to stop driving now and see their doctor, offering practical help like lifts. If Jordan keeps driving despite this, public safety outweighs our friendship; I’d tell Jordan first that I was going to raise it, and seek advice on the right person to speak to. I’d accept that this might cost the friendship, while hoping that being honest and supportive preserves it."}, {"id": "m-vad", "type": "ethics", "title": "A request you personally disagree with", "brief": "You are a GP. Voluntary assisted dying (VAD) is legal in your state. Mrs Lee, 78, has terminal cancer and asks you about VAD. You have a personal conscientious objection to VAD.", "qs": ["How would you respond to Mrs Lee?", "What are your professional obligations here?", "Should doctors be allowed to conscientiously object to legal treatments? Why or why not?", "Mrs Lee’s daughter calls you, upset, and asks you to talk her mother out of it. What do you do?"], "covers": ["Responds to Mrs Lee with compassion and explores why she is asking (pain, fear, burden?)", "Does not impose personal beliefs or obstruct access", "Knows a conscientious objector must still inform the patient and enable access to information/another practitioner", "Addresses symptom control and palliative care as part of good care, not as a way to dissuade", "Balances autonomy with protection of vulnerable patients", "Respects confidentiality with the daughter; supports her without discussing details without consent"], "model": "First, I’d treat this as an important conversation, not a request to deflect: I’d ask Mrs Lee what’s led her to ask — uncontrolled pain, fear of losing independence, feeling like a burden — because some of these I can address through better palliative care. I’d then be transparent that I don’t personally participate in VAD, but make clear that this is her decision and that I will make sure she can get information and see a doctor who does. Professional guidance allows conscientious objection, but not to the point of obstructing a patient’s access to lawful care or delaying it. I think objection should be allowed, because forcing doctors to act against deep beliefs harms them, but it must never shift the burden onto the patient. With the daughter, I can’t discuss her mother’s health without consent; I’d acknowledge her distress, suggest a family meeting if Mrs Lee agrees, and point her to support."}, {"id": "m-scarce", "type": "ethics", "title": "One bed, two patients", "brief": "You are the doctor in charge of a small rural hospital. There is one intensive care bed left and two patients who need it: a 30-year-old who was injured riding a motorbike without a helmet, and a 70-year-old with severe pneumonia. The nearest larger hospital is a three-hour transfer away.", "qs": ["How would you approach this decision?", "Should the fact that the younger patient wasn’t wearing a helmet affect the decision?", "Should age be a factor?", "How would you explain your decision to the family of the patient who does not get the bed?"], "covers": ["Clinical need and likely benefit as the main criteria, not social worth", "Gathers information: severity, prognosis, stability for transfer", "Seeks senior/peer advice and any retrieval service; looks for alternatives (transfer, stabilising elsewhere)", "Rejects blame (the helmet) as a basis for treatment decisions", "Treats age only as it relates to clinical benefit, not as a value judgement", "Communicates the decision honestly and compassionately; ensures the other patient still receives the best possible care", "Recognises the moral weight and the importance of documentation and debriefing"], "model": "I’d base the decision on clinical need and who is most likely to benefit from intensive care, not on who ‘deserves’ it. I’d urgently gather information — each patient’s severity and stability — and involve senior colleagues and the retrieval service, because the real question may be who can safely be transferred. Not wearing a helmet shouldn’t count against the younger patient: we treat smokers, drinkers and athletes without judging how they got sick. Age matters only insofar as it affects the likely benefit of treatment, not because an older life is worth less. For the family whose relative is transferred or managed elsewhere, I’d explain honestly and with compassion how the decision was made, make clear their relative is still receiving active care, and give them a way to ask questions. I’d document the reasoning and debrief with the team."}, {"id": "m-badnews", "type": "roleplay", "title": "A delayed result", "brief": "This is a role-play station. The interviewer will play Alex, a 45-year-old office worker. You are a junior hospital doctor. Alex’s biopsy results were due last week, but they were mislaid by the clinic and Alex has heard nothing. Alex has come to the clinic today, visibly angry. The results are now available and are normal.", "qs": ["Begin the conversation with Alex.", "(Alex:) “Do you have any idea what this week has been like for me?”", "(Alex:) “I want to make a formal complaint. Who do I talk to?”", "After the role-play: How do you think that went? What would you do differently?"], "covers": ["Introduces self, confirms identity, sits down, open body language", "Lets Alex speak without interrupting; acknowledges anger and anxiety", "Apologises sincerely for the delay (open disclosure) without blaming colleagues", "Gives the important news (normal result) early and clearly — doesn’t make Alex wait longer", "Explains what the result means in plain language and checks understanding", "Supports the right to complain and explains how; offers to escalate", "Reflects honestly afterwards"], "model": "Introduce yourself, confirm you’re speaking with Alex, and sit down. Let Alex express their frustration, then acknowledge it: ‘You’ve had a really stressful week waiting, and I’m sorry.’ Because the news is good, don’t delay it — ‘The first thing I want you to know is that your biopsy result is normal; there’s no sign of cancer.’ Pause and let that land. Apologise sincerely for the delay without blaming anyone, and explain what you’ll do to find out how it happened. When Alex asks about a complaint, support it — patients have a right to complain, and it helps fix systems — and explain how to contact the patient liaison service, offering to help. Afterwards, reflect honestly on what went well and one specific thing you’d change.", "actor": "Alex starts angry and talks over the doctor for the first 30 seconds. Alex softens if the doctor listens, apologises without excuses and gives the result early. Alex stays angry if the doctor becomes defensive or blames ‘the system’."}, {"id": "m-vaccine", "type": "roleplay", "title": "A hesitant parent", "brief": "This is a role-play station. The interviewer will play Sam, the parent of a 12-month-old. You are a nurse practitioner at a community health clinic. Sam has brought their child in for scheduled vaccinations but now says they’re not sure about going ahead after reading posts online.", "qs": ["Begin the conversation with Sam.", "(Sam:) “I just read that vaccines can cause autism. Why would I take that risk?”", "(Sam:) “I think I need more time to think about it.”", "After the role-play: How did you balance respecting Sam’s choice with your concern for the child?"], "covers": ["Opens warmly and asks what Sam has read and what worries them most", "Acknowledges Sam wants the best for their child — doesn’t ridicule the concern", "Corrects the misinformation clearly and simply (large studies show no link)", "Explains the benefits and real (rare) side effects honestly", "Uses plain language and checks understanding", "Respects Sam’s autonomy; offers reliable resources and a follow-up appointment", "Leaves the door open rather than ending the relationship"], "model": "Start by asking what Sam has read and what worries them most — understanding their concern matters more than launching into facts. Acknowledge that wanting to protect their child is exactly what a good parent does. Address the autism claim clearly: very large studies involving millions of children have found no link, and the original paper was withdrawn. Be honest that vaccines can have side effects, mostly mild like soreness or fever, and that serious reactions are very rare, compared with the real risks of the diseases. If Sam wants more time, respect that, offer trusted resources, and book a follow-up soon, explaining the risk of delaying. Keeping Sam’s trust is what makes vaccination more likely later.", "actor": "Sam is polite but anxious. Sam relaxes if asked about their concerns before being given facts, and becomes defensive if lectured or told they are wrong."}, {"id": "m-explain-asthma", "type": "explain", "title": "Explaining asthma to a child", "brief": "In this station you will explain a health concept to someone without medical knowledge. The interviewer will play Mia, a 9-year-old who has just been diagnosed with asthma and has been given a reliever puffer.", "qs": ["Explain to Mia what asthma is and why she needs her puffer.", "(Mia:) “Does that mean I can’t play netball any more?”", "(Mia:) “What should I do if I feel tight and wheezy at school?”", "After the role-play: How did you adapt your explanation for a child?"], "covers": ["Pitches language to a 9-year-old; uses an analogy (e.g. airways like straws that get narrow and sticky)", "Short chunks, checks understanding by asking her to explain it back", "Reassures: most children with asthma play sport normally", "Clear, simple action plan for an attack (stop, sit up, use puffer, tell an adult)", "Involves her parents/teacher and an asthma action plan", "Warm, encouraging tone; invites questions"], "model": "Use an image she can picture: ‘The tubes that carry air into your lungs are like straws. With asthma, sometimes they get squeezed and a bit sticky inside, so it’s harder to breathe — that’s the tight, wheezy feeling. Your blue puffer helps open the straws back up.’ Ask her to explain it back to you. Reassure her that lots of top athletes have asthma, and with her puffer and plan she can keep playing netball. Give a simple plan: stop, sit up, use the puffer like she was shown, and tell a teacher straight away. Mention that her parents and school will have a written plan too. Finish by asking what questions she has."}, {"id": "m-explain-antibiotics", "type": "explain", "title": "Why no antibiotics?", "brief": "In this station you will explain a health concept to someone without medical knowledge. The interviewer will play Chris, who has had a cold for four days and has come to the clinic asking for antibiotics.", "qs": ["Explain to Chris why antibiotics won’t help.", "(Chris:) “Last time I had antibiotics, I got better in two days.”", "(Chris:) “So what am I meant to do? I have to work.”", "After the role-play: Why does this matter beyond Chris?"], "covers": ["Acknowledges how rotten Chris feels and the pressure of work", "Explains virus vs bacteria simply (analogy, no jargon)", "Explains why antibiotics won’t help and can harm (side effects, resistance)", "Addresses the ‘it worked last time’ belief gently (colds get better on their own)", "Gives practical self-care and clear ‘come back if’ safety-netting", "Offers a medical certificate if appropriate", "Links to antimicrobial resistance as a public-health issue"], "model": "Start with empathy — four days of a cold while working is miserable. Then: ‘Colds are caused by viruses. Antibiotics only kill bacteria — a different kind of germ — so they can’t touch a virus. It’s like using weed-killer on a pest insect.’ Explain that antibiotics can cause side effects like diarrhoea, and that overusing them helps bacteria become resistant, so they might not work when Chris really needs them. Last time, Chris probably got better because colds clear up on their own in about a week. Offer practical help — rest, fluids, pain relief, a medical certificate — and clear safety-netting: come back if you have trouble breathing, a high fever, or you’re not improving after ten days."}, {"id": "m-rural", "type": "health", "title": "Doctors for rural Australia", "brief": "This station is about health issues in Australia. Read the following: “People living in rural and remote Australia have shorter life expectancy and higher rates of chronic disease than people in major cities, and many towns struggle to attract and keep doctors.”", "qs": ["Why do you think people in rural and remote areas have worse health outcomes?", "Why is it hard to attract doctors to rural towns?", "What could be done to improve this?", "Would you consider working rurally? Why or why not?"], "covers": ["Multiple causes: access/distance, workforce shortage, socioeconomic factors, occupational risks, higher proportion of Aboriginal and Torres Strait Islander people facing systemic disadvantage", "Workforce reasons: isolation, workload, professional development, family/partner work, schooling", "Realistic solutions: rural training pathways, selecting rural-background students, incentives, telehealth, nurse practitioners, Aboriginal community-controlled health services", "Acknowledges limits of any single solution", "Honest personal answer with reasons"], "model": "Rural health outcomes reflect several overlapping factors: distance and fewer services, so problems are diagnosed later; workforce shortages; higher rates of smoking and risky work like farming and mining; lower average incomes; and the ongoing effects of colonisation and disadvantage for Aboriginal and Torres Strait Islander communities. Doctors can be deterred by isolation, heavy on-call workloads, fewer training opportunities, and concerns about partners’ jobs and children’s schooling. Evidence suggests that training doctors in rural areas and selecting students from rural backgrounds helps them stay; incentives, telehealth, team-based care with nurse practitioners and paramedics, and community-controlled health services also help. No single fix is enough. Then answer personally and honestly about whether you’d work rurally and why."}, {"id": "m-ai", "type": "health", "title": "AI in the consulting room", "brief": "This station is about current issues in healthcare. Read the following: “A growing number of GPs use AI ‘scribe’ software that listens to the consultation and writes the clinical notes automatically.”", "qs": ["What are the potential benefits of this technology?", "What concerns might patients or doctors have?", "What should a doctor do before using an AI scribe with a patient?", "More broadly, what role do you think AI should play in medicine?"], "covers": ["Benefits: less admin, more eye contact and time with patients, reduced burnout", "Concerns: privacy and data security, consent, errors/‘hallucinations’ in notes, over-reliance, bias", "Obtaining informed consent and letting patients decline", "Doctor remains responsible for checking and signing the notes", "Balanced view of AI as a tool supporting, not replacing, clinical judgement and the relationship"], "model": "AI scribes could give doctors back time — less typing means more eye contact and attention for the patient, and less after-hours paperwork, which may reduce burnout. But patients may worry about who hears and stores their private conversation, and the software can make errors, including inventing details. Before using it, a doctor should explain what it does and where the data goes, ask for consent, and make it easy to say no. The doctor remains responsible for checking the notes before they’re saved. More broadly, I see AI as a useful tool for reducing admin and supporting decisions, but clinical judgement and the human relationship should stay with the doctor, and tools should be tested for accuracy and bias in the populations they’re used on."}, {"id": "m-closethegap", "type": "health", "title": "Cultural safety", "brief": "This station is about Aboriginal and Torres Strait Islander health. Read the following: “Aboriginal and Torres Strait Islander people have a lower life expectancy than non-Indigenous Australians. Health services are increasingly expected to provide culturally safe care.”", "qs": ["What do you understand by ‘culturally safe care’?", "Why do you think the gap in health outcomes exists?", "What can an individual doctor do to provide culturally safe care?", "What would you do if you saw a colleague make a dismissive comment about an Aboriginal patient?"], "covers": ["Cultural safety is defined by the patient’s experience, not the provider’s intentions; involves reflecting on one’s own biases", "Gap explained by social determinants and the ongoing impacts of colonisation and racism — not individual blame", "Practical actions: listening, asking about preferences, involving family/community, Aboriginal health workers/liaison officers, community-controlled services", "Humility: admits own limits and commitment to learning", "Appropriate response to a colleague: address it, support the patient, escalate if needed"], "model": "Culturally safe care means care that the patient experiences as respectful and free from racism — it’s judged by the patient, not by the clinician’s good intentions — and it requires us to reflect on our own assumptions. The gap in outcomes reflects social determinants like income, housing and education, and the ongoing effects of colonisation, dispossession and racism, including within health care itself. As an individual doctor I can listen, ask about preferences rather than assume, involve family and Aboriginal health workers or liaison officers where the patient wants this, and work with community-controlled health services. If a colleague made a dismissive comment, I’d make sure the patient was safe and respected, speak to the colleague privately about it, and escalate if it was part of a pattern. I’d be honest that I’m still learning."}, {"id": "m-failure", "type": "personal", "title": "A time you failed", "brief": "This station explores your personal experiences. The interviewer will ask you to reflect on a time things did not go to plan.", "qs": ["Tell me about a time you failed at something that mattered to you.", "How did you feel at the time, and how did you respond?", "What did you learn about yourself?", "How might that lesson help you as a medical student or doctor?"], "covers": ["A genuine failure with real stakes (not a disguised success)", "Owns responsibility without excessive self-blame or blaming others", "Honest about emotions", "Concrete actions taken afterwards", "Specific insight about self", "Credible link to medicine (e.g. handling mistakes, seeking help, resilience)"], "model": "Choose a real failure that mattered — for example, failing a subject or not getting a role you worked hard for — and keep the story short so you have time for reflection. Be honest about how it felt: disappointed, embarrassed. Explain what you did next: seeking feedback, changing how you studied, asking for help. Name one specific insight about yourself, such as a tendency to avoid asking for help until it’s too late. Then connect it to medicine: doctors make mistakes and face setbacks, and the ability to acknowledge them, learn, and seek support early is part of being safe and sustainable in the job."}, {"id": "m-teamconflict", "type": "personal", "title": "Conflict in a team", "brief": "This station explores how you work with others. The interviewer will ask about your experience in teams.", "qs": ["Tell me about a time you had a disagreement with someone in a team.", "What was your role in the conflict?", "Looking back, would you handle it differently?", "Medicine relies on teams with clear hierarchies. How would you raise a concern with a senior doctor?"], "covers": ["A specific example with real disagreement", "Shows listening and seeking to understand the other view", "Takes some responsibility for own part", "Describes a constructive resolution and outcome", "Reflective insight, specific about what they’d change", "Respectful but assertive approach to raising concerns with seniors, especially about patient safety (e.g. using clear, factual language and escalating if needed)"], "model": "Pick a real disagreement — about direction or workload — and briefly set it up. Show how you tried to understand the other person’s view, and own your part (for example, getting defensive or letting things build). Describe how it was resolved and what happened. Then reflect specifically: what you’d do differently, like raising it earlier. For the hierarchy question, explain that you’d raise a concern respectfully but clearly, with facts — ‘I’m worried about Mrs X because her blood pressure has dropped; could we review her?’ — and if you were still concerned about patient safety, you’d escalate to another senior. Patient safety takes priority over hierarchy."}, {"id": "m-instruct", "type": "task", "title": "Instructions without pointing", "brief": "This is a practical task station. The interviewer has a set of coloured blocks and cannot see the picture you have been given, which shows the blocks arranged in a pattern. Using words only, you must guide the interviewer to build the pattern. You may not show the picture or touch the blocks.", "qs": ["Begin giving instructions. (Practise with a friend using any small objects and a drawing.)", "(Interviewer, mid-task:) “Sorry, I’m lost — which one is the ‘top’ block?”", "Time is up. How do you think that went?", "How might this task relate to the work of a doctor?"], "covers": ["Gives an overview before details (‘we’re building a tower of four blocks’)", "Establishes shared reference points (left/right from the builder’s view)", "Breaks instructions into small steps and checks after each", "Stays calm and patient when the builder is confused; rephrases rather than repeats louder", "Honest self-assessment", "Links to explaining things to patients, handover and teamwork"], "model": "Start with the big picture — ‘You’re going to build a small house shape with five blocks’ — then agree on reference points, like ‘left’ meaning your left. Give one step at a time and check before moving on: ‘Have you placed the red block flat in front of you?’ If the builder gets lost, stay calm, go back to the last point you both agreed on, and use different words rather than repeating louder. Afterwards, reflect honestly on what worked. In medicine this mirrors explaining a treatment to a patient, giving a clear handover to a colleague, or guiding someone through CPR over the phone — clear, checked communication keeps people safe."}, {"id": "m-picture", "type": "task", "title": "Describe and discuss an image", "brief": "In this station you will be shown an image and asked to describe and discuss it. The image (imagine it, or use any photo of a crowded hospital emergency department waiting room) shows a full waiting room: an elderly man on a trolley in the corridor, a mother holding a crying toddler, and a man in work clothes holding a bandaged hand, looking at his watch.", "qs": ["Describe what you see in this image.", "What do you think the people in this image might be feeling?", "What issues in the health system does this image raise?", "If you were working in this department, what could you do to improve the experience of the people waiting?"], "covers": ["Systematic description (overall scene, then people, then details) without jumping to conclusions", "Empathy for each person’s likely experience (pain, fear, frustration, worry about work)", "System issues: ED overcrowding, ‘access block’, ageing population, difficulty seeing a GP, staff pressure", "Practical, small-scale improvements (communication about wait times, comfort, triage updates, checking on people)", "Acknowledges what cannot be known from an image"], "model": "Describe systematically: the overall scene first, then each person, then details — and avoid assuming things you can’t know. Consider how each person might feel: the elderly man may be in pain or confused and lacking privacy; the mother is likely worried and exhausted; the worker may be in pain and anxious about lost pay. The image raises issues like emergency department overcrowding, patients waiting for inpatient beds, an ageing population, and how hard it can be to see a GP after hours. As a staff member, I couldn’t fix the system alone, but I could keep people informed about wait times, check on them regularly, offer comfort like water or a blanket where appropriate, and flag anyone who seems to be getting worse."}];
+/* ============ MMI practice ============ */
+const MMI_TIME={person:{read:120,ans:420},online:{read:60,prep:15,ans:60}};
+let mSt=null, mCirc=null, mCi=0, mPhase='', mLeft=0, mTH=null, mQ=0, mFilter='all';
+function mState(){return S.mmi||(S.mmi={});}
+function mMode(){return S.mmiMode==='online'?'online':'person';}
+function mTag(t){return `<span class="ctype mt mt-${t}">${esc(MMI_TYPES[t])}</span>`;}
+function mStop(){clearInterval(mTH);mTH=null;}
+function mStatusPill(id){const r=mState()[id];return r?`<span class="stp done">Self-check ${r.hit}/${r.of}</span>`:'<span class="stp none">Not Started</span>';}
+function renderMMI(){
+  const m=$('mmiMount'); if(!m) return;
+  const done=MMI.filter(x=>mState()[x.id]).length, pc=Math.round(done/MMI.length*100);
+  const l=$('mmilab'); if(l) l.textContent=`${done} of ${MMI.length} stations practised`; const pe=$('mmipct'); if(pe) pe.textContent=pc+'%'; setBar('mmibar',pc);
+  const st=$('mmiStat'); if(st) st.textContent=`${MMI.length} stations · ${Object.keys(MMI_TYPES).length} station types · timed like the real thing`;
+  const cn=$('mmiCnt'); if(cn) cn.textContent=MMI.length+' stations';
+  if(mSt){ renderStation(); return; }
+  const md=mMode(), T=MMI_TIME[md];
+  const modeNote=md==='person'?`${cfmt(T.read)} to read the brief, then a ${T.ans/60}-minute conversation. Interviewer questions appear one at a time.`:`${cfmt(T.read)} to read, then each question gets ${T.prep} s to think and ${T.ans/60} min to answer. It moves on automatically and there are no redos.`;
+  const list=MMI.filter(x=>mFilter==='all'||x.type===mFilter);
+  const chips=['all',...Object.keys(MMI_TYPES)].map(k=>`<button class="fpill${mFilter===k?' on':''}" data-mfilter="${k}">${k==='all'?'All':esc(MMI_TYPES[k])}</button>`).join('');
+  m.innerHTML=`<div class="mmode"><div class="seg" role="group" aria-label="Interview format"><button data-mmode="person"${md==='person'?' class="on"':''}>In person</button><button data-mmode="online"${md==='online'?' class="on"':''}>Online, recorded</button></div><span class="cst">${modeNote}</span></div>`+
+    `<button class="caserow mcirc" id="mCircuit"><span class="ctype mt mt-motivation">Mock</span><span class="cttl">Run a mock circuit<br><span class="cst">6 stations of different types, back to back, with no pause between them</span></span>${CHEV}</button>`+
+    `<div class="mfilters">${chips}</div>`+
+    `<div class="caselist">${list.map(x=>`<button class="caserow" data-mst="${x.id}">${mTag(x.type)}<span class="cttl">${esc(x.title)}<br><span class="cst">${x.qs.length} interviewer questions</span></span>${mStatusPill(x.id)}${CHEV}</button>`).join('')}</div>`+
+    `<p class="mtip">Practise out loud. Ask a friend to read the interviewer questions, or record yourself on your phone and watch it back once.</p>`;
+}
+function mOpen(id){mStop();mSt=MMI.find(x=>x.id===id);mQ=0;renderStation();mBegin('read',MMI_TIME[mMode()].read);try{$('home').querySelector('.main').scrollTo(0,0);window.scrollTo(0,0);}catch(_){}}
+function renderStation(){
+  const m=$('mmiMount'), x=mSt, md=mMode();
+  const prog=mCirc?`<span class="cst" style="margin-left:auto">Mock circuit · Station ${mCi+1} of ${mCirc.length}</span>`:'';
+  m.innerHTML=`<div style="margin:8px 0 12px;display:flex;align-items:center;gap:10px"><button class="fpill" id="mBack">← All stations</button>${prog}</div>`+
+    `<div class="caserow on mmhead" style="cursor:default">${mTag(x.type)}<span class="cttl">${esc(x.title)}</span><span class="cst" style="margin-left:auto">${md==='person'?'In person':'Online, recorded'}</span></div>`+
+    `<div class="scenario"><span class="slbl">Station brief</span>${esc(x.brief)}</div>`+
+    `<div class="cbar mbar"><span class="ctimer" id="mTimer"></span><span class="mphase" id="mPhaseLbl"></span><span class="sp" style="flex:1"></span><button class="btnk sm" id="mGo"></button></div>`+
+    `<div id="mQs"></div><textarea class="cta mnotes" id="mNotes" spellcheck="false" placeholder="Jot down key points while you read (optional) — the interviewer won’t see these."></textarea><div id="mReview"></div>`;
+  const n=$('mNotes'); const r=mState()[x.id]; if(n){n.value=(S.mmiNotes||{})[x.id]||'';n.addEventListener('input',()=>{(S.mmiNotes||(S.mmiNotes={}))[x.id]=n.value;clearTimeout(window._msv);window._msv=setTimeout(save,700);});}
+  mPaint();
+}
+function mBegin(phase,secs){mPhase=phase;mLeft=secs;mStop();mPaint();if(phase==='review')return;mTH=setInterval(mTick,1000);}
+function mTick(){
+  const pg=$('pageMMI'); if(!pg||pg.classList.contains('hidden')||!mSt){mStop();return;}
+  mLeft--; if(mLeft<=0){mLeft=0;mNext(true);return;} mPaint();
+}
+function mNext(timeUp){
+  const md=mMode(), T=MMI_TIME[md], n=mSt.qs.length;
+  if(mPhase==='read'){ if(md==='person'){mQ=0;mBegin('ans',T.ans);} else {mQ=0;mBegin('oprep',T.prep);} return; }
+  if(mPhase==='ans'){ if(timeUp===true||mQ>=n-1){mBegin('review',0);} else {mQ++;mPaint();} return; }
+  if(mPhase==='oprep'){ mBegin('oans',T.ans); return; }
+  if(mPhase==='oans'){ if(mQ<n-1){mQ++;mBegin('oprep',T.prep);} else mBegin('review',0); return; }
+}
+function mPaint(){
+  if(!mSt) return; const x=mSt, n=x.qs.length, t=$('mTimer'), lb=$('mPhaseLbl'), go=$('mGo'), qs=$('mQs'); if(!t) return;
+  t.textContent=mPhase==='review'?'':cfmt(mLeft);
+  t.classList.toggle('low',mPhase!=='review'&&mLeft<=(mPhase==='ans'?60:mPhase==='oprep'?5:15)&&mLeft>0);
+  const L={read:'Reading time — the station starts when the timer ends',ans:'Station in progress',oprep:`Question ${mQ+1} of ${n} — think about your answer`,oans:`Question ${mQ+1} of ${n} — answer now (imagine the camera is recording)`,review:'Station finished'};
+  lb.textContent=L[mPhase]||'';
+  go.hidden=mPhase==='review';
+  go.textContent=mPhase==='read'?'Start the station now':mPhase==='ans'?(mQ<n-1?'Next interviewer question':'End the station'):mPhase==='oprep'?'Start answering now':'Finish this answer';
+  let h='';
+  if(mPhase==='ans'){ for(let i=0;i<=mQ;i++) h+=`<div class="qblock mq${i===mQ?' now':''}"><div class="ql"><span>${i===0?'Interviewer':'Follow-up'}</span> ${esc(x.qs[i])}</div></div>`; }
+  else if(mPhase==='oprep'||mPhase==='oans'){ h=`<div class="qblock mq now"><div class="ql"><span>Q${mQ+1}.</span> ${esc(x.qs[mQ])}</div></div>`; }
+  else if(mPhase==='review'){ h=x.qs.map((q,i)=>`<div class="qblock mq"><div class="ql"><span>Q${i+1}.</span> ${esc(q)}</div></div>`).join(''); }
+  qs.innerHTML=h;
+  const rv=$('mReview'); if(!rv) return;
+  if(mPhase!=='review'){rv.innerHTML='';return;}
+  const prev=mState()[x.id]; const ticks=(prev&&prev.ticks)||[];
+  rv.innerHTML=`<div class="cbox mself"><h3>Self-check</h3><p>Tick each point your answer covered. Be strict: only tick it if you said it out loud.</p>${x.covers.map((c,i)=>`<label class="mchk"><input type="checkbox" data-mcov="${i}"${ticks.includes(i)?' checked':''}><span>${esc(c)}</span></label>`).join('')}</div>`+
+    `<div class="modelans"><span class="ml">How a strong answer could sound</span><p>${esc(x.model)}</p></div>`+
+    (x.actor?`<div class="modelans"><span class="ml">What the actor was told</span><p>${esc(x.actor)}</p></div>`:'')+
+    `<div class="cbar"><button class="btnk sm" id="mSave">Save self-check</button><button class="btnk ghost sm" id="mAgain">Try this station again</button><span class="sp" style="flex:1"></span>${mCirc?`<button class="btnk sm" id="mNextSt">${mCi<mCirc.length-1?'Next station →':'Finish circuit'}</button>`:''}</div><p class="aistat" id="mSaved"></p>`;
+}
+function mSaveSelf(){const ticks=[...document.querySelectorAll('[data-mcov]')].filter(c=>c.checked).map(c=>+c.dataset.mcov);mState()[mSt.id]={hit:ticks.length,of:mSt.covers.length,ticks,t:Date.now(),mode:mMode()};save();const s=$('mSaved');if(s)s.textContent=`Saved: ${ticks.length} of ${mSt.covers.length} points covered.`;const l=$('mmilab');if(l){const done=MMI.filter(x=>mState()[x.id]).length;l.textContent=`${done} of ${MMI.length} stations practised`;$('mmipct').textContent=Math.round(done/MMI.length*100)+'%';setBar('mmibar',Math.round(done/MMI.length*100));}}
+function mCircuitStart(){const types=Object.keys(MMI_TYPES);const pick=[];const shuffled=MMI.slice().sort(()=>Math.random()-.5);types.sort(()=>Math.random()-.5).forEach(t=>{const s=shuffled.find(x=>x.type===t&&!pick.includes(x.id));if(s&&pick.length<6)pick.push(s.id);});mCirc=pick;mCi=0;mOpen(mCirc[0]);}
+(function(){const ms=$('mmisub');if(ms)ms.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;showPage('mmi');setSub('mmi',b.dataset.sub);});
+  const m=$('mmiMount'); if(!m) return;
+  m.addEventListener('click',e=>{
+    const md=e.target.closest('[data-mmode]'); if(md){S.mmiMode=md.dataset.mmode;save();renderMMI();return;}
+    const f=e.target.closest('[data-mfilter]'); if(f){mFilter=f.dataset.mfilter;renderMMI();return;}
+    if(e.target.closest('#mCircuit')){mCircuitStart();return;}
+    const r=e.target.closest('[data-mst]'); if(r){mCirc=null;mOpen(r.dataset.mst);return;}
+    if(e.target.closest('#mBack')){mStop();mSt=null;mCirc=null;renderMMI();return;}
+    if(e.target.closest('#mGo')){mNext(false);return;}
+    if(e.target.closest('#mSave')){mSaveSelf();return;}
+    if(e.target.closest('#mAgain')){mOpen(mSt.id);return;}
+    if(e.target.closest('#mNextSt')){if(!mState()[mSt.id])mSaveSelf();if(mCi<mCirc.length-1){mCi++;mOpen(mCirc[mCi]);}else{mStop();mSt=null;mCirc=null;renderMMI();}return;}
   });
 })();
 
