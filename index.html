@@ -1223,7 +1223,7 @@ input,textarea{caret-color:var(--pri)}
                 <li><b>65–85 min</b> total</li>
                 <li><b>11 scenarios</b> — 4 video-response, 7 typed-response</li>
                 <li><b>2 questions</b> per scenario, <b>scored individually</b></li>
-                <li><b>1 min</b> per video answer — each question is timed on its own</li>
+                <li><b>Video:</b> 30 s to reflect on the scene, then each question gets 10 s to read and <b>1 min</b> to record — recording starts by itself, no redos</li>
                 <li><b>3.5 min</b> per typed scenario</li>
                 <li><b>Skipping a question is costly</b> — each one has its own mark</li>
               </ul>
@@ -1749,7 +1749,7 @@ let cCur=null, cTimer=null, cLeft=210, cRunning=false, cSet=null, cIdx=0; let cA
 let mediaStream=null, mediaRec=null, recChunks=[], recognizer=null;
 function ckey(){return pkey()+'::casper'}
 function cfmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
-function cpaint(){const t=$('cTimerEl');if(!t)return;t.textContent=cfmt(cLeft);t.classList.toggle('low',cLeft<=(cCur&&cCur.type==='video'?15:45)&&cLeft>0);t.classList.toggle('done',cLeft<=0);}
+function cpaint(){const t=$('cTimerEl');if(!t)return;t.textContent=cfmt(cLeft);t.classList.toggle('low',(cCur&&cCur.type==='video'?(vPhase==='rec'&&cLeft<=15):cLeft<=45)&&cLeft>0);t.classList.toggle('done',cLeft<=0);}
 function cTick(){cLeft--;if(cCur)cLeftMap[cCur.id]=cLeft;if(cLeft<=0){cLeft=0;cStop();cpaint();cTimeUp();return;}cpaint();}
 function cTimeUp(){const m=$('casperMount');if(!cCur||!m)return;if(cCur.type==='typed'){m.querySelectorAll('.cta').forEach(t=>t.readOnly=true);}else stopRec();const b=$('cStartBtn');if(b)b.textContent='Time up';}
 function cStart(){if(cRunning){cStop();return;}cRunning=true;$('cStartBtn').textContent='Pause';cTimer=setInterval(cTick,1000);}
@@ -1787,7 +1787,7 @@ function renderCase(){
     body+=`<div class="cbar"><span class="ctimer" id="cTimerEl">3:30</span><button class="fpill" id="cStartBtn">Pause</button><span class="sp" style="flex:1"></span><span class="cwc" id="cWc">0 words</span></div>`;
     c.qs.forEach((q,i)=>{ body+=`<div class="qblock"><div class="ql"><span>Q${i+1}.</span> ${esc(q.stem)}</div><textarea class="cta" data-ans="${i}" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="Type your response…"></textarea></div>`; });
   } else {
-    body+=`<div class="recwrap"><video class="recvid" id="recVid" autoplay muted playsinline></video><div class="cbar"><span class="ctimer" id="cTimerEl">${cfmt(VSECS)}</span><button class="btnk sm" id="recBtn">Start Question 1</button><span class="sp" style="flex:1"></span><span class="cwc" id="cWc">0 words</span></div><div id="recState" class="aistat">You get ${VSECS/60===1?'1 minute':cfmt(VSECS)} per question, as in the real test. Recording starts when you press Start and stops by itself when time runs out.</div></div>`;
+    body+=`<div class="recwrap"><video class="recvid" id="recVid" autoplay muted playsinline></video><div class="cbar"><span class="ctimer" id="cTimerEl">${cfmt(VSECS)}</span><button class="btnk sm" id="recBtn">Begin scenario</button><span class="sp" style="flex:1"></span><span class="cwc" id="cWc">0 words</span></div><div id="recState" class="aistat">Timed like the real test: 30 seconds to reflect on the scene, then for each question 10 seconds to read it and 1 minute to answer. Recording starts by itself.</div></div>`;
     c.qs.forEach((q,i)=>{ body+=`<div class="qblock vq" data-vq="${i}"><div class="ql"><span>Q${i+1}.</span> <span class="vstem">${esc(q.stem)}</span></div><textarea class="cta" data-ans="${i}" spellcheck="false" placeholder="Your words appear here as you speak. You can tidy them up afterwards."></textarea><div class="vrow"><button class="fpill" data-vplay="${i}" hidden>Watch answer</button><button class="fpill" data-vredo="${i}" hidden>Re-record</button></div></div>`; });
   }
   body+=`<div class="cbar"><button class="btnk sm" id="cMark">Mark my answer</button><button class="btnk ghost sm" id="cModelBtn">Show model answers</button><span class="sp" style="flex:1"></span>${cSet&&cIdx>0?'<button class="btnk ghost sm" id="cPrev">← Previous</button>':''}${cSet?`<button class="btnk sm" id="cNext">${cIdx<cSet.cases.length-1?'Next scenario →':'Finish set'}</button>`:''}</div><div id="cFeedback"></div>`;
@@ -1795,7 +1795,7 @@ function renderCase(){
   const saved=cAns[c.id]||[]; m.querySelectorAll('.cta').forEach((t,i)=>{t.value=saved[i]||'';t.addEventListener('input',()=>{(cAns[c.id]=cAns[c.id]||[])[i]=t.value;ccount();});});
   ccount(); cStop(); cLeft=(c.id in cLeftMap)?cLeftMap[c.id]:210; cpaint();
   if(c.type==='typed'){ if(cLeft>0) cStart(); else cTimeUp(); }
-  else { vQ=0; const sv=cAns[c.id]||[]; while(vQ<c.qs.length&&(sv[vQ]||'').trim()) vQ++; cLeft=VSECS; cpaint(); vPaint(); }
+  else { vQ=0; vRedo=false; const sv=cAns[c.id]||[]; vPhase=c.qs.every((q,i)=>(sv[i]||'').trim())?'done':'idle'; cLeft=VREFLECT; cpaint(); vPaint(); }
 }
 function ccount(){const m=$('casperMount');if(!m)return;clearTimeout(window._csv);window._csv=setTimeout(save,700);let w=0;m.querySelectorAll('.cta').forEach((t,i)=>{if(cCur)(cAns[cCur.id]=cAns[cCur.id]||[])[i]=t.value;const v=t.value.trim();w+=v?v.split(/\s+/).length:0;});const el=$('cWc');if(el)el.textContent=w+(w===1?' word':' words');}
 function getAnswers(){const m=$('casperMount');const out=[];cCur.qs.forEach((q,i)=>{const t=m.querySelector('[data-ans="'+i+'"]');let v='';if(t){v=(t.value!==undefined?t.value:t.textContent)||'';}if(v.trim()==='(your transcript appears here — you can edit it)')v='';out.push(v.trim());});return out;}
@@ -1863,50 +1863,64 @@ async function doMark(){
   fb.innerHTML=h; try{fb.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
 }
 function showModels(){const fb=$('cFeedback');fb.innerHTML=cCur.qs.map((q,i)=>`<div class="fbcard"><b style="font-size:13px">Q${i+1}. ${esc(q.stem)}</b><div class="modelans"><span class="ml">Model Q4 answer</span><p>${esc(q.model)}</p></div></div>`).join('');}
-/* ---- video recording: one timed answer per question, like the real test ---- */
-const VSECS=60; let vQ=0, vRec=-1, vTimerH=null; const vClips={};
+/* ---- video recording, timed like the real test ----
+   scene → 30 s reflection → per question: 10 s to read, then 1 min recording that starts by itself and submits at 1:00 */
+const VSECS=60, VREFLECT=30, VREAD=10; let vQ=0, vPhase='idle', vTimerH=null, vRedo=false; const vClips={};
 function vPaint(){const m=$('casperMount');if(!m||!cCur||cCur.type!=='video')return;const n=cCur.qs.length,clips=vClips[cCur.id]||[];
-  m.querySelectorAll('.vq').forEach(el=>{const i=+el.dataset.vq,ans=((cAns[cCur.id]||[])[i]||'').trim(),done=!!clips[i]||!!ans;
-    el.classList.toggle('vlocked',i>vQ&&!done);el.classList.toggle('vlive',i===vRec);
-    const p=el.querySelector('[data-vplay]');if(p)p.hidden=!clips[i]||vRec>=0;const r=el.querySelector('[data-vredo]');if(r)r.hidden=!done||vRec>=0;});
-  const b=$('recBtn');if(!b)return;
-  if(vRec>=0){b.textContent='Stop early';b.classList.add('ghost');}
-  else if(vQ<n){b.textContent='Start Question '+(vQ+1);b.classList.remove('ghost');b.hidden=false;}
-  else{b.hidden=true;}}
-async function startRec(qi){
-  if(vRec>=0||!cCur) return; const c=cCur, vid=$('recVid'), st=$('recState'), box=$('casperMount').querySelector('[data-ans="'+qi+'"]');
-  try{
-    mediaStream=await navigator.mediaDevices.getUserMedia({video:true,audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
-  }catch(e){ st.innerHTML='Couldn’t access camera/microphone ('+esc(e.name||'blocked')+'). You can type your spoken answer into the box instead — on the claude.ai preview, camera access may be blocked, so use the live GitHub site.'; return; }
-  if(cCur!==c){mediaStream.getTracks().forEach(t=>t.stop());return;}
+  m.querySelectorAll('.vq').forEach(el=>{const i=+el.dataset.vq;
+    const shown=vPhase==='done'||((vPhase==='read'||vPhase==='rec')&&i<=vQ);
+    el.classList.toggle('vlocked',!shown);el.classList.toggle('vlive',vPhase==='rec'&&i===vQ);
+    const p=el.querySelector('[data-vplay]');if(p)p.hidden=!(vPhase==='done'&&clips[i]);const r=el.querySelector('[data-vredo]');if(r)r.hidden=vPhase!=='done';});
+  const tm=$('cTimerEl');if(tm)tm.style.visibility=vPhase==='done'?'hidden':'';
+  const b=$('recBtn'),st=$('recState');if(!b)return;
+  const L={idle:'Begin scenario',starting:'',reflect:'',read:'Start recording now',rec:'Submit answer',done:''};
+  b.textContent=L[vPhase];b.hidden=!L[vPhase];b.classList.toggle('ghost',vPhase==='rec');
+  if(st){const q='Question '+(vQ+1)+' of '+n;
+    if(vPhase==='reflect')st.innerHTML='Reflection time — think about the scene. Question 1 appears when the timer ends.';
+    else if(vPhase==='read')st.innerHTML=q+': read the question. Recording starts automatically when the timer ends.';
+    else if(vPhase==='rec')st.innerHTML='<span class="recdot"></span>Recording '+q.toLowerCase()+' — it submits automatically at 0:00.';
+    else if(vPhase==='done')st.innerHTML='Scenario complete. In the real test you can’t watch back or redo answers — here you can, using the buttons under each question. Tidy the transcripts if speech-to-text missed words, then Mark.';}
+}
+function vSet(phase,secs){vPhase=phase;clearInterval(vTimerH);vTimerH=null;cLeft=secs||0;cpaint();vPaint();
+  if(secs>0)vTimerH=setInterval(()=>{cLeft--;cpaint();if(cLeft<=0){clearInterval(vTimerH);vTimerH=null;vAdvance();}},1000);}
+async function vCamera(){
+  if(mediaStream&&mediaStream.getTracks().some(t=>t.readyState==='live'))return true;
+  const vid=$('recVid'),st=$('recState');
+  try{ mediaStream=await navigator.mediaDevices.getUserMedia({video:true,audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}); }
+  catch(e){ mediaStream=null; if(st)st.innerHTML='Couldn’t access camera/microphone ('+esc(e.name||'blocked')+'). The timers still run — say your answer out loud or type it into the box. On the claude.ai preview camera access may be blocked, so use the live GitHub site.'; return false; }
   /* the live preview must stay silent: playing the mic back through the speakers is what echoes */
-  if(vid.src){vid.pause();vid.removeAttribute('src');}
-  vid.controls=false; vid.muted=true; vid.srcObject=mediaStream; recChunks=[];
-  vRec=qi; if(box){box.value='';(cAns[c.id]=cAns[c.id]||[])[qi]='';ccount();}
-  mediaRec=new MediaRecorder(mediaStream);
-  mediaRec.ondataavailable=e=>{if(e.data.size)recChunks.push(e.data)};
-  mediaRec.onstop=()=>{const blob=new Blob(recChunks,{type:recChunks[0]?recChunks[0].type:'video/webm'});const cl=vClips[c.id]||(vClips[c.id]=[]);if(cl[qi])URL.revokeObjectURL(cl[qi]);cl[qi]=URL.createObjectURL(blob);if(cCur===c){vid.srcObject=null;vid.src=cl[qi];vid.muted=false;vid.controls=true;vid.pause();vPaint();}};
-  mediaRec.start();
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(SR){ recognizer=new SR(); recognizer.continuous=true; recognizer.interimResults=true; recognizer.lang='en-AU';
-    recognizer.onresult=ev=>{let fin='';for(let k=ev.resultIndex;k<ev.results.length;k++){if(ev.results[k].isFinal)fin+=ev.results[k][0].transcript;}if(fin&&box){box.value=(box.value+' '+fin).trim();ccount();}};
-    recognizer.onerror=()=>{}; try{recognizer.start();}catch(e){}
+  if(vid){if(vid.src){vid.pause();vid.removeAttribute('src');}vid.controls=false;vid.muted=true;vid.srcObject=mediaStream;}
+  return true;
+}
+function vCameraOff(){try{if(mediaStream)mediaStream.getTracks().forEach(t=>t.stop())}catch(e){} mediaStream=null;}
+async function vBegin(){const c=cCur;vPhase='starting';vPaint();const ok=await vCamera();if(cCur!==c){vCameraOff();return;}vQ=0;vRedo=false;vSet('reflect',VREFLECT);if(!ok){const st=$('recState');if(st)st.innerHTML+=' (camera unavailable)';}}
+async function vRedoQ(i){const c=cCur;await vCamera();if(cCur!==c){vCameraOff();return;}vQ=i;vRedo=true;vSet('read',VREAD);}
+function vRecStart(){
+  const c=cCur, qi=vQ, vid=$('recVid'), box=$('casperMount').querySelector('[data-ans="'+qi+'"]');
+  if(box){box.value='';(cAns[c.id]=cAns[c.id]||[])[qi]='';ccount();}
+  if(mediaStream){
+    if(vid&&vid.srcObject!==mediaStream){if(vid.src){vid.pause();vid.removeAttribute('src');}vid.controls=false;vid.muted=true;vid.srcObject=mediaStream;}
+    recChunks=[]; mediaRec=new MediaRecorder(mediaStream);
+    mediaRec.ondataavailable=e=>{if(e.data.size)recChunks.push(e.data)};
+    mediaRec.onstop=()=>{const blob=new Blob(recChunks,{type:recChunks[0]?recChunks[0].type:'video/webm'});const cl=vClips[c.id]||(vClips[c.id]=[]);if(cl[qi])URL.revokeObjectURL(cl[qi]);cl[qi]=URL.createObjectURL(blob);if(cCur===c)vPaint();};
+    mediaRec.start();
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(SR){ recognizer=new SR(); recognizer.continuous=true; recognizer.interimResults=true; recognizer.lang='en-AU';
+      recognizer.onresult=ev=>{let fin='';for(let k=ev.resultIndex;k<ev.results.length;k++){if(ev.results[k].isFinal)fin+=ev.results[k][0].transcript;}if(fin&&box){box.value=(box.value+' '+fin).trim();ccount();}};
+      recognizer.onerror=()=>{}; try{recognizer.start();}catch(e){} }
   }
-  st.innerHTML='<span class="recdot"></span>Recording your answer to Question '+(qi+1)+'…'+(SR?'':' (speech-to-text isn’t supported in this browser, so type your answer afterwards)');
-  cLeft=VSECS; cpaint(); clearInterval(vTimerH);
-  vTimerH=setInterval(()=>{cLeft--;cpaint();if(cLeft<=0){cLeft=0;cpaint();stopRec(true);}},1000);
-  vPaint(); const q=$('casperMount').querySelector('[data-vq="'+qi+'"]'); if(q) q.scrollIntoView({block:'nearest',behavior:'smooth'});
+  vSet('rec',VSECS);
+  const q=$('casperMount').querySelector('[data-vq="'+qi+'"]'); if(q) q.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
-function stopRec(timeUp){
-  clearInterval(vTimerH); vTimerH=null;
-  try{if(mediaRec&&mediaRec.state!=='inactive')mediaRec.stop()}catch(e){} try{if(recognizer)recognizer.stop()}catch(e){} recognizer=null;
-  try{if(mediaStream)mediaStream.getTracks().forEach(t=>t.stop())}catch(e){} mediaStream=null;
-  if(vRec<0) return; const qi=vRec; vRec=-1;
-  if(cCur&&cCur.type==='video'){ if(qi===vQ) vQ++; cLeft=VSECS; cpaint();
-    const n=cCur.qs.length, st=$('recState');
-    if(st) st.innerHTML=(timeUp===true?'Time’s up. ':'')+(vQ<n?'Answer recorded. Question '+(vQ+1)+' is ready — press Start when you are.':'Both answers recorded. Watch them back, tidy the transcripts if speech-to-text missed words, then Mark.');
-    vPaint(); }
+function vRecStop(){try{if(mediaRec&&mediaRec.state!=='inactive')mediaRec.stop()}catch(e){} try{if(recognizer)recognizer.stop()}catch(e){} recognizer=null;}
+function vAdvance(){
+  if(!cCur||cCur.type!=='video')return; const n=cCur.qs.length;
+  if(vPhase==='reflect'){vQ=0;vSet('read',VREAD);return;}
+  if(vPhase==='read'){vRecStart();return;}
+  if(vPhase==='rec'){vRecStop(); if(!vRedo&&vQ<n-1){vQ++;vSet('read',VREAD);} else {vRedo=false;vSet('done',0);vCameraOff();const v=$('recVid');if(v){v.srcObject=null;}} return;}
 }
+/* abort everything (leaving the scenario) */
+function stopRec(){clearInterval(vTimerH);vTimerH=null;vRecStop();vCameraOff();if(vPhase!=='done')vPhase='idle';}
 /* delegated clicks for Casper */
 (function(){const m=$('casperMount'); if(!m) return;
   m.addEventListener('click',e=>{
@@ -1919,8 +1933,8 @@ function stopRec(timeUp){
     if(e.target.closest('#cStartBtn')){cStart();return;}
     if(e.target.closest('#cMark')){doMark();return;}
     if(e.target.closest('#cModelBtn')){showModels();return;}
-    if(e.target.closest('#recBtn')){if(vRec>=0)stopRec();else startRec(vQ);return;}
-    const vr=e.target.closest('[data-vredo]'); if(vr){startRec(+vr.dataset.vredo);return;}
+    if(e.target.closest('#recBtn')){if(vPhase==='idle')vBegin();else if(vPhase==='read'||vPhase==='rec'){clearInterval(vTimerH);vTimerH=null;vAdvance();}return;}
+    const vr=e.target.closest('[data-vredo]'); if(vr){vRedoQ(+vr.dataset.vredo);return;}
     const vp=e.target.closest('[data-vplay]'); if(vp){const u=(vClips[cCur.id]||[])[+vp.dataset.vplay];const v=$('recVid');if(u&&v){v.srcObject=null;v.src=u;v.muted=false;v.controls=true;v.play().catch(()=>{});v.scrollIntoView({block:'nearest',behavior:'smooth'});}return;}
     if(e.target.closest('#aiKeySave')){const v=$('aiKeyInput').value.trim();if(v&&v.indexOf('•')<0){try{localStorage.setItem('casper-aikey',v)}catch(e){}$('aiKeyInput').value='••••••••';}updateAiStat();return;}
     if(e.target.closest('#aiKeyClear')){try{localStorage.removeItem('casper-aikey')}catch(e){}$('aiKeyInput').value='';updateAiStat();return;}
