@@ -1576,7 +1576,7 @@ function topicBody(th){
 function topicCard(th){
   const key=tkey(th), open=s2open.has(key), [ik,col]=S2TOP[th.t]||['journal','#5b5fe0'], st=(S.s2||{})[key];
   const pill=st===2?'<span class="stp done">Completed</span>':st===1?'<span class="stp prog">In Progress</span>':'<span class="stp none">Not Started</span>';
-  const head=`<div class="tophd" data-top="${esc(key)}"><span class="tic" style="--ic:${col}">${ico(ik)}</span><span class="topnm">${esc(th.t)}</span><span class="tcat">${esc(th.c)}</span>${pill}${CHEV}</div>`;
+  const head=`<div class="tophd" data-top="${esc(key)}"><span class="tic" style="--ic:${col}">${ico(ik)}</span><span class="topnm">${esc(th.t)}</span>${pill}${CHEV}</div>`;
   return `<div class="topcard${open?' open':''}">${head}${open?`<div class="topbody">${topicBody(th)}</div>`:''}</div>`;
 }
 function renderSection2(){
