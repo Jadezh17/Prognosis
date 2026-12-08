@@ -6,7 +6,7 @@
 <title>Prognosis</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;450;500;600;700&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
 <style>
 :root{
   --sans:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
@@ -976,6 +976,77 @@ body{font-size:17px;line-height:1.6}
 .ideabox p b{font-weight:600}
 .miniuse{font-size:15.5px;padding:10px 18px;font-weight:500;color:var(--ink);border-color:var(--line)}
 .maprow{margin-bottom:16px}
+/* ================= v4: exam-paper reading, answer-sheet dots, graded shapes ================= */
+:root{--sans:'Schibsted Grotesk',-apple-system,'Segoe UI',sans-serif;--disp:'Schibsted Grotesk',-apple-system,sans-serif;--serif:'Source Serif 4',Georgia,serif;
+  --bg:#f5f7fa;--panel:#ffffff;--ink:#0f1e33;--ink2:#26344a;--muted:#566376;--line:#dde4ee;--soft:#eef2f7;
+  --pri:#0f1e33;--pri2:#26344a;--blue:#1e5fd9;--blue-bg:#e8effc;--ok:#1c7c54;--ok-bg:#e6f3ec;--bad:#c0392b;--bad-bg:#fbeceb;
+  --r-lg:18px;--r-md:14px;--r-sm:10px;--r-xs:6px;--bar:#e3e8f0;--grad:var(--blue)}
+:root[data-theme="dark"]{--bg:#0d1420;--panel:#131c2b;--ink:#e8eef7;--ink2:#c9d3e1;--muted:#93a1b5;--line:#243147;--soft:#18233a;--pri:#e8eef7;--pri2:#c9d3e1;--blue:#6c9cf5;--blue-bg:#17284a;--bar:#22304a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0d1420;--panel:#131c2b;--ink:#e8eef7;--ink2:#c9d3e1;--muted:#93a1b5;--line:#243147;--soft:#18233a;--pri:#e8eef7;--pri2:#c9d3e1;--blue:#6c9cf5;--blue-bg:#17284a;--bar:#22304a}}
+body{font-family:var(--sans);letter-spacing:0;color:var(--ink)}
+h1,h2,h3,.hero h1,.pagehd h1,.seccard h3,.ccard b,.tophd .topnm,.caserow .cttl,.sectitle h2,h2.sectitle span,.aicard h3,.authcard h2,.brand{font-family:var(--disp);font-weight:600;letter-spacing:-.025em}
+.hero h1{font-weight:600;letter-spacing:-.045em;font-size:clamp(48px,6.6vw,96px);line-height:1}
+.pagehd h1{font-weight:600;letter-spacing:-.035em}
+/* labels: sentence case, no tracking */
+.seccard .tag,.pagehd .pill,.caserow .ctype,.stp,.cnt,.sectitle .cnt,h2.sectitle span.cnt,.seccard .pl,.pagehd .hstat,.pagehd .plab,.aicard .aion,.caserow .cstat .t,.side .lab,.navlabel,.mcolh,.mapcols .mcolh{text-transform:none!important;letter-spacing:0!important;font-family:var(--sans)!important}
+.seccard .tag,.pagehd .pill,.caserow .ctype{font-size:14px!important;font-weight:600;color:var(--blue)!important}
+.stp{font-size:14px!important;font-weight:500;color:var(--muted)!important}
+.stp.done{color:var(--ok)!important}.stp.done::before{background:var(--ok)}
+.stp.prog{color:var(--blue)!important}.stp.prog::before,.stp.ring::before{background:var(--blue)}
+.cnt,.sectitle .cnt,h2.sectitle span.cnt{font-size:15px!important;font-weight:500!important;color:var(--muted)}
+.pagehd .hstat{font-size:16px!important;color:var(--muted)}
+.pagehd .plab,.seccard .pl{font-size:14px!important;font-weight:500;color:var(--muted)}
+.mcolh,.mapcols .mcolh{font-size:14px!important;font-weight:600!important;color:var(--muted)}
+.side .lab,.navlabel{font-size:13px;font-weight:600;color:var(--muted)}
+/* graded shapes */
+.seccard,.aicard,.cbox,.pane,.authcard,.topcard{border-radius:var(--r-lg)}
+.ccard,.caserow,.opt,.evbox,.ideabox{border-radius:var(--r-md)}
+.navi,.subnav button,.search,.btnk,.btnk.sm,.examchip,.fpill,.fchip,.timedbar .fpill,.miniuse,.aicard #aiKeySave,.aicard #aiKeyClear,.aicard .keyrow input,.seg,.seg button,#exitBtn,.xbtn{border-radius:var(--r-sm)!important}
+.qstrip button,.statchip,.timer{border-radius:var(--r-xs)!important}
+.seccard .ic,.ccard .ti,.tophd .tic{border-radius:var(--r-sm)!important}
+/* buttons */
+.btnk,.examchip,.hero .btnk,.aicard #aiKeySave{background:var(--ink)!important;color:var(--panel)!important;font-weight:600}
+.btnk:hover,.examchip:hover{background:var(--blue)!important}
+.fchip.on{border-color:var(--blue);color:var(--blue);background:var(--blue-bg)}
+.timedbar .fpill:hover,.timedbar .fpill:first-of-type:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.navi.on{outline:0;background:var(--blue-bg);color:var(--blue)}.navi.on svg{stroke:var(--blue)}
+.subnav button.on{color:var(--blue)}.subnav button.on::after{background:var(--blue)}
+.seccard .go,.crumb:hover{color:var(--blue)}
+/* answer-sheet dots */
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid #b9c4d3;display:block}
+.dots i.y{background:var(--blue);border-color:var(--blue)}
+.dots i.x{border-color:var(--bad);background:var(--bad-bg)}
+.ccard .dots{min-height:23px}
+/* reading: exam-paper serif */
+.stim,.stem,.opt,.evbox p,.ideabox p{font-family:var(--serif)}
+.stim{font-size:19px;line-height:1.75;max-width:68ch}
+.stem{font-size:21px;line-height:1.5;font-weight:600;letter-spacing:0}
+.opt{font-size:18.5px;line-height:1.55;padding:15px 18px;border:1.5px solid var(--line);gap:14px}
+.opt:hover{border-color:#b9c4d3}
+.opt .L,.opt .lt,.opt>span:first-child{font-family:var(--sans)}
+.evbox p,.ideabox p{font-size:18px;line-height:1.65}
+.ideabox{background:var(--blue-bg);border-color:color-mix(in srgb,var(--blue) 30%,var(--line))}
+.maparrow svg{stroke:var(--blue)}
+.muted,.aistat,.ccard small,.seccard p,.caserow .cst{color:var(--muted)}
+.ccard small{font-size:15.5px}
+.seccard p{font-size:16.5px}
+::selection{background:color-mix(in srgb,var(--blue) 25%,transparent)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.qhead{text-transform:none;letter-spacing:0;font-size:15px;font-weight:500}
+.opt .L{width:30px;height:30px;font-size:14px;font-weight:600;border:1.5px solid #b9c4d3}
+.opt.pick{border-color:var(--blue);background:var(--blue-bg)}
+.opt.pick .L{background:var(--blue);border-color:var(--blue);color:#fff}
+.opt .tag{text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:600}
+.opt .tx{padding-top:1px}
+
+.side .lbl{text-transform:none!important;letter-spacing:0!important;font-size:13.5px;font-weight:600;color:var(--muted)}
+.ph,.ph span,#stimLabel,.qpanel .ph{text-transform:none!important;letter-spacing:0!important;font-size:15px;font-weight:600;color:var(--muted)}
+#s1lab{display:none}
+
+.pbar2>i{background:var(--blue)!important}
+.seccard .pl{display:none}
+.seccard .pbar2{margin-top:auto}
 </style>
 </head>
 <body>
@@ -1039,7 +1110,7 @@ body{font-size:17px;line-height:1.6}
           <span class="blob b1"></span><span class="blob b2"></span>
           <div class="in">
             <h1>Your reasoning prep, simplified.</h1>
-            <button class="btnk" data-go="s1">Start your study journey →</button>
+            <button class="btnk" data-go="s1">Start practising</button>
           </div>
           <div class="art" aria-hidden="true"><div class="bubble"></div><svg viewBox="0 0 420 290" ><path d="M70 230c-22-60 4-140 78-168 66-25 128-6 172 28 48 37 68 100 36 146-20 29-60 38-142 38-80 0-128-6-144-44z" fill="var(--pri-bg)"/><path d="M40 264h340" stroke="#2d3047" stroke-width="3" stroke-linecap="round"/><g transform="rotate(-12 110 70)"><rect x="62" y="40" width="98" height="64" rx="5" fill="#fff" stroke="#5b5fe0" stroke-width="3"/><path d="M111 42v60" stroke="#5b5fe0" stroke-width="3"/><rect x="72" y="52" width="14" height="12" rx="2" fill="#f07c6a"/><path d="M72 72h30M72 80h30M72 88h24M120 54h30M120 62h30M120 70h30M120 78h24" stroke="#c9caf6" stroke-width="3" stroke-linecap="round"/></g><path d="M298 62l46-14 40 22-46 16z" fill="#5b5fe0"/><path d="M318 76v20c8 6 26 6 34 0V80" fill="#5b5fe0"/><path d="M384 70v34" stroke="#f07c6a" stroke-width="3"/><circle cx="384" cy="108" r="5" fill="#f07c6a"/><rect x="88" y="214" width="78" height="48" rx="6" fill="#c5c8d4"/><circle cx="127" cy="238" r="5" fill="#fff"/><path d="M200 262c-40 0-70-8-70-48 0-34 26-66 80-66s80 32 80 66c0 40-30 48-90 48z" fill="#5b5fe0"/><rect x="194" y="128" width="30" height="26" rx="10" fill="#f2c6a4"/><circle cx="210" cy="104" r="34" fill="#f5cfae"/><path d="M176 100c-4-30 18-46 40-44 22 2 34 18 30 40-8-12-20-18-34-16-12 2-20 10-36 20z" fill="#2d3047"/><circle cx="198" cy="108" r="3" fill="#2d3047"/><circle cx="222" cy="108" r="3" fill="#2d3047"/><path d="M203 122q7 6 14 0" stroke="#c98a6a" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M160 214l50 12 50-12v46l-50 8-50-8z" fill="#f07c6a"/><path d="M210 226v42" stroke="#d35f4f" stroke-width="3"/><path d="M172 228l30 6M172 238l30 6M248 228l-30 6M248 238l-30 6" stroke="#fbd0c6" stroke-width="3" stroke-linecap="round"/><rect x="270" y="242" width="80" height="10" rx="4" fill="#5b5fe0"/><rect x="276" y="232" width="70" height="10" rx="4" fill="#f07c6a"/><rect x="272" y="252" width="84" height="10" rx="4" fill="#3cc8a8"/><path d="M330 232c0-14 2-26 8-34" stroke="#1f9e84" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="322" cy="208" rx="13" ry="6" transform="rotate(-35 322 208)" fill="#3cc8a8"/><ellipse cx="346" cy="204" rx="13" ry="6" transform="rotate(30 346 204)" fill="#1f9e84"/><ellipse cx="338" cy="190" rx="10" ry="5" transform="rotate(-70 338 190)" fill="#3cc8a8"/><path d="M318 222h26l-3 12h-20z" fill="#eceef3" stroke="#c5c8d4" stroke-width="2"/></svg></div>
         </div>
@@ -1051,7 +1122,7 @@ body{font-size:17px;line-height:1.6}
             <p>Poems, prose, cartoons and data.<br><span id="hs1sub"></span></p>
             <span class="pl" id="hs1pl">0% Progress</span>
             <span class="pbar2"><i id="hs1bar" style="width:0"></i></span>
-            <span class="go">Explore Section →</span>
+            <span class="go">Open section</span>
           </button>
           <button class="seccard" data-go="s2">
             <div class="top"><span class="tag">Section 2</span><span id="hs2st"></span></div>
@@ -1060,7 +1131,7 @@ body{font-size:17px;line-height:1.6}
             <p>Timed essays on a theme.<br><span id="hs2sub"></span></p>
             <span class="pl" id="hs2pl">0% Progress</span>
             <span class="pbar2"><i id="hs2bar" style="width:0"></i></span>
-            <span class="go">Explore Section →</span>
+            <span class="go">Open section</span>
           </button>
           <button class="seccard" data-go="s3">
             <div class="top"><span class="tag">Section 3</span><span id="hs3st"></span></div>
@@ -1069,7 +1140,7 @@ body{font-size:17px;line-height:1.6}
             <p>Maths, chemistry, biology and physics.<br><span id="hs3sub"></span></p>
             <span class="pl" id="hs3pl">0% Progress</span>
             <span class="pbar2"><i id="hs3bar" style="width:0"></i></span>
-            <span class="go">Explore Section →</span>
+            <span class="go">Open section</span>
           </button>
         </div>
       </section>
@@ -1096,7 +1167,7 @@ body{font-size:17px;line-height:1.6}
           <button class="fpill" data-timed="custom">Custom…</button>
           <span class="vsep"></span>
           <button class="fchip on" data-flt="all">All</button>
-          <button class="fchip" data-flt="prog">In Progress</button>
+          <button class="fchip" data-flt="prog">In progress</button>
           <button class="fchip" data-flt="new">Unattempted</button>
           <button class="fchip" data-flt="star">Starred</button>
         </div>
@@ -1360,7 +1431,7 @@ body{font-size:17px;line-height:1.6}
           <div class="in">
             <span class="pill">Casper</span>
             <h1>Situational Judgement Practice</h1>
-            <p class="hstat">3 scenario sets · 11 scenarios each</p><div class="plab"><span id="cslab"></span><span id="cspct"></span></div><div class="pbar2"><i id="csbar" style="width:0"></i></div>
+            <p class="hstat">3 sets of 11 scenarios</p><div class="plab"><span id="cslab"></span><span id="cspct"></span></div><div class="pbar2"><i id="csbar" style="width:0"></i></div>
           </div>
           <div class="art" aria-hidden="true"><svg viewBox="0 0 260 200" ><circle cx="130" cy="80" r="100" fill="var(--pri-bg)"/><path d="M70 110V96a60 60 0 0 1 120 0v14" fill="none" stroke="#5b5fe0" stroke-width="12" stroke-linecap="round"/><rect x="56" y="100" width="28" height="52" rx="12" fill="#3cc8a8"/><rect x="48" y="108" width="12" height="36" rx="6" fill="#f07c6a"/><rect x="176" y="100" width="28" height="52" rx="12" fill="#3cc8a8"/><rect x="200" y="108" width="12" height="36" rx="6" fill="#f07c6a"/><rect x="106" y="62" width="48" height="84" rx="24" fill="#9ea2f3"/><path d="M118 88h24M118 100h24M118 112h24" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M96 120a34 34 0 0 0 68 0" fill="none" stroke="#5b5fe0" stroke-width="6" stroke-linecap="round"/><path d="M130 154v22M108 180h44" stroke="#5b5fe0" stroke-width="8" stroke-linecap="round"/></svg></div>
         </div>
@@ -1614,12 +1685,12 @@ function renderTopics(){
     const p=nq?Math.round(a/nq*100):0, st=a===0?'none':a>=nq?'done':'prog';
     if(s1flt==='prog'&&st!=='prog')return; if(s1flt==='new'&&st!=='none')return; if(s1flt==='star'&&!fl)return;
     n++;
-    const pill=st==='done'?'<span class="stp done">Completed</span>':st==='prog'?'<span class="stp prog">In Progress</span>':'<span class="stp none">Not Started</span>';
-    h+=`<button class="ccard" data-startcat="${c.id}" style="--ic:${CATCOL[c.id]||'#5b5fe0'}"><div class="row1"><span class="ti">${ico(c.id)}</span>${pill}</div><div class="row2"><b>${esc(SHORT[c.id]||c.name)}</b>${CHEV}</div><small>${a} / ${nq} questions · ${us.length} sets</small><span class="pbar2"><i style="width:${p}%"></i></span></button>`;
+    const pill=st==='done'?'<span class="stp done">Completed</span>':st==='prog'?'<span class="stp prog">In progress</span>':'<span class="stp none">Not started</span>';
+    h+=`<button class="ccard" data-startcat="${c.id}" style="--ic:${CATCOL[c.id]||'#5b5fe0'}"><div class="row1"><span class="ti">${ico(c.id)}</span>${pill}</div><div class="row2"><b>${esc(SHORT[c.id]||c.name)}</b>${CHEV}</div><small>${a} of ${nq} answered, ${us.length} sets</small>${dots(qs)}</button>`;
   });
   $('topics').innerHTML=h||'<div class="empty">'+(s1flt==='star'?'No starred questions yet.':'Nothing here yet.')+'</div>';
   const cn=$('s1cnt'); if(cn) cn.textContent=n+(n===1?' category':' categories');
-  const pr=qProg(U); const it=$('introText'); if(it) it.textContent=`${pr.n} questions · ${pr.sets} sets · ${pr.p}% Completed`; setBar('s1bar',pr.p); const lb=$('s1lab'); if(lb) lb.textContent=pr.p+'% Overall Progress';
+  const pr=qProg(U); const it=$('introText'); if(it) it.textContent=`${pr.n} questions in ${pr.sets} sets, ${pr.p}% done`; setBar('s1bar',pr.p); const lb=$('s1lab'); if(lb) lb.textContent=pr.p+'% done overall';
 }
 document.addEventListener('click',e=>{const f=e.target.closest('[data-flt]');if(!f)return;s1flt=f.dataset.flt;document.querySelectorAll('[data-flt]').forEach(b=>b.classList.toggle('on',b===f));renderTopics();});
 function renderSection1(){
@@ -1655,13 +1726,14 @@ function renderExamChip(){const e=(S&&S.exam)||{};const ds=[daysTo(e.s13),daysTo
 const DAILY_GOAL=20;
 function dkey(t){const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function renderStats(){const days=new Set();let today=0;const tk=dkey(Date.now());Object.values((S&&S.a)||{}).forEach(a=>{if(a&&a.t){const k=dkey(a.t);days.add(k);if(k===tk)today++;}});let n=0;const d=new Date();if(!days.has(dkey(d)))d.setDate(d.getDate()-1);while(days.has(dkey(d))){n++;d.setDate(d.getDate()-1);}const s=$('chipStreak');if(s)s.querySelector('span').textContent=n+'-day streak';const g=$('chipGoal');if(g){g.querySelector('span').textContent=Math.min(100,Math.round(today/DAILY_GOAL*100))+'% Daily Goal';g.title=today+' of '+DAILY_GOAL+' questions today';}}
-function stPill(p){return p>=100?'<span class="stp done">Completed</span>':p>0?`<span class="stp prog ring">${p}% Completed</span>`:'<span class="stp none dot">Not Started</span>';}
+function dots(qs){return `<span class="dots">${qs.map(q=>{const a=S.a[q.id];return `<i class="${a?(a.ok===false?'x':'y'):''}"></i>`}).join('')}</span>`;}
+function stPill(p){return p>=100?'<span class="stp done">Completed</span>':p>0?`<span class="stp prog ring">${p}% done</span>`:'<span class="stp none dot">Not started</span>';}
 function qProg(units){const ids=units.flatMap(u=>u.qs.map(q=>q.id));const a=ids.filter(id=>S.a[id]).length;return {n:ids.length,a,sets:units.length,p:ids.length?Math.round(a/ids.length*100):0};}
 function s2Prog(){const th=allThemes();const st=S.s2||{};let v=0,done=0;th.forEach(t=>{const x=st[tkey(t)];if(x===2)done++;v+=x===2?1:x===1?.5:0});return {n:th.length,done,p:th.length?Math.round(v/th.length*100):0};}
 function setBar(id,p){const e=$(id);if(e)e.style.width=p+'%';}
 function renderHome(){
   const a=qProg(U),b=s2Prog(),c=qProg(SCI);
-  [[1,a.p,`${a.n} questions · ${a.sets} sets`],[2,b.p,`${b.n} core resource topics`],[3,c.p,`${c.n} questions · ${c.sets} sets`]].forEach(([k,p,sub])=>{const st=$('hs'+k+'st');if(st)st.innerHTML=stPill(p);const s=$('hs'+k+'sub');if(s)s.textContent=sub;const l=$('hs'+k+'pl');if(l)l.textContent=p+'% Progress';setBar('hs'+k+'bar',p);});
+  [[1,a.p,`${a.n} questions in ${a.sets} sets`],[2,b.p,`${b.n} core resource topics`],[3,c.p,`${c.n} questions in ${c.sets} sets`]].forEach(([k,p,sub])=>{const st=$('hs'+k+'st');if(st)st.innerHTML=stPill(p);const s=$('hs'+k+'sub');if(s)s.textContent=sub;const l=$('hs'+k+'pl');if(l)l.textContent=p+'% done';setBar('hs'+k+'bar',p);});
 }
 function openExamModal(){const e=(S&&S.exam)||{};$('examS13').value=e.s13||'';$('examS2').value=e.s2||'';$('examModal').classList.remove('hidden');}
 function closeExamModal(){$('examModal').classList.add('hidden');}
@@ -1721,11 +1793,11 @@ function mapRows(th){
   return th.fc.map(p=>`<div class="maprow"><div class="evbox"><p>${esc(p[0])}</p></div><span class="maparrow"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><div class="ideabox${s2practice?' blur':''}" data-idea tabindex="0"><p><b>${esc(p[1])}:</b> ${esc(p[2])}</p></div></div>`).join('');
 }
 function topicBody(th){
-  return `<div class="topbodyin mapping"><div class="mapcols"><span class="mcolh">Evidence</span><span></span><span class="mcolh">How to use it</span></div>${mapRows(th)}<div class="idfoot"><button class="miniuse" data-use="${esc(tkey(th))}">Write an essay on this theme →</button></div></div>`;
+  return `<div class="topbodyin mapping"><div class="mapcols"><span class="mcolh">Evidence</span><span></span><span class="mcolh">How to use it</span></div>${mapRows(th)}<div class="idfoot"><button class="miniuse" data-use="${esc(tkey(th))}">Write an essay on this theme</button></div></div>`;
 }
 function topicCard(th){
   const key=tkey(th), open=s2open.has(key), [ik,col]=S2TOP[th.t]||['journal','#5b5fe0'], st=(S.s2||{})[key];
-  const pill=st===2?'<span class="stp done">Completed</span>':st===1?'<span class="stp prog">In Progress</span>':'<span class="stp none">Not Started</span>';
+  const pill=st===2?'<span class="stp done">Completed</span>':st===1?'<span class="stp prog">In progress</span>':'<span class="stp none">Not started</span>';
   const head=`<div class="tophd" data-top="${esc(key)}"><span class="tic" style="--ic:${col}">${ico(ik)}</span><span class="topnm">${esc(th.t)}</span>${pill}${CHEV}</div>`;
   return `<div class="topcard${open?' open':''}">${head}${open?`<div class="topbody">${topicBody(th)}</div>`:''}</div>`;
 }
@@ -1734,7 +1806,7 @@ function renderSection2(){
     res.innerHTML=
       `<div class="topgrid">${allThemes().map(topicCard).join('')}</div>`;
   }
-  const pr=s2Prog(); const t=$('s2stat'); if(t) t.textContent=`${pr.n} topics · ${pr.p}% Overall Progress`; setBar('s2bar',pr.p); const cn=$('s2cnt'); if(cn) cn.textContent=pr.n+' topics';
+  const pr=s2Prog(); const t=$('s2stat'); if(t) t.textContent=`${pr.n} topics, ${pr.p}% done`; setBar('s2bar',pr.p); const cn=$('s2cnt'); if(cn) cn.textContent=pr.n+' topics';
   restoreDraft();
 }
 /* ---- timed essay practice ---- */
@@ -1817,11 +1889,11 @@ function renderS3Practice(){
   SCISUBJ.forEach(s=>{
     const us=SCI.filter(u=>u.subject===s.id); if(!us.length) return;
     let n=0,ok=0,bad=0; us.forEach(u=>{const st=sciStat(u);n+=st.n;ok+=st.ok;bad+=st.bad;});
-    const a=ok+bad, p=n?Math.round(a/n*100):0, pill=a===0?'<span class="stp none">Not Started</span>':a>=n?'<span class="stp done">Completed</span>':'<span class="stp prog">In Progress</span>';
-    h+=`<button class="ccard" data-scisubj="${s.id}" style="--ic:${{math:'#d9822b',chem:'#3d7be0',bio:'#2e9e62',phys:'#7c5ce6'}[s.id]||'#5b5fe0'}"><div class="row1"><span class="ti">${s.icon}</span>${pill}</div><div class="row2"><b>${esc(s.name)}</b>${CHEV}</div><small>${a} / ${n} questions · ${us.length} units</small><span class="pbar2"><i style="width:${p}%"></i></span></button>`;
+    const a=ok+bad, p=n?Math.round(a/n*100):0, pill=a===0?'<span class="stp none">Not started</span>':a>=n?'<span class="stp done">Completed</span>':'<span class="stp prog">In progress</span>';
+    h+=`<button class="ccard" data-scisubj="${s.id}" style="--ic:${{math:'#d9822b',chem:'#3d7be0',bio:'#2e9e62',phys:'#7c5ce6'}[s.id]||'#5b5fe0'}"><div class="row1"><span class="ti">${s.icon}</span>${pill}</div><div class="row2"><b>${esc(s.name)}</b>${CHEV}</div><small>${a} of ${n} answered, ${us.length} units</small>${dots(us.flatMap(u=>u.qs))}</button>`;
   });
   const t=$('s3topics'); if(t) t.innerHTML=h;
-  const pr=qProg(SCI); const st=$('s3stat'); if(st) st.textContent=`${pr.n} questions · ${pr.sets} sets · ${pr.p}% Completed`; setBar('s3bar',pr.p);
+  const pr=qProg(SCI); const st=$('s3stat'); if(st) st.textContent=`${pr.n} questions in ${pr.sets} sets, ${pr.p}% done`; setBar('s3bar',pr.p);
 }
 function startS3Timed(mins){startGroupsTimed(SCI,S3PACE,mins,'Section 3 timed');}
 (function wireS3(){
@@ -1912,8 +1984,8 @@ function renderCasper(){
   const byId=id=>CASES.find(c=>c.id===id);
   let full=0;
   const rows=CASPER_SETS.map(s=>{const n=s.cases.length,done=s.cases.filter(id=>(cAns[id]||[]).some(x=>x&&x.trim())).length; if(done>=n) full++;
-    const st=done>=n?'<span class="stp done">Completed</span>':done?`<span class="cstat"><span class="t">In Progress (${done}/${n} done)</span><span class="pbar2"><i style="width:${Math.round(done/n*100)}%"></i></span></span>`:'<span class="stp none">Not Started</span>';
-    return `<button class="caserow" data-cset="${s.id}"><span class="ctype">${esc(s.name)}</span><span class="cttl">${n} scenarios<br><span class="cst">4 video · 7 typed · 2 questions each</span></span>${st}${CHEV}</button>`;}).join('');
+    const st=done>=n?'<span class="stp done">Completed</span>':done?`<span class="cstat"><span class="t">${done} of ${n} done</span><span class="pbar2"><i style="width:${Math.round(done/n*100)}%"></i></span></span>`:'<span class="stp none">Not started</span>';
+    return `<button class="caserow" data-cset="${s.id}"><span class="ctype">${esc(s.name)}</span><span class="cttl">${n} scenarios<br><span class="cst">4 video and 7 typed, 2 questions each</span></span>${st}${CHEV}</button>`;}).join('');
   const key=aiKey(), pc=Math.round(full/CASPER_SETS.length*100);
   const l=$('cslab'); if(l) l.textContent=`${full} of ${CASPER_SETS.length} sets completed`; const pe=$('cspct'); if(pe) pe.textContent=pc+'%'; setBar('csbar',pc);
   m.innerHTML=`<div class="caselist">${rows}</div>`+
@@ -2100,7 +2172,7 @@ function mState(){return S.mmi||(S.mmi={});}
 function mMode(){return S.mmiMode==='online'?'online':'person';}
 function mTag(t){return `<span class="ctype mt mt-${t}">${esc(MMI_TYPES[t])}</span>`;}
 function mStop(){clearInterval(mTH);mTH=null;}
-function mStatusPill(id){const r=mState()[id];return r?`<span class="stp done">Self-check ${r.hit}/${r.of}</span>`:'<span class="stp none">Not Started</span>';}
+function mStatusPill(id){const r=mState()[id];return r?`<span class="stp done">Self-check ${r.hit}/${r.of}</span>`:'<span class="stp none">Not started</span>';}
 function renderMMI(){
   const m=$('mmiMount'); if(!m) return;
   const done=MMI.filter(x=>mState()[x.id]).length, pc=Math.round(done/MMI.length*100);
@@ -2227,7 +2299,7 @@ function show(){
   }
   const picked=X.picked[id], a=S.a[id], rev=revealed(id);
   const st=X.struck[id]||{};
-  let h=`<div class="qhead">Question ${X.i+1}${u.qs.length>1?` · ${i+1} of ${u.qs.length} in this topic`:''}${S.f[id]?' · <span style="color:var(--flag)">⚑ flagged</span>':''}</div><div class="stem">${cueify(q.stem)}</div><div class="opts">`;
+  let h=`<div class="qhead">Question ${X.i+1}${u.qs.length>1?` <span style="font-weight:400">(${i+1} of ${u.qs.length} in this passage)</span>`:''}${S.f[id]?' · <span style="color:var(--flag)">⚑ flagged</span>':''}</div><div class="stem">${cueify(q.stem)}</div><div class="opts">`;
   [...'ABCD'].forEach((L,k)=>{
     let cls='opt'; let tag='';
     if(rev){ if(L===q.key){cls+=' right';tag='Correct answer'} if(a&&a.c===L&&L!==q.key){cls+=' wrong';tag='Your answer'} if(a&&a.c===L&&L===q.key) tag='Your answer ✓'}
