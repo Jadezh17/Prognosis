@@ -2104,10 +2104,8 @@ function renderPaywall(){
   if(contentErr){el.className='paywall err';el.innerHTML=esc(contentErr);return;}
   updatePlanPill();
   if(ACCESS.access){el.className='paywall hidden';el.innerHTML='';return;}
-  const t=ACCESS.totals||{}, part=(n,k,label)=>t[k]?`${n} of ${t[k]} ${label}`:'';
-  const bits=[part(U.length,'s1','Section 1 sets'),part(SCI.length,'s3','Section 3 sets'),part(S2BANK.A.length+S2BANK.B.length,'s2bank','Section 2 essay prompts')].filter(Boolean);
   el.className='paywall';
-  el.innerHTML=`<div><b>You’re using the free sample.</b> <span>${esc(bits.join(' · '))}${bits.length?'. ':''}Subscribe to unlock every question, essay theme, scenario and PDF.</span></div>`+
+  el.innerHTML=`<div><b>You’re on the free trial.</b> <span>Try one practice set from each section. Upgrade any time for the full question bank, every essay theme and all the science lessons.</span></div>`+
     `<button class="btnk sm pri" data-go="pricing" type="button">See plans</button>`;
 }
 function toast(msg){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t);}t.textContent=msg;const up=/subscribe/i.test(msg)&&!ACCESS.access;t.classList.toggle('act',up);if(up){const b=document.createElement('button');b.className='tgo';b.type='button';b.dataset.go='pricing';b.textContent='See plans →';b.onclick=()=>t.classList.remove('show');t.appendChild(b);}t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),up?6000:4000);}
