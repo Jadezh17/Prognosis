@@ -1404,6 +1404,42 @@ body:not(.su) .seccard.mmicard{opacity:.7}body:not(.su) .seccard.mmicard .go{col
 .authback:hover{color:var(--ink)}
 @media (max-width:900px){.lpnav .links{display:none}.lpstats{grid-template-columns:repeat(2,minmax(0,1fr))}.lpcards,.lpsteps{grid-template-columns:1fr}.lphero{padding-top:44px}}
 @media (max-width:420px){.lpnav{gap:10px}.lpbtn{padding:9px 13px}}
+
+/* ---------- polish pass ---------- */
+#landing .lphero{padding:64px 0 28px}
+#landing .lphero h1{font-weight:600;letter-spacing:-.035em;text-wrap:balance}
+#landing .lphero p{text-wrap:pretty}
+.lpdemo{max-width:680px;margin:40px auto 0;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg,18px);padding:22px 24px;box-shadow:0 1px 2px rgba(15,30,51,.04),0 12px 32px rgba(15,30,51,.07)}
+.lpdemo-hd{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;font-weight:600;color:var(--blue);margin-bottom:10px}
+.lpdemo-hint{color:var(--muted);font-weight:500}
+.lpdemo-q{font-family:var(--serif);font-size:18px;line-height:1.6;margin:0 0 16px;color:var(--ink)}
+.lpdemo-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lpdemo-opts button{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:16px;font-weight:500;font-variant-numeric:tabular-nums;text-align:left;transition:border-color .15s,background-color .15s}
+.lpdemo-opts button b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);font-size:13px;font-weight:700;color:var(--muted);flex:none}
+.lpdemo-opts button:hover:not(:disabled){border-color:var(--ink2)}
+.lpdemo-opts button:disabled{cursor:default}
+.lpdemo-opts button.right{border-color:var(--ok);background:var(--ok-bg)}.lpdemo-opts button.right b{border-color:var(--ok);background:var(--ok);color:#fff}
+.lpdemo-opts button.wrong{border-color:var(--bad);background:var(--bad-bg)}.lpdemo-opts button.wrong b{border-color:var(--bad);background:var(--bad);color:#fff}
+.lpdemo-exp{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:15.5px;line-height:1.55;color:var(--ink2)}
+.lpdemo-exp strong{color:var(--ink)}
+.lprows{margin:0;border-top:1px solid var(--line)}
+.lprows>div{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:22px 4px;border-bottom:1px solid var(--line)}
+.lprows dt{font-weight:600;color:var(--blue);font-size:15.5px;padding-top:2px}
+.lprows dd{margin:0}.lprows h3{font-size:20px;margin:0 0 4px}.lprows p{margin:0;color:var(--ink2);line-height:1.55;max-width:62ch}
+.lprows .lpsoon dt,.lprows .lpsoon h3{color:var(--muted)}
+ol.lpsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;counter-reset:st}
+ol.lpsteps li{position:relative;padding-top:18px;border-top:2px solid var(--ink)}
+ol.lpsteps li:before{counter-increment:st;content:counter(st);display:block;font-weight:700;font-size:15px;color:var(--muted);margin-bottom:8px;font-variant-numeric:tabular-nums}
+ol.lpsteps h3{font-size:19px;margin:0 0 6px}ol.lpsteps p{margin:0;color:var(--ink2);line-height:1.55}
+.lpsec{padding:72px 0 8px}
+.lpsec>h2{text-align:left;letter-spacing:-.03em}.lpsec>p.lead{text-align:left;margin:0 0 28px}
+#lpPricing .prhead{text-align:left;margin:0 0 26px;max-width:none}
+.plan .price b,.prtable td.n,.prtable th.n{font-variant-numeric:tabular-nums}
+input,textarea{caret-color:var(--blue)}
+#landing{scrollbar-color:color-mix(in srgb,var(--muted) 45%,transparent) transparent}
+@media (prefers-reduced-motion:reduce){#landing{scroll-behavior:auto}}
+@media (max-width:900px){.lpdemo-opts{grid-template-columns:repeat(2,minmax(0,1fr))}.lprows>div{grid-template-columns:1fr;gap:6px}ol.lpsteps{grid-template-columns:1fr;gap:22px}.lpdemo{padding:18px}}
+.linkbtn{background:none;border:0;padding:0;margin-left:4px;color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1894,35 +1930,44 @@ body:not(.su) .seccard.mmicard{opacity:.7}body:not(.su) .seccard.mmicard .go{col
   </nav>
   <div class="lpwrap">
     <header class="lphero" id="lpTop">
-      <span class="eyebrow">GAMSAT® preparation</span>
       <h1>Practise for the GAMSAT with questions that mark as you go</h1>
       <p>Reasoning sets for Section 1, essay themes for Section 2 and science questions for Section 3, with an explanation for every answer and lessons to fill the gaps.</p>
       <div class="ctas"><button class="lpbtn go" type="button" data-auth="signup">Start the free trial</button><button class="lpbtn" type="button" data-lpgo="lpPricing">See pricing</button></div>
       <p class="fine">No card needed for the trial.</p>
-      <div class="lpstats" id="lpStats"></div>
+      <div class="lpdemo" id="lpDemo">
+        <div class="lpdemo-hd"><span>Section 3 · sample question</span><span class="lpdemo-hint">Pick an answer</span></div>
+        <p class="lpdemo-q">At rest, a patient's heart rate is 60 beats per minute and their stroke volume is 70 mL. During exercise the heart rate rises to 90 beats per minute while stroke volume stays the same. By how much does cardiac output increase?</p>
+        <div class="lpdemo-opts" role="group" aria-label="Answer options">
+          <button type="button" data-k="A"><b>A</b>30%</button>
+          <button type="button" data-k="B"><b>B</b>50%</button>
+          <button type="button" data-k="C"><b>C</b>70%</button>
+          <button type="button" data-k="D"><b>D</b>150%</button>
+        </div>
+        <div class="lpdemo-exp" id="lpDemoExp" aria-live="polite" hidden></div>
+      </div>
     </header>
 
     <section class="lpsec" id="lpInside">
       <h2>What’s inside</h2>
       <p class="lead">Everything is written for the way the GAMSAT asks questions: a stimulus first, then three to five questions on it.</p>
-      <div class="lpcards">
-        <div class="lpcard"><span class="tag">Section 1</span><h3>Humanities &amp; social sciences</h3><p>Poems, fiction, essays, cartoons, data and argument sets, mostly drawn from public-domain classics.</p></div>
-        <div class="lpcard"><span class="tag">Section 2</span><h3>Written communication</h3><p>Timed essay prompts for Task A and Task B, plus theme notes with evidence you can use in your essays.</p></div>
-        <div class="lpcard"><span class="tag">Section 3</span><h3>Biological &amp; physical sciences</h3><p>Biology, chemistry, physics and maths units built around graphs, tables and experiments.</p></div>
-        <div class="lpcard"><span class="tag">Lessons</span><h3>Science &amp; maths notes</h3><p>Downloadable notes with practice questions for chemistry, physics, maths and biology.</p></div>
-        <div class="lpcard"><span class="tag">Progress</span><h3>Review your mistakes</h3><p>Your answers are saved to your account, so you can pick up on any device and go back over what you got wrong.</p></div>
-        <div class="lpcard"><span class="tag soon">Coming soon</span><h3>Casper® and MMI</h3><p>Situational judgement scenarios and interview stations are being finished and will be included in every plan.</p></div>
-      </div>
+      <dl class="lprows">
+        <div><dt>Section 1</dt><dd><h3>Humanities &amp; social sciences</h3><p>Poems, fiction, essays, cartoons, data and argument sets, mostly drawn from public-domain classics.</p></dd></div>
+        <div><dt>Section 2</dt><dd><h3>Written communication</h3><p>Timed essay prompts for Task A and Task B, plus theme notes with evidence you can use in your essays.</p></dd></div>
+        <div><dt>Section 3</dt><dd><h3>Biological &amp; physical sciences</h3><p>Biology, chemistry, physics and maths units built around graphs, tables and experiments.</p></dd></div>
+        <div><dt>Lessons</dt><dd><h3>Science &amp; maths notes</h3><p>Downloadable notes with practice questions for chemistry, physics, maths and biology.</p></dd></div>
+        <div><dt>Progress</dt><dd><h3>Review your mistakes</h3><p>Your answers are saved to your account, so you can pick up on any device and go back over what you got wrong.</p></dd></div>
+        <div class="lpsoon"><dt>Coming soon</dt><dd><h3>Casper® and MMI</h3><p>Situational judgement scenarios and interview stations, included in every plan when they open.</p></dd></div>
+      </dl>
     </section>
 
     <section class="lpsec" id="lpHow">
       <h2>How it works</h2>
       <p class="lead">Try it before you pay anything.</p>
-      <div class="lpsteps">
-        <div class="lpstep"><h3>Create a free account</h3><p>Sign up with your email. It takes a minute.</p></div>
-        <div class="lpstep"><h3>Try every section</h3><p>The free trial opens one practice set from each section and a chemistry lesson.</p></div>
-        <div class="lpstep"><h3>Upgrade when you’re ready</h3><p>Pick a monthly, 6-month or yearly plan. Your trial progress carries over.</p></div>
-      </div>
+      <ol class="lpsteps">
+        <li><h3>Create a free account</h3><p>Sign up with your email. It takes a minute.</p></li>
+        <li><h3>Try every section</h3><p>The free trial opens one practice set from each section and a chemistry lesson.</p></li>
+        <li><h3>Upgrade when you’re ready</h3><p>Pick a monthly, 6-month or yearly plan. Your trial progress carries over.</p></li>
+      </ol>
     </section>
 
     <section class="lpsec" id="lpPricing"></section>
@@ -2148,7 +2193,7 @@ function renderPricing(targetId,pub){
   const hl=x=>x===best?' hl':'';
   const row=(label,f,cls='')=>`<tr class="${cls}"><td>${label}</td>${paid.map(x=>`<td class="n${hl(x)}">${f(x)}</td>`).join('')}</tr>`;
   el.innerHTML=`
-  <div class="prhead"><span class="eyebrow">${pub?'Pricing':'Plans &amp; pricing'}</span><h1>${pub?'Start free, then pick a plan':'Unlock every question'}</h1>
+  <div class="prhead"><h1>${pub?'Start free, then pick a plan':'Unlock every question'}</h1>
     <p>${pub?'Every paid plan includes everything. Longer plans cost less per month.':'Try one item from every section for free. Upgrade when you’re ready for the full bank.'}</p>${stat}</div>
   <div class="plans four">
     <div class="plan"><h3>Free trial</h3><p class="pdesc">A taste of every section, no card needed.</p>
@@ -2192,8 +2237,20 @@ function renderPricing(targetId,pub){
   <p class="prfoot">Prices are in Australian dollars.</p>`;
 }
 /* ---------- Public front page ---------- */
+function wireDemo(){
+  const box=$('lpDemo'); if(!box||box._w) return; box._w=1;
+  const KEY='B', exp=$('lpDemoExp');
+  box.querySelectorAll('.lpdemo-opts button').forEach(b=>b.addEventListener('click',()=>{
+    const ok=b.dataset.k===KEY;
+    box.querySelectorAll('.lpdemo-opts button').forEach(x=>{x.disabled=true;if(x.dataset.k===KEY)x.classList.add('right');});
+    if(!ok)b.classList.add('wrong');
+    box.querySelector('.lpdemo-hint').textContent=ok?'Correct':'Not quite';
+    exp.innerHTML=`<strong>${ok?'Correct: B.':'The answer is B.'}</strong> Cardiac output is heart rate × stroke volume: 60 × 70 = 4.2 L/min at rest and 90 × 70 = 6.3 L/min during exercise. That is 1.5 times as much, an increase of 50%. Option D (150%) is the new value as a percentage of the old, not the increase. <button type="button" class="linkbtn" data-auth="signup">Try a full set free</button>`;
+    exp.hidden=false;
+  }));
+}
 function renderLanding(){
-  const st=$('lpStats'); if(st) st.innerHTML=[['81','Section 1 sets'],['70','Section 3 sets'],['24','essay prompts'],['37','science lessons']].map(([n,l])=>`<div class="lpstat"><b>${n}</b><span>${l}</span></div>`).join('');
+  wireDemo();
   const y=$('lpYear'); if(y) y.textContent=new Date().getFullYear();
   renderPricing('lpPricing',true);
 }
