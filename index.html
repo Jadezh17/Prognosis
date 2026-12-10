@@ -1946,8 +1946,8 @@ async function loadContent(){
     case 's2theme':(S2THEMES[b.task]||S2THEMES.A).push(b);break; case 's2bank':(S2BANK[b.task]||S2BANK.A).push(b);break;
     case 'casper':CASES.push(b);break; case 'casper_set':CASPER_SETS.push(b);break;
     case 'mmi':MMI.push(b);break; case 'pdf':PDFOK.add(r.id);break;}});
-  /* keep only Casper sets whose scenarios all loaded */
-  const have=new Set(CASES.map(c=>c.id)); for(let i=CASPER_SETS.length-1;i>=0;i--){if(!CASPER_SETS[i].cases.every(id=>have.has(id)))CASPER_SETS.splice(i,1);}
+  /* trial users may get only some scenarios of a set: keep the ones that loaded, drop empty sets */
+  const have=new Set(CASES.map(c=>c.id)); for(let i=CASPER_SETS.length-1;i>=0;i--){const st=CASPER_SETS[i]; st.cases=st.cases.filter(id=>have.has(id)); if(!st.cases.length)CASPER_SETS.splice(i,1);}
   rebuildIndex();
   try{(await sbCall('rpc/my_answer_keys',{method:'POST',body:'{}'})||[]).forEach(applyKey);}catch(e){}
   try{ACCESS=await sbCall('rpc/my_access',{method:'POST',body:'{}'})||ACCESS;}catch(e){}
@@ -1959,7 +1959,7 @@ function renderPaywall(){
   if(contentErr){el.className='paywall err';el.innerHTML=esc(contentErr);return;}
   if(ACCESS.access){el.className='paywall hidden';el.innerHTML='';return;}
   const t=ACCESS.totals||{}, part=(n,k,label)=>t[k]?`${n} of ${t[k]} ${label}`:'';
-  const bits=[part(U.length,'s1','Section 1 sets'),part(SCI.length,'s3','Section 3 sets'),part(CASPER_SETS.length,'casper_set','Casper sets')].filter(Boolean);
+  const bits=[part(U.length,'s1','Section 1 sets'),part(SCI.length,'s3','Section 3 sets'),part(S2BANK.A.length+S2BANK.B.length,'s2bank','Section 2 essay prompts'),part(CASES.length,'casper','Casper scenarios')].filter(Boolean);
   el.className='paywall';
   el.innerHTML=`<div><b>You’re using the free sample.</b> <span>${esc(bits.join(' · '))}${bits.length?'. ':''}Subscribe to unlock every question, essay theme, scenario and PDF.</span></div>`+
     (SUBSCRIBE_URL?`<a class="btnk sm" href="${esc(SUBSCRIBE_URL)}" target="_blank" rel="noopener">Subscribe</a>`:`<span class="pwsoon">Subscriptions open soon</span>`);
@@ -2169,7 +2169,7 @@ function buildPrompt(th){
   resetWrite();
 }
 function newPrompt(){
-  const pool=S2BANK[s2task]; if(!pool||!pool.length){toast('No prompts available for this task yet.');return;} let i; do{ i=Math.floor(Math.random()*pool.length); }while(pool.length>1&&i===bankIdx[s2task]);
+  const pool=S2BANK[s2task]; if(!pool||!pool.length){toast(ACCESS.access?'No prompts available for this task yet.':'Task '+s2task+' prompts are part of the full version — subscribe to unlock them.');return;} let i; do{ i=Math.floor(Math.random()*pool.length); }while(pool.length>1&&i===bankIdx[s2task]);
   bankIdx[s2task]=i; buildBankPrompt(s2task,pool[i]);
 }
 function practiceWith(key){ const th=allThemes().find(x=>tkey(x)===key); if(!th) return; buildPrompt(th); setSub('s2','practice'); }
@@ -2312,7 +2312,7 @@ function renderCasper(){
   let full=0;
   const rows=CASPER_SETS.map(s=>{const n=s.cases.length,done=s.cases.filter(id=>(cAns[id]||[]).some(x=>x&&x.trim())).length; if(done>=n) full++;
     const st=done>=n?'<span class="stp done">Completed</span>':done?`<span class="cstat"><span class="t">${done} of ${n} done</span><span class="pbar2"><i style="width:${Math.round(done/n*100)}%"></i></span></span>`:'<span class="stp none">Not started</span>';
-    return `<button class="caserow" data-cset="${s.id}"><span class="ctype">${esc(s.name)}</span><span class="cttl">${n} scenarios<br><span class="cst">4 video and 7 typed, 2 questions each</span></span>${st}${CHEV}</button>`;}).join('');
+    return `<button class="caserow" data-cset="${s.id}"><span class="ctype">${esc(s.name)}</span><span class="cttl">${n} scenario${n===1?'':'s'}<br><span class="cst">${n===11?'4 video and 7 typed, 2 questions each':(ACCESS.access?'2 questions each':'Free sample · subscribe for all 11 scenarios')}</span></span>${st}${CHEV}</button>`;}).join('');
   const key=aiKey(), pc=CASPER_SETS.length?Math.round(full/CASPER_SETS.length*100):0;
   const l=$('cslab'); if(l) l.textContent=`${full} of ${CASPER_SETS.length} sets completed`; const pe=$('cspct'); if(pe) pe.textContent=pc+'%'; setBar('csbar',pc);
   m.innerHTML=`<div class="caselist">${rows}</div>`+

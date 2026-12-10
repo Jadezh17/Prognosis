@@ -40,7 +40,8 @@ for (const task of ['A', 'B']) bank[task].forEach(s =>
   add('s2b-' + task + '-' + slug(s.t), 's2bank', { ...s, task }, (free.s2bank[task] || []).includes(s.t)));
 
 const sets = rd('casper-sets.json');
-const freeCases = new Set(sets.filter(s => free.casper_set.includes(s.id)).flatMap(s => s.cases));
+// free.casper lists single free scenarios; without it, every scenario in a free set is free.
+const freeCases = new Set(free.casper || sets.filter(s => free.casper_set.includes(s.id)).flatMap(s => s.cases));
 const cases = rd('casper-cases.json');
 const caseIds = new Set(cases.map(c => c.id));
 sets.forEach(s => {
