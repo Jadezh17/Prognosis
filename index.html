@@ -1937,17 +1937,16 @@ input,textarea{caret-color:var(--blue)}
 <div id="landing" class="hidden">
   <nav class="lpnav">
     <a class="brand" href="#" data-lpgo="top"><span class="logo">P</span>Prognosis Prep</a>
-    <div class="links"><a href="#" data-lpgo="lpInside">What’s inside</a><a href="#" data-lpgo="lpHow">How it works</a><a href="#" data-lpgo="lpPricing">Pricing</a></div>
+    <div class="links"><a href="#" data-lpgo="lpPricing">Pricing</a></div>
     <div class="acts"><button class="lpbtn" type="button" data-auth="login">Log in</button><button class="lpbtn go" type="button" data-auth="signup">Sign up</button></div>
   </nav>
   <div class="lpwrap">
     <header class="lphero" id="lpTop">
-      <h1>Practise for the GAMSAT with questions that mark as you go</h1>
-      <p>Reasoning sets for Section 1, essay themes for Section 2 and science questions for Section 3, with an explanation for every answer and lessons to fill the gaps.</p>
-      <div class="ctas"><button class="lpbtn go" type="button" data-auth="signup">Start the free trial</button><button class="lpbtn" type="button" data-lpgo="lpPricing">See pricing</button></div>
-      <p class="fine">No card needed for the trial.</p>
+      <h1>GAMSAT practice questions</h1>
+      <p>Sections 1, 2 and 3. Each answer is marked straight away, with a short explanation.</p>
+      <div class="ctas"><button class="lpbtn go" type="button" data-auth="signup">Try it free</button><button class="lpbtn" type="button" data-lpgo="lpPricing">Pricing</button></div>
       <div class="lpdemo" id="lpDemo">
-        <div class="lpdemo-hd"><span>Section 3 · sample question</span><span class="lpdemo-hint">Pick an answer</span></div>
+        <div class="lpdemo-hd"><span>Section 3 · sample question</span><span class="lpdemo-hint">Try it</span></div>
         <p class="lpdemo-q">At rest, a patient's heart rate is 60 beats per minute and their stroke volume is 70 mL. During exercise the heart rate rises to 90 beats per minute while stroke volume stays the same. By how much does cardiac output increase?</p>
         <div class="lpdemo-opts" role="group" aria-label="Answer options">
           <button type="button" data-k="A"><b>A</b>30%</button>
@@ -1960,26 +1959,13 @@ input,textarea{caret-color:var(--blue)}
     </header>
 
     <section class="lpsec" id="lpInside">
-      <h2>What’s inside</h2>
-      <p class="lead">Everything is written for the way the GAMSAT asks questions: a stimulus first, then three to five questions on it.</p>
+      <h2>What you get</h2>
       <dl class="lprows">
-        <div><dt>Section 1</dt><dd><h3>Humanities &amp; social sciences</h3><p>Poems, fiction, essays, cartoons, data and argument sets, mostly drawn from public-domain classics.</p></dd></div>
-        <div><dt>Section 2</dt><dd><h3>Written communication</h3><p>Timed essay prompts for Task A and Task B, plus theme notes with evidence you can use in your essays.</p></dd></div>
-        <div><dt>Section 3</dt><dd><h3>Biological &amp; physical sciences</h3><p>Biology, chemistry, physics and maths units built around graphs, tables and experiments.</p></dd></div>
-        <div><dt>Lessons</dt><dd><h3>Science &amp; maths notes</h3><p>Downloadable notes with practice questions for chemistry, physics, maths and biology.</p></dd></div>
-        <div><dt>Progress</dt><dd><h3>Review your mistakes</h3><p>Your answers are saved to your account, so you can pick up on any device and go back over what you got wrong.</p></dd></div>
-        <div class="lpsoon"><dt>Coming soon</dt><dd><h3>Casper® and MMI</h3><p>Situational judgement scenarios and interview stations, included in every plan when they open.</p></dd></div>
+        <div><dt>Section 1</dt><dd><p>81 sets on poems, stories, essays, cartoons and data.</p></dd></div>
+        <div><dt>Section 2</dt><dd><p>24 essay prompts and 24 theme notes.</p></dd></div>
+        <div><dt>Section 3</dt><dd><p>70 sets in biology, chemistry, physics and maths, plus 37 lesson PDFs.</p></dd></div>
+        <div class="lpsoon"><dt>Casper &amp; MMI</dt><dd><p>Coming soon.</p></dd></div>
       </dl>
-    </section>
-
-    <section class="lpsec" id="lpHow">
-      <h2>How it works</h2>
-      <p class="lead">Try it before you pay anything.</p>
-      <ol class="lpsteps">
-        <li><h3>Create a free account</h3><p>Sign up with your email. It takes a minute.</p></li>
-        <li><h3>Try every section</h3><p>The free trial opens one practice set from each section and a chemistry lesson.</p></li>
-        <li><h3>Upgrade when you’re ready</h3><p>Pick a monthly, 6-month or yearly plan. Your trial progress carries over.</p></li>
-      </ol>
     </section>
 
     <section class="lpsec" id="lpPricing"></section>
@@ -2183,19 +2169,19 @@ function planLink(kind){const l=PLANS[kind]&&PLANS[kind].link;if(!l)return '';co
 function renderPricing(targetId,pub){
   const el=$(targetId||'pricingBody'); if(!el) return; if(!pub) updatePlanPill();
   const t=pub?{}:(ACCESS.totals||{}), full=!pub&&!!ACCESS.access, m=PLANS.monthly.price;
-  const paid=[['monthly','Monthly','Full access, billed every month. Cancel any time.','month'],
-              ['half','6 months','Covers a typical study run for one sitting.','6 months'],
-              ['yearly','Yearly','Full access for 12 months. Ideal for two sittings or an early start.','year']]
+  const paid=[['monthly','Monthly',pub?'Cancel any time.':'Full access, billed every month. Cancel any time.','month'],
+              ['half','6 months',pub?'Enough for one sitting.':'Covers a typical study run for one sitting.','6 months'],
+              ['yearly','Yearly',pub?'For two sittings or an early start.':'Full access for 12 months. Ideal for two sittings or an early start.','year']]
     .map(([k,name,desc,per])=>{const pl=PLANS[k],mo=pl.price/pl.months,save=m*pl.months-pl.price;return {k,name,desc,per,price:pl.price,months:pl.months,mo,save,pct:Math.round(100*save/(m*pl.months))};});
   const until=ACCESS.until?new Date(ACCESS.until).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}):'';
   const stat=pub?'':full?`<div class="plstat full"><i></i>You have full access${until?' · renews or ends '+esc(until):''}</div>`
                  :`<div class="plstat"><i></i>You’re on the free trial</div>`;
   const btn=(kind,label)=>{
-    if(pub) return `<button class="pbtn go" type="button" data-auth="signup">Start free, upgrade later</button>`;
+    if(pub) return `<button class="pbtn go" type="button" data-auth="signup">Sign up</button>`;
     if(full) return PLANS.portal?`<a class="pbtn" href="${esc(PLANS.portal)}" target="_blank" rel="noopener">Manage your plan</a>`:`<span class="pbtn" aria-disabled="true">Included in your plan</span>`;
     const l=planLink(kind); return l?`<a class="pbtn go" href="${esc(l)}" target="_blank" rel="noopener">${label}</a>`:`<span class="pbtn go" aria-disabled="true" title="Payments aren’t switched on yet">Opening soon</span>`;};
   const n=(k,d)=>t[k]||d, lessons=Math.round(n('pdf',74)/2);
-  const everything=[`All ${n('s1',81)} Section 1 reasoning sets`,`All ${n('s2bank',24)} Section 2 essay prompts and ${n('s2theme',24)} resource themes`,`All ${n('s3',70)} Section 3 science sets`,'Casper® practice when it opens',`${lessons} science and maths lessons (PDF)`,'Every answer marked with an explanation'];
+  const everything=pub?['Every Section 1, 2 and 3 set','All 37 lesson PDFs','Casper and MMI when they open']:[`All ${n('s1',81)} Section 1 reasoning sets`,`All ${n('s2bank',24)} Section 2 essay prompts and ${n('s2theme',24)} resource themes`,`All ${n('s3',70)} Section 3 science sets`,'Casper® practice when it opens',`${lessons} science and maths lessons (PDF)`,'Every answer marked with an explanation'];
   const best=paid.reduce((a,b)=>b.mo<a.mo?b:a);
   const card=x=>`<div class="plan${x===best?' best':''}">${x===best?`<span class="badge">Best value · save ${x.pct}%</span>`:x.save>0?`<span class="badge soft">Save ${x.pct}%</span>`:''}
       <h3>${x.name}</h3><p class="pdesc">${x.desc}</p>
@@ -2205,17 +2191,17 @@ function renderPricing(targetId,pub){
   const hl=x=>x===best?' hl':'';
   const row=(label,f,cls='')=>`<tr class="${cls}"><td>${label}</td>${paid.map(x=>`<td class="n${hl(x)}">${f(x)}</td>`).join('')}</tr>`;
   el.innerHTML=`
-  <div class="prhead"><h1>${pub?'Start free, then pick a plan':'Unlock every question'}</h1>
-    <p>${pub?'Every paid plan includes everything. Longer plans cost less per month.':'Try one item from every section for free. Upgrade when you’re ready for the full bank.'}</p>${stat}</div>
+  <div class="prhead"><h1>${pub?'Pricing':'Unlock every question'}</h1>
+    ${pub?'<p>Every plan includes everything. The free trial has one set from each section.</p>':'<p>Try one item from every section for free. Upgrade when you’re ready for the full bank.</p>'}${stat}</div>
   <div class="plans four">
-    <div class="plan"><h3>Free trial</h3><p class="pdesc">A taste of every section, no card needed.</p>
+    <div class="plan"><h3>Free trial</h3><p class="pdesc">${pub?'No card needed.':'A taste of every section, no card needed.'}</p>
       <div class="price"><b>${PLANS.cur}0</b><span>forever</span></div><p class="pnote">Your progress carries over if you upgrade.</p>
-      <ul><li>1 Section 1 set</li><li>1 Section 2 essay prompt and 1 resource theme</li><li>1 Section 3 set</li><li>Chemistry Lesson 1 notes + practice</li></ul>
-      ${pub?'<button class="pbtn" type="button" data-auth="signup">Start the free trial</button>':`<span class="pbtn" aria-disabled="true">${full?'Included':'Your current plan'}</span>`}</div>
+      <ul>${pub?'<li>One set from each section</li><li>One lesson PDF</li>':'<li>1 Section 1 set</li><li>1 Section 2 essay prompt and 1 resource theme</li><li>1 Section 3 set</li><li>Chemistry Lesson 1 notes + practice</li>'}</ul>
+      ${pub?'<button class="pbtn" type="button" data-auth="signup">Try it free</button>':`<span class="pbtn" aria-disabled="true">${full?'Included':'Your current plan'}</span>`}</div>
     ${paid.map(card).join('')}
   </div>
 
-  <div class="prsec"><h2>Price breakdown</h2><p>What each plan costs, side by side.</p>
+  ${pub?'':`<div class="prsec"><h2>Price breakdown</h2><p>What each plan costs, side by side.</p>
     <table class="prtable"><thead><tr><th></th>${paid.map(x=>`<th class="n${hl(x)}">${x.name}</th>`).join('')}</tr></thead><tbody>
       ${row('You pay',x=>x.months===1?`${money(x.price)} every month`:`${money(x.price)} every ${x.per}`)}
       ${row('Access per payment',x=>x.months===1?'1 month':x.months+' months')}
@@ -2223,9 +2209,9 @@ function renderPricing(targetId,pub){
       ${row('Per week',x=>money(x.price/(x.months*52/12)))}
       ${row('Total over 12 months',x=>money(x.mo*12),'total')}
       ${row('Saving vs monthly',x=>x.save>0?`<span class="save">${money(x.save*12/x.months)} a year (${x.pct}%)</span>`:'<span class="no">—</span>')}
-    </tbody></table></div>
+    </tbody></table></div>`}
 
-  <div class="prsec"><h2>What’s included</h2><p>The free trial against full access. Every paid plan includes everything.</p>
+  ${pub?'':`<div class="prsec"><h2>What’s included</h2><p>The free trial against full access. Every paid plan includes everything.</p>
     <table class="prtable"><thead><tr><th></th><th class="n">Free trial</th><th class="n hl">Any paid plan</th></tr></thead><tbody>
       <tr><td>Section 1 reasoning sets</td><td class="n">1</td><td class="n hl">${n('s1',81)}</td></tr>
       <tr><td>Section 2 essay prompts</td><td class="n">1</td><td class="n hl">${n('s2bank',24)}</td></tr>
@@ -2237,12 +2223,12 @@ function renderPricing(targetId,pub){
       <tr><td>Progress saved across devices</td><td class="n yes">✓</td><td class="n hl yes">✓</td></tr>
       <tr><td>Review mistakes</td><td class="n yes">✓</td><td class="n hl yes">✓</td></tr>
       <tr><td>MMI practice</td><td class="n no">—</td><td class="n hl">Coming soon</td></tr>
-    </tbody></table></div>
+    </tbody></table></div>`}
 
-  <div class="prsec"><h2>Questions</h2><div class="faq">
-    <details><summary>Which plan should I pick?</summary><p>Most students prepare for 3–6 months before a sitting, so the 6-month plan suits one sitting. If you’re starting early, sitting in both March and September, or might resit, the yearly plan is the best value.</p></details>
+  <div class="prsec"><h2>${pub?'FAQ':'Questions'}</h2><div class="faq">
+    ${pub?'':`<details><summary>Which plan should I pick?</summary><p>Most students prepare for 3–6 months before a sitting, so the 6-month plan suits one sitting. If you’re starting early, sitting in both March and September, or might resit, the yearly plan is the best value.</p></details>`}
     <details><summary>Can I cancel?</summary><p>Yes. Plans renew automatically at the end of each period until you cancel, and you keep full access until the end of the period you’ve already paid for.</p></details>
-    <details><summary>What happens to my trial progress?</summary><p>It stays. Everything you’ve answered on the free trial carries over when you upgrade.</p></details>
+    ${pub?'':`<details><summary>What happens to my trial progress?</summary><p>It stays. Everything you’ve answered on the free trial carries over when you upgrade.</p></details>`}
     <details><summary>How is payment handled?</summary><p>Securely by Stripe. Prognosis Prep never sees or stores your card details.</p></details>
     <details><summary>Is Prognosis Prep connected to ACER or Acuity Insights?</summary><p>No. GAMSAT® is a registered trademark of ACER and Casper® is a trademark of Acuity Insights. Prognosis Prep is independent and not affiliated with or endorsed by either.</p></details>
   </div></div>
