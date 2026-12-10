@@ -1466,6 +1466,25 @@ h1,h2,h3,.prhead p,.dashhd p{text-wrap:balance}
 @media(max-width:1500px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:820px;margin-inline:auto}}
 @media(max-width:640px){.plans{grid-template-columns:1fr!important}}
 .pempty{margin:0;color:var(--muted);font-size:15.5px}
+
+/* ---------- stacked fractions and question tables ---------- */
+.frac{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;margin:0 .15em;font-size:.9em;line-height:1.2;white-space:nowrap}
+.frac>span{display:block;padding:0 .2em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding-bottom:.12em}
+.frac>span:last-child{padding-top:.12em}
+.opt .frac{font-size:1em}
+.sqrt{display:inline-flex;align-items:stretch;vertical-align:middle;white-space:nowrap;margin:0 .1em}
+.sqrt .rs{display:flex;align-items:flex-end;font-size:1.3em;line-height:1;padding-right:.02em}
+.sqrt .rad{border-top:1.5px solid currentColor;padding:.1em .15em 0;display:inline-flex;align-items:center}
+.sqrt .rad .frac{margin:0;font-size:1em}
+.tblwrap{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.tblwrap table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:15.5px;line-height:1.45;font-variant-numeric:tabular-nums;margin:0}
+.tblwrap th{background:var(--soft);color:var(--ink);font-weight:600;text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:bottom}
+.tblwrap th:first-child,.tblwrap td:first-child{min-width:8em}
+.tblwrap td{padding:9px 14px;border-bottom:1px solid var(--line);color:var(--ink2);text-align:left;vertical-align:top}
+.tblwrap tr:last-child td{border-bottom:0}
+.tblwrap tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--soft) 55%,transparent)}
+@media(max-width:640px){.tblwrap table{font-size:15px}.tblwrap th,.tblwrap td{padding:8px 10px}}
 </style>
 </head>
 <body>
