@@ -1332,8 +1332,7 @@ body:not(.su) .seccard.mmicard{opacity:.7}body:not(.su) .seccard.mmicard .go{col
 .plan li{position:relative;padding-left:26px;font-size:15px;line-height:1.4}
 .plan li:before{content:'';position:absolute;left:0;top:3px;width:16px;height:16px;border-radius:50%;background:var(--ok-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f7d4f' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/10px no-repeat}
 .plan .pbtn{display:flex;justify-content:center;align-items:center;width:100%;padding:13px 16px;border-radius:12px;font-weight:700;font-size:16px;border:1px solid var(--line);background:var(--soft);color:var(--ink);text-decoration:none;cursor:pointer}
-.plan .pbtn.go{background:var(--pri);border-color:var(--pri);color:#fff}
-:root[data-theme="dark"] .plan .pbtn.go{color:#111}
+.plan .pbtn.go{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
 .plan .pbtn[aria-disabled="true"]{opacity:.6;cursor:default}
 .prsec{margin-top:40px}
 .prsec h2{font-size:22px;margin:0 0 6px}
@@ -1370,8 +1369,7 @@ body:not(.su) .seccard.mmicard{opacity:.7}body:not(.su) .seccard.mmicard .go{col
 .lpnav .links a:hover{color:var(--ink)}
 .lpnav .acts{margin-left:auto;display:flex;gap:10px;align-items:center}
 .lpbtn{border-radius:10px;padding:10px 18px;font-weight:700;font-size:15px;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
-.lpbtn.go{background:var(--pri);border-color:var(--pri);color:#fff}
-:root[data-theme="dark"] .lpbtn.go{color:#111}
+.lpbtn.go{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
 .lpwrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .lphero{padding:72px 0 40px;text-align:center}
 .lphero .eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pri);margin-bottom:14px}
@@ -1485,6 +1483,44 @@ h1,h2,h3,.prhead p,.dashhd p{text-wrap:balance}
 .tblwrap tr:last-child td{border-bottom:0}
 .tblwrap tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--soft) 55%,transparent)}
 @media(max-width:640px){.tblwrap table{font-size:15px}.tblwrap th,.tblwrap td{padding:8px 10px}}
+
+/* ================= legal pages + trademark notices ================= */
+.legalnav{display:inline-flex;gap:.35em;flex-wrap:wrap}
+.legalnav a,.legal a,.tmnote a{color:inherit;text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--line2)}
+.legalnav a:hover,.legal a:hover,.tmnote a:hover{color:var(--ink);text-decoration-color:currentColor}
+.sidefoot .legalnav{display:flex;margin:6px 4px 2px;font-size:11.5px;color:var(--muted)}
+.lpfoot .legalrow{margin-top:12px}
+.tmnote{display:flex;gap:12px;align-items:flex-start;max-width:760px;margin:26px auto 0;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--soft);color:var(--ink2);font-size:13.5px;line-height:1.55;text-align:left}
+.tmnote svg{flex:none;width:18px;height:18px;margin-top:2px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tmnote p{margin:0}.tmnote p+p{margin-top:6px;color:var(--muted)}
+#legal{position:fixed;inset:0;z-index:95;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch}
+#legal .lgbar{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+#legal .lgbarin{max-width:860px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#legal .lgbrand{font-family:var(--disp);font-weight:700;font-size:16px;color:var(--ink);margin-right:auto}
+#legal .lgtabs{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+#legal .lgtabs button{border:0;background:none;font:inherit;font-size:13.5px;font-weight:500;color:var(--muted);padding:6px 13px;border-radius:999px;cursor:pointer}
+#legal .lgtabs button:hover{color:var(--ink)}
+#legal .lgtabs button.on{background:var(--btn);color:var(--btn-ink)}
+#legal .lgclose{border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:13.5px;font-weight:500;padding:7px 14px;border-radius:999px;cursor:pointer}
+#legal .lgclose:hover{border-color:var(--line2)}
+#legal .lgbody{max-width:760px;margin:0 auto;padding:40px 20px 80px;color:var(--ink2);font-size:15.5px;line-height:1.7}
+#legal article h1{font-family:var(--disp);font-size:clamp(28px,4.4vw,38px);line-height:1.15;letter-spacing:-.01em;color:var(--ink);margin:0 0 8px}
+#legal .lgmeta{color:var(--muted);font-size:13.5px;margin:0 0 28px}
+#legal article h2{font-family:var(--disp);font-size:19px;color:var(--ink);margin:34px 0 8px;line-height:1.3}
+#legal article p{margin:0 0 12px}
+#legal article ul{margin:0 0 14px;padding-left:1.2em}
+#legal article li{margin:0 0 6px}
+#legal article strong{color:var(--ink);font-weight:600}
+#legal article a{color:var(--blue)}
+#legal .lgsum{border:1px solid var(--line);background:var(--panel);border-radius:var(--r-md);padding:16px 18px;margin:0 0 8px}
+#legal .lgsum p{margin:0 0 6px}#legal .lgsum ul{margin:0}
+#legal .lgtable{width:100%;border-collapse:collapse;margin:6px 0 16px;font-size:14.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+#legal .lgtable th,#legal .lgtable td{text-align:left;vertical-align:top;padding:10px 12px;border-top:1px solid var(--line)}
+#legal .lgtable th{background:var(--soft);color:var(--ink);font-weight:600;border-top:0}
+#legal .ph{background:color-mix(in srgb,#f59e0b 18%,transparent);color:var(--ink);border-radius:4px;padding:0 .2em;white-space:nowrap}
+#legal .lgtm{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+@media (max-width:620px){#legal .lgbarin{padding:10px 14px}#legal .lgtabs{order:3;width:100%;justify-content:space-between}#legal .lgtabs button{flex:1}#legal .lgbody{padding:28px 16px 64px;font-size:15px}}
+@media print{#legal{position:static}#legal .lgbar{display:none}}
 </style>
 </head>
 <body>
@@ -1534,6 +1570,7 @@ h1,h2,h3,.prhead p,.dashhd p{text-wrap:balance}
         </span></span>
       </div>
       <p class="legal">GAMSAT® is a registered trademark of ACER; Casper® is a trademark of Acuity Insights. Prognosis Prep is not affiliated with or endorsed by either.</p>
+      <p class="legal"><span class="legalnav"><a href="#terms" data-legal="terms">Terms</a> · <a href="#refunds" data-legal="refunds">Refunds</a> · <a href="#privacy" data-legal="privacy">Privacy</a></span></p>
       <button class="navi" id="logoutBtn"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Sign out</button>
     </div>
   </aside>
@@ -2003,7 +2040,7 @@ h1,h2,h3,.prhead p,.dashhd p{text-wrap:balance}
 
     <section class="lpsec" id="lpPricing"></section>
 
-    <footer class="lpfoot"><div class="row"><span>© <span id="lpYear"></span> Prognosis Prep</span><span>GAMSAT® is a registered trademark of the Australian Council for Educational Research (ACER). Casper® is a trademark of Acuity Insights Inc. Prognosis Prep is independent and is not affiliated with or endorsed by either.</span></div></footer>
+    <footer class="lpfoot"><div class="row"><span>© <span id="lpYear"></span> Prognosis Prep</span><span>GAMSAT® is a registered trademark of the Australian Council for Educational Research (ACER). Casper® is a trademark of Acuity Insights Inc. Prognosis Prep is independent and is not affiliated with or endorsed by either.</span></div><div class="row legalrow"><span class="legalnav"><a href="#terms" data-legal="terms">Terms</a> · <a href="#refunds" data-legal="refunds">Refunds</a> · <a href="#privacy" data-legal="privacy">Privacy</a></span></div></footer>
   </div>
 </div>
 
@@ -2026,6 +2063,7 @@ h1,h2,h3,.prhead p,.dashhd p{text-wrap:balance}
     <p class="authswitch" id="authForgot"><button id="forgotBtn" type="button">Forgot password?</button></p>
     <p class="authswitch" id="authSwitch"></p>
     <p class="legal">GAMSAT® is a registered trademark of the Australian Council for Educational Research (ACER). Casper® is a trademark of Acuity Insights Inc. Prognosis Prep is an independent study resource and is not affiliated with, sponsored by or endorsed by ACER, GEMPASS or Acuity Insights.</p>
+    <p class="legal">By creating an account you agree to our <a href="#terms" data-legal="terms">Terms of Service</a> and <a href="#privacy" data-legal="privacy">Privacy Policy</a>.</p>
   </div>
 </div>
 
@@ -2260,12 +2298,13 @@ function renderPricing(targetId,pub){
 
   <div class="prsec"><h2>${pub?'FAQ':'Questions'}</h2><div class="faq">
     ${pub?'':`<details><summary>Which plan should I pick?</summary><p>Most students prepare for 3–6 months before a sitting, so the 6-month plan suits one sitting. If you’re starting early, sitting in both March and September, or might resit, the yearly plan is the best value.</p></details>`}
-    <details><summary>Can I cancel?</summary><p>Yes. Plans renew automatically at the end of each period until you cancel, and you keep full access until the end of the period you’ve already paid for.</p></details>
+    <details><summary>Can I cancel?</summary><p>Yes. Plans renew automatically at the end of each period until you cancel, and you keep full access until the end of the period you’ve already paid for. See our <a href="#refunds" data-legal="refunds">Refund Policy</a>.</p></details>
     ${pub?'':`<details><summary>What happens to my trial progress?</summary><p>It stays. Everything you’ve answered on the free trial carries over when you upgrade.</p></details>`}
     <details><summary>How is payment handled?</summary><p>Securely by Stripe. Prognosis Prep never sees or stores your card details.</p></details>
     <details><summary>Is Prognosis Prep connected to ACER or Acuity Insights?</summary><p>No. GAMSAT® is a registered trademark of ACER and Casper® is a trademark of Acuity Insights. Prognosis Prep is independent and not affiliated with or endorsed by either.</p></details>
   </div></div>
-  <p class="prfoot">Prices are in Australian dollars.</p>`;
+  <div class="tmnote" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div><p><strong>Independent study resource.</strong> GAMSAT® is a registered trademark of the Australian Council for Educational Research (ACER). Casper® is a trademark of Acuity Insights Inc. Prognosis Prep is an independent study resource and is not affiliated with, sponsored by or endorsed by ACER, GEMSAS, GEMPASS or Acuity Insights. All practice questions, scenarios and lessons are written by Prognosis Prep and are not official test material.</p><p>Plans renew automatically until you cancel. No refunds for change of mind, but your rights under the Australian Consumer Law always apply. By buying a plan you agree to our <a href="#terms" data-legal="terms">Terms</a>, <a href="#refunds" data-legal="refunds">Refund Policy</a> and <a href="#privacy" data-legal="privacy">Privacy Policy</a>.</p></div></div>
+  <p class="prfoot">Prices are in Australian dollars and include GST where it applies.</p>`;
 }
 /* ---------- Public front page ---------- */
 function wireDemo(){
@@ -3162,6 +3201,207 @@ $('logoutBtn').addEventListener('click',logout);
   showLanding();
 
 })();
+})();
+</script>
+
+<div id="legal" class="hidden" role="dialog" aria-modal="true" aria-label="Legal information">
+  <div class="lgbar"><div class="lgbarin">
+    <span class="lgbrand">Prognosis Prep</span>
+    <nav class="lgtabs" aria-label="Legal documents"><button type="button" data-legal="terms">Terms</button><button type="button" data-legal="refunds">Refunds</button><button type="button" data-legal="privacy">Privacy</button></nav>
+    <button type="button" class="lgclose" id="legalClose">Close</button>
+  </div></div>
+  <div class="lgbody">
+<article data-doc="terms">
+<h1>Terms of Service</h1>
+<p class="lgmeta">Last updated 10 December 2026</p>
+<div class="lgsum"><p><strong>The short version</strong></p><ul>
+<li>Prognosis Prep is an independent study tool. It is not connected to ACER or Acuity Insights, and our questions are not official test material.</li>
+<li>Paid plans renew automatically until you cancel. Cancelling stops the next payment; you keep access until the end of the period you paid for.</li>
+<li>We don’t give refunds for change of mind, but your rights under the Australian Consumer Law always apply. See the <a href="#refunds" data-legal="refunds">Refund Policy</a>.</li>
+<li>Your account is for you alone. Please don’t share it or copy our questions.</li></ul></div>
+
+<h2>1. Who we are</h2>
+<p>Prognosis Prep (“we”, “us”) is operated by <span class="ph">[Business name]</span>, ABN <span class="ph">[ABN]</span>. You can contact us at <span class="ph">[contact email]</span>. These terms apply whenever you use prognosisprep.com.au or create an account (“the service”). By using the service you agree to them.</p>
+
+<h2>2. Independence and trademarks</h2>
+<p>GAMSAT® is a registered trademark of the Australian Council for Educational Research (ACER). Casper® is a trademark of Acuity Insights Inc. We use these names only to describe the tests our material helps you prepare for. Prognosis Prep is not affiliated with, sponsored by or endorsed by ACER, GEMSAS, GEMPASS or Acuity Insights. Every question, scenario, explanation and lesson on this site was written by us or comes from properly licensed or public-domain sources that we credit. None of it is official or leaked test content.</p>
+
+<h2>3. Your account</h2>
+<ul>
+<li>Use a real email address you can access. We use it to verify your account, reset your password and contact you about your subscription.</li>
+<li>Keep your password secret. You are responsible for activity on your account.</li>
+<li>One account is for one person. Sharing a login, or reselling access, is not allowed.</li>
+<li>If you are under 18, please get a parent or guardian’s permission before you buy a plan.</li>
+</ul>
+
+<h2>4. Free trial, plans and payment</h2>
+<ul>
+<li>The free trial costs nothing and needs no card. It includes a sample of each section.</li>
+<li>Paid plans (monthly, 6-monthly or yearly) give full access for the period shown at checkout. Prices are in Australian dollars and include GST where it applies.</li>
+<li><strong>Plans renew automatically</strong> at the end of each period, at the same price, until you cancel. If we change a price, we will email you before it applies to your next renewal, and you can cancel before then.</li>
+<li>Payments are processed by Stripe. We never see or store your full card details.</li>
+<li>You can cancel at any time from “Manage your plan” on the Pricing page, or by emailing us. Cancelling stops future payments; you keep access until the end of the period you have already paid for.</li>
+</ul>
+
+<h2>5. Refunds</h2>
+<p>Our <a href="#refunds" data-legal="refunds">Refund Policy</a> forms part of these terms. Nothing in these terms limits your rights under the Australian Consumer Law.</p>
+
+<h2>6. Using our content</h2>
+<p>We give you a personal, non-transferable licence to use the service for your own study while your account is active. You must not:</p>
+<ul>
+<li>copy, publish, sell or share our questions, answers, explanations, lessons or PDFs, including in study groups, forums or social media;</li>
+<li>scrape or bulk-download the service, or use its content to train or test AI models;</li>
+<li>try to get around the paywall, access other people’s accounts, or interfere with the site’s security or operation.</li>
+</ul>
+<p>We may suspend or close an account that breaks these rules. If we close a paid account for a serious breach, we are not required to refund the rest of the period, except where the law requires it.</p>
+
+<h2>7. What the service is, and isn’t</h2>
+<p>Prognosis Prep is practice material. We work hard to make it accurate and representative, but we can’t promise any particular score, interview offer or admission result. Scores, “quartile” estimates and AI feedback are practice guides only. Nothing on the site is medical, legal or financial advice. If you think an answer or explanation is wrong, please tell us and we will check and correct it.</p>
+
+<h2>8. Availability and changes</h2>
+<p>We aim to keep the service available at all times, but it may occasionally be down for maintenance or because of problems with our providers. We may add, update or remove questions and features over time. We will not reduce what a paid plan includes in a way that makes it substantially worse during a period you have already paid for.</p>
+
+<h2>9. Our responsibility to you</h2>
+<p>Our services come with guarantees that cannot be excluded under the Australian Consumer Law. Nothing in these terms excludes, restricts or changes those guarantees or any other right you have that cannot lawfully be excluded. Apart from those rights, and to the extent the law allows, we are not responsible for loss that was not reasonably foreseeable, or for loss caused by things outside our reasonable control.</p>
+
+<h2>10. Ending these terms</h2>
+<p>You can stop using the service and ask us to delete your account at any time (see the <a href="#privacy" data-legal="privacy">Privacy Policy</a>). Deleting an account does not by itself cancel a Stripe subscription, so please cancel your plan first.</p>
+
+<h2>11. Changes to these terms</h2>
+<p>We may update these terms. If a change materially affects paid subscribers, we will email you at least 14 days before it takes effect. The date at the top shows the latest version.</p>
+
+<h2>12. Governing law</h2>
+<p>These terms are governed by the laws of New South Wales, Australia. You and we submit to the non-exclusive jurisdiction of the courts of New South Wales.</p>
+
+<h2>13. Contact</h2>
+<p><span class="ph">[Business name]</span>, ABN <span class="ph">[ABN]</span>. Email <span class="ph">[contact email]</span>.</p>
+</article>
+<article data-doc="refunds" class="hidden">
+<h1>Refund Policy</h1>
+<p class="lgmeta">Last updated 10 December 2026</p>
+<div class="lgsum"><p><strong>The short version</strong></p><ul>
+<li>Try the free trial before you buy: we don’t give refunds if you simply change your mind.</li>
+<li>If the service has a problem, the Australian Consumer Law gives you rights that we always honour.</li>
+<li>You can cancel at any time to stop future payments.</li></ul></div>
+
+<h2>Change of mind</h2>
+<p>We do not offer refunds or partial refunds for change of mind. For example: you no longer need the service, you passed or withdrew from your exam, you didn’t use your plan, or you picked a longer plan than you needed. This is why the free trial lets you try every section before paying.</p>
+
+<h2>Your rights under the Australian Consumer Law</h2>
+<p>Our services come with guarantees that cannot be excluded under the Australian Consumer Law. They must be provided with acceptable care and skill, be fit for any purpose we told you they were for, and be delivered within a reasonable time. If we fail to meet a guarantee, what you are entitled to depends on whether the failure is major or minor.</p>
+<table class="lgtable"><thead><tr><th>Type of failure</th><th>What you’re entitled to</th></tr></thead><tbody>
+<tr><td><strong>Major failure</strong><br>For example, paid content is unavailable for an extended period, or the service is substantially different from what we described, and it can’t easily be fixed.</td>
+<td>You can cancel and get a refund for the unused part of your plan, or keep the service and get compensation for the drop in its value. You can also claim compensation for any other reasonably foreseeable loss caused by the failure.</td></tr>
+<tr><td><strong>Minor failure</strong><br>For example, a broken question, a wrong answer key or a feature that stops working.</td>
+<td>We will fix it, free of charge, within a reasonable time. If we don’t, or refuse to, you can cancel and get a refund for the unused part of your plan, or have it fixed elsewhere and recover the reasonable cost from us.</td></tr>
+</tbody></table>
+<p>Billing errors, such as being charged twice or charged after you cancelled, are always refunded in full.</p>
+
+<h2>How to ask for a refund</h2>
+<ul>
+<li>Email <span class="ph">[contact email]</span> from the address on your account. Tell us what went wrong and when.</li>
+<li>We will reply within 5 business days.</li>
+<li>Approved refunds go back to your original payment method through Stripe. Your bank usually shows them within 5–10 business days.</li>
+</ul>
+
+<h2>Cancelling</h2>
+<p>You can cancel at any time from “Manage your plan” on the Pricing page, or by emailing us. Cancelling stops the next renewal. You keep full access until the end of the period you’ve already paid for. Cancelling is not itself a refund.</p>
+
+<h2>Complaints</h2>
+<p>If you’re not happy with how we handled a request, please tell us first. You can also contact NSW Fair Trading (fairtrading.nsw.gov.au) or your local consumer protection agency.</p>
+</article>
+<article data-doc="privacy" class="hidden">
+<h1>Privacy Policy</h1>
+<p class="lgmeta">Last updated 10 December 2026</p>
+<div class="lgsum"><p><strong>The short version</strong></p><ul>
+<li>We collect only what we need to run your account: your name, email and study progress.</li>
+<li>No analytics, no advertising trackers, and we never sell your data.</li>
+<li><strong>Casper webcam and microphone practice stays on your device.</strong> Recordings are never uploaded to us.</li>
+<li>You can see, correct or delete your data at any time by emailing us.</li></ul></div>
+
+<h2>1. Who we are</h2>
+<p>Prognosis Prep is operated by <span class="ph">[Business name]</span>, ABN <span class="ph">[ABN]</span> (“we”, “us”). We handle personal information in line with the <em>Privacy Act 1988</em> (Cth) and the Australian Privacy Principles. Contact: <span class="ph">[contact email]</span>.</p>
+
+<h2>2. What we collect</h2>
+<table class="lgtable"><thead><tr><th>Information</th><th>Why we need it</th></tr></thead><tbody>
+<tr><td><strong>Account:</strong> your name and email address. Your password is stored by our authentication provider only as a one-way encrypted hash. We can’t see it.</td><td>To create your account, sign you in, verify your email and reset your password.</td></tr>
+<tr><td><strong>Study progress:</strong> the answers you choose, questions you flag, lessons you finish, your practice settings, and the text you type into Section 2 and Casper practice.</td><td>To mark your answers, show your progress and keep it in sync across devices.</td></tr>
+<tr><td><strong>Subscription:</strong> your plan, payment status, renewal dates and Stripe customer ID. Stripe collects your card details directly; we never receive them.</td><td>To give you access to paid content and manage your plan.</td></tr>
+<tr><td><strong>Technical:</strong> standard server logs kept by our hosting and database providers (such as IP address, browser type and request times).</td><td>Security, preventing abuse and fixing problems.</td></tr>
+<tr><td><strong>Messages:</strong> anything you send us by email.</td><td>To answer you.</td></tr>
+</tbody></table>
+<p>We don’t ask for sensitive information (such as health information), and we don’t use analytics, advertising or tracking cookies.</p>
+
+<h2>3. Casper webcam, microphone and AI marking</h2>
+<ul>
+<li><strong>Camera and microphone.</strong> The site only uses your camera and microphone after you allow it in your browser, and only during video practice. Recordings are kept in your browser’s memory on your own device so you can replay them. They are <strong>never uploaded</strong> to us or stored on our servers, and they are cleared when you close or reload the page. You can turn off access in your browser settings at any time.</li>
+<li><strong>Speech-to-text.</strong> If you use voice typing, your browser’s built-in speech recognition turns your speech into text. In some browsers (for example Google Chrome) the audio is sent to the browser maker’s own service to be transcribed, under that company’s privacy policy. We never receive the audio. The resulting text is treated like typed answers.</li>
+<li><strong>AI feedback.</strong> If you ask for AI marking of a typed Casper answer, the scenario, question and your answer are sent to Anthropic (the maker of Claude) to generate feedback. If you enter your own Anthropic API key, it is stored only in your browser and sent only to Anthropic. Don’t include personal details about yourself or others in practice answers.</li>
+</ul>
+
+<h2>4. Storage in your browser</h2>
+<p>We store a few small items in your browser’s local storage. These are your sign-in session token (only if you tick “keep me signed in”), your theme and practice preferences, a copy of your progress for offline use and, if you add one, your own AI key. These are not used for tracking and you can clear them at any time through your browser settings.</p>
+
+<h2>5. Who we share it with</h2>
+<p>We don’t sell, rent or trade personal information. We share it only with the service providers that run the site, and only as much as they need:</p>
+<ul>
+<li><strong>Supabase:</strong> account sign-in, database and email delivery for verification and password links.</li>
+<li><strong>Stripe:</strong> payments and subscription management.</li>
+<li><strong>GitHub Pages:</strong> website hosting.</li>
+<li><strong>Google Fonts:</strong> loads the site’s fonts, which shares your IP address with Google.</li>
+<li><strong>Anthropic:</strong> only if you use AI feedback (see section 3).</li>
+</ul>
+<p>We may also disclose information where the law requires it.</p>
+
+<h2>6. Overseas storage</h2>
+<p>Some of these providers store or process data outside Australia, including in the United States. We choose reputable providers that protect personal information to standards comparable to the Australian Privacy Principles.</p>
+
+<h2>7. Security</h2>
+<p>All traffic is encrypted with HTTPS. Database rules make sure each user can read only their own data. Paid content and answer keys are protected on the server. Only the site operator can see the account overview, and it never shows passwords. No system is perfectly secure. If a data breach is likely to cause you serious harm, we will notify you and the Office of the Australian Information Commissioner as the law requires.</p>
+
+<h2>8. How long we keep it</h2>
+<p>We keep your account and progress while your account is open. If you ask us to delete your account, we delete your account and progress within 30 days. Payment records are kept for 5 years because Australian tax law requires it. Server logs are kept by our providers for a limited time.</p>
+
+<h2>9. Your choices and rights</h2>
+<ul>
+<li><strong>Access and correction.</strong> Ask us for a copy of the information we hold about you, or to correct it.</li>
+<li><strong>Deletion.</strong> Ask us to delete your account and progress.</li>
+<li><strong>Emails.</strong> We send only account and billing emails. We will ask first before sending any marketing, and every marketing email will have an unsubscribe link.</li>
+</ul>
+<p>Email <span class="ph">[contact email]</span> from the address on your account. We will respond within 30 days.</p>
+
+<h2>10. Complaints</h2>
+<p>If you have a privacy concern, please contact us first and we’ll try to resolve it. If you’re not satisfied, you can complain to the Office of the Australian Information Commissioner at oaic.gov.au or on 1300 363 992.</p>
+
+<h2>11. Changes</h2>
+<p>We will update this policy if what we collect or how we use it changes. If the change is significant, we will email account holders. The date at the top shows the latest version.</p>
+</article>
+    <p class="lgtm">GAMSAT® is a registered trademark of the Australian Council for Educational Research (ACER). Casper® is a trademark of Acuity Insights Inc. Prognosis Prep is an independent study resource and is not affiliated with, sponsored by or endorsed by ACER, GEMSAS, GEMPASS or Acuity Insights. All practice questions, scenarios and lessons are written by Prognosis Prep and are not official test material.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var L=document.getElementById('legal'), DOCS=['terms','refunds','privacy'], prevHash='';
+  function show(d){
+    if(DOCS.indexOf(d)<0) d='terms';
+    L.querySelectorAll('[data-doc]').forEach(function(a){a.classList.toggle('hidden',a.dataset.doc!==d)});
+    L.querySelectorAll('.lgtabs [data-legal]').forEach(function(b){b.classList.toggle('on',b.dataset.legal===d);b.setAttribute('aria-current',b.dataset.legal===d?'page':'false')});
+    L.classList.remove('hidden'); L.scrollTop=0; document.title={terms:'Terms of Service',refunds:'Refund Policy',privacy:'Privacy Policy'}[d]+' · Prognosis Prep';
+    if(location.hash!=='#'+d){try{history.replaceState(null,'','#'+d)}catch(e){location.hash=d}}
+  }
+  function hide(){
+    L.classList.add('hidden'); document.title='Prognosis Prep';
+    if(DOCS.indexOf(location.hash.slice(1))>=0){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}
+  }
+  window.openLegal=show;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('[data-legal]'); if(!a) return;
+    e.preventDefault(); e.stopPropagation(); show(a.dataset.legal);
+  },true);
+  document.getElementById('legalClose').addEventListener('click',hide);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!L.classList.contains('hidden'))hide()});
+  window.addEventListener('hashchange',function(){var h=location.hash.slice(1); if(DOCS.indexOf(h)>=0) show(h)});
+  var h=location.hash.slice(1); if(DOCS.indexOf(h)>=0) show(h);
 })();
 </script>
 </body></html>
