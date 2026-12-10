@@ -1440,6 +1440,18 @@ input,textarea{caret-color:var(--blue)}
 @media (prefers-reduced-motion:reduce){#landing{scroll-behavior:auto}}
 @media (max-width:900px){.lpdemo-opts{grid-template-columns:repeat(2,minmax(0,1fr))}.lprows>div{grid-template-columns:1fr;gap:6px}ol.lpsteps{grid-template-columns:1fr;gap:22px}.lpdemo{padding:18px}}
 .linkbtn{background:none;border:0;padding:0;margin-left:4px;color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* Casper: high-scoring dot points */
+.hspts{margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:0 14px}
+.hspts>summary{cursor:pointer;list-style:none;padding:11px 0;font-weight:600;font-size:15px;color:var(--blue);display:flex;align-items:center;gap:8px}
+.hspts>summary::-webkit-details-marker{display:none}
+.hspts>summary::before{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.hspts[open]>summary::before{transform:rotate(45deg)}
+.hspts.open{padding:12px 14px;margin:10px 0 0}
+.hspts .ml{display:block;font-size:14px;font-weight:700;color:var(--blue);margin-bottom:6px}
+.hspts-l{margin:0 0 8px;padding-left:20px}.hspts-l li{font-size:15.5px;line-height:1.55;margin:4px 0;color:var(--ink2)}
+.hspts-shows{margin:0 0 12px;font-size:14px;color:var(--muted)}
+.hspts.open .hspts-shows{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -2640,7 +2652,7 @@ function renderCase(){
   body+=`<div class="scenario"><span class="slbl">${c.type==='video'?'Video scene':'Scenario'}</span>${c.role?`<b class="crole">${esc(c.role)}</b>`:''}${esc(c.scenario)}</div>`;
   if(c.type==='typed'){
     body+=`<div class="cbar"><span class="ctimer" id="cTimerEl">3:30</span><button class="fpill" id="cStartBtn">Pause</button><span class="sp" style="flex:1"></span><span class="cwc" id="cWc">0 words</span></div>`;
-    c.qs.forEach((q,i)=>{ body+=`<div class="qblock"><div class="ql"><span>Q${i+1}.</span> ${esc(q.stem)}</div><textarea class="cta" data-ans="${i}" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="Type your response…"></textarea></div>`; });
+    c.qs.forEach((q,i)=>{ body+=`<div class="qblock"><div class="ql"><span>Q${i+1}.</span> ${esc(q.stem)}</div><textarea class="cta" data-ans="${i}" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="Type your response…"></textarea>${ptsToggle(q)}</div>`; });
   } else {
     body+=`<div class="recwrap"><video class="recvid" id="recVid" autoplay muted playsinline></video><div class="cbar"><span class="ctimer" id="cTimerEl">${cfmt(VSECS)}</span><button class="btnk sm" id="recBtn">Begin scenario</button><span class="sp" style="flex:1"></span><span class="cwc" id="cWc">0 words</span></div><div id="recState" class="aistat">30 s to reflect, then 10 s to read and 1 min to answer each question.</div></div>`;
     c.qs.forEach((q,i)=>{ body+=`<div class="qblock vq" data-vq="${i}"><div class="ql"><span>Q${i+1}.</span> <span class="vstem">${esc(q.stem)}</span></div><textarea class="cta" data-ans="${i}" spellcheck="false" placeholder="Your transcript appears here."></textarea><div class="vrow"><button class="fpill" data-vplay="${i}" hidden>Watch answer</button><button class="fpill" data-vredo="${i}" hidden>Re-record</button></div></div>`; });
@@ -2713,11 +2725,13 @@ async function doMark(){
   results.forEach((r,i)=>{
     const q=(r.quartile||'Q3').toLowerCase().replace(/[^q1-4]/g,'');
     const bullets=(r.feedback||[]).map(x=>`<li>${esc(x)}</li>`).join('');
-    h+=`<div class="fbcard"><div class="fbq"><span class="quart ${q}">${esc(r.quartile||'Q3')}</span><b style="font-size:15.5px">Q${i+1}. ${esc(cCur.qs[i].stem)}</b></div><ul>${bullets}</ul><div class="modelans"><span class="ml">Model Q4 answer</span><p>${esc(r.model||cCur.qs[i].model)}</p></div></div>`;
+    h+=`<div class="fbcard"><div class="fbq"><span class="quart ${q}">${esc(r.quartile||'Q3')}</span><b style="font-size:15.5px">Q${i+1}. ${esc(cCur.qs[i].stem)}</b></div><ul>${bullets}</ul>${cCur.qs[i].points?`<div class="hspts open"><span class="ml">High-scoring points</span>${ptsList(cCur.qs[i])}</div>`:''}<div class="modelans"><span class="ml">Model Q4 answer</span><p>${esc(r.model||cCur.qs[i].model)}</p></div></div>`;
   });
   fb.innerHTML=h; try{fb.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
 }
-function showModels(){const fb=$('cFeedback');fb.innerHTML=cCur.qs.map((q,i)=>`<div class="fbcard"><b style="font-size:15.5px">Q${i+1}. ${esc(q.stem)}</b><div class="modelans"><span class="ml">Model Q4 answer</span><p>${esc(q.model)}</p></div></div>`).join('');}
+function ptsList(q){return q.points&&q.points.length?`<ul class="hspts-l">${q.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${q.shows?`<p class="hspts-shows">Shows: ${esc(q.shows)}</p>`:''}`:'';}
+function ptsToggle(q){return q.points&&q.points.length?`<details class="hspts"><summary>See high-scoring points</summary>${ptsList(q)}</details>`:'';}
+function showModels(){const fb=$('cFeedback');fb.innerHTML=cCur.qs.map((q,i)=>`<div class="fbcard"><b style="font-size:15.5px">Q${i+1}. ${esc(q.stem)}</b>${q.points?`<div class="hspts open"><span class="ml">High-scoring points</span>${ptsList(q)}</div>`:''}<div class="modelans"><span class="ml">Model Q4 answer</span><p>${esc(q.model)}</p></div></div>`).join('');}
 /* ---- video recording, timed like the real test ----
    scene → 30 s reflection → per question: 10 s to read, then 1 min recording that starts by itself and submits at 1:00 */
 const VSECS=60, VREFLECT=30, VREAD=10; let vQ=0, vPhase='idle', vTimerH=null, vRedo=false; const vClips={};
