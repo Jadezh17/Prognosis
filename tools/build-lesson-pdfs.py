@@ -94,8 +94,8 @@ def practice_html(L):
 def render(pw, htmltext, pdfpath, title):
     tmp = pathlib.Path(tempfile.gettempdir()) / (pdfpath.stem + '.html'); tmp.write_text(htmltext)
     pg = pw.new_page(); pg.goto(tmp.as_uri()); pg.wait_for_selector('body[data-ok]', timeout=10000)
-    hdr = f'<div style="font-size:7.5px;width:100%;padding:0 15mm;color:#6b7280;display:flex;justify-content:space-between"><span>Prognosis · GAMSAT® Section 3 {S["name"]}</span><span>{html.escape(title)}</span></div>'
-    ftr = '<div style="font-size:7.5px;width:100%;padding:0 15mm;color:#6b7280;display:flex;justify-content:space-between"><span>© Prognosis. For personal study only.</span><span><span class="pageNumber"></span>/<span class="totalPages"></span></span></div>'
+    hdr = f'<div style="font-size:7.5px;width:100%;padding:0 15mm;color:#6b7280;display:flex;justify-content:space-between"><span>Prognosis Prep · GAMSAT® Section 3 {S["name"]}</span><span>{html.escape(title)}</span></div>'
+    ftr = '<div style="font-size:7.5px;width:100%;padding:0 15mm;color:#6b7280;display:flex;justify-content:space-between"><span>© Prognosis Prep. For personal study only.</span><span><span class="pageNumber"></span>/<span class="totalPages"></span></span></div>'
     pg.pdf(path=str(pdfpath), format='A4', print_background=True, display_header_footer=True, header_template=hdr, footer_template=ftr,
            margin={'top': '16mm', 'bottom': '16mm', 'left': '15mm', 'right': '15mm'})
     pg.close(); tmp.unlink()

@@ -1,8 +1,8 @@
-# Prognosis
+# Prognosis Prep
 
 GAMSAT®, Casper® and MMI preparation: Section 1 practice, Section 2 essay themes and prompts, Section 3 science practice and notes, Casper scenarios and MMI stations.
 
-GAMSAT® is a registered trademark of the Australian Council for Educational Research (ACER). Casper® is a trademark of Acuity Insights Inc. Prognosis is an independent study resource and is not affiliated with, sponsored by or endorsed by ACER, GEMPASS or Acuity Insights.
+GAMSAT® is a registered trademark of the Australian Council for Educational Research (ACER). Casper® is a trademark of Acuity Insights Inc. Prognosis Prep is an independent study resource and is not affiliated with, sponsored by or endorsed by ACER, GEMPASS or Acuity Insights.
 
 ## How it fits together
 
