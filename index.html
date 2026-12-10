@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<!-- Icons adapted from Lucide (https://lucide.dev). ISC License: Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022. Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies. -->
 <style>
 :root{
   --sans:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
@@ -1279,10 +1280,11 @@ h2.sectitle{margin:26px 0 14px}
 .sidefoot .legal{text-align:left;margin:10px 4px 0;font-size:11.5px}
 
 /* MMI locked: coming soon */
-.mmisoon .subview,.mmisoon .plab,.mmisoon .pbar2,#mmisub{display:none!important}
+body:not(.su) .mmisoon .subview,body:not(.su) .mmisoon .plab,body:not(.su) .mmisoon .pbar2,body:not(.su) #mmisub,body:not(.su) #caspersub{display:none!important}
+body.su .soonbox,body.su .navi .soonpill,body.su .soononly{display:none!important}body:not(.su) .suonly{display:none!important}
 .soonbox{margin:8px 0 24px;padding:28px 28px 26px;border:1px dashed var(--line);border-radius:14px;background:var(--panel)}
 .soonbox h2{margin:0 0 8px;font-size:22px}.soonbox p{margin:0 0 16px;color:var(--ink2);max-width:60ch;line-height:1.5}
-.seccard.mmicard{opacity:.7}.seccard.mmicard .go{color:var(--muted)}
+body:not(.su) .seccard.mmicard{opacity:.7}body:not(.su) .seccard.mmicard .go{color:var(--muted)}
 .navi .soonpill{margin-left:auto;font-size:11px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
 
 /* Bigger tiles that fill the screen */
@@ -1302,6 +1304,60 @@ h2.sectitle{margin:26px 0 14px}
 .caserow{padding:26px 28px!important;min-height:96px}
 @media (max-width:1280px){#pageHome .secgrid{grid-template-columns:repeat(2,1fr)}#pageHome .seccard{min-height:240px}.topics,#s3topics{grid-template-columns:repeat(2,1fr)!important}.ccard{min-height:190px}}
 @media (max-width:760px){#pageHome .secgrid,.topics,#s3topics{grid-template-columns:1fr!important}#pageHome .seccard,.ccard{min-height:0}}
+
+/* ---------- Plans & pricing ---------- */
+.navi .uppill{margin-left:auto;font-size:11px;font-weight:700;color:var(--pri);background:var(--pri-bg);border-radius:999px;padding:2px 9px}
+.navi .uppill.full{color:var(--ok);background:var(--ok-bg)}
+#pagePricing{max-width:1080px}
+.prhead{text-align:center;margin:6px auto 26px;max-width:640px}
+.prhead .eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--pri);margin-bottom:8px}
+.prhead h1{margin:0 0 10px;font-size:clamp(28px,3.4vw,40px);line-height:1.1}
+.prhead p{margin:0;color:var(--muted);font-size:17px}
+.plstat{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:7px 14px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:14.5px;font-weight:600}
+.plstat i{width:8px;height:8px;border-radius:50%;background:var(--pri)}
+.plstat.full i{background:var(--ok)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px 24px 24px;box-shadow:var(--shadow)}
+.plan.best{border:2px solid var(--pri);box-shadow:0 14px 38px color-mix(in srgb,var(--pri) 18%,transparent)}
+.plan .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--pri);color:#fff;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px;white-space:nowrap}
+:root[data-theme="dark"] .plan .badge{color:#111}
+.plan h3{margin:0 0 4px;font-size:19px}
+.plan .pdesc{margin:0 0 16px;color:var(--muted);font-size:14.5px;min-height:40px}
+.plan .price{display:flex;align-items:baseline;gap:6px;margin-bottom:4px}
+.plan .price b{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.plan .price span{color:var(--muted);font-size:15px}
+.plan .pnote{min-height:44px;margin:0 0 18px;font-size:14px;color:var(--muted)}
+.plan .pnote em{font-style:normal;color:var(--ok);font-weight:700}
+.plan ul{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-direction:column;gap:9px;flex:1}
+.plan li{position:relative;padding-left:26px;font-size:15px;line-height:1.4}
+.plan li:before{content:'';position:absolute;left:0;top:3px;width:16px;height:16px;border-radius:50%;background:var(--ok-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f7d4f' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/10px no-repeat}
+.plan .pbtn{display:flex;justify-content:center;align-items:center;width:100%;padding:13px 16px;border-radius:12px;font-weight:700;font-size:16px;border:1px solid var(--line);background:var(--soft);color:var(--ink);text-decoration:none;cursor:pointer}
+.plan .pbtn.go{background:var(--pri);border-color:var(--pri);color:#fff}
+:root[data-theme="dark"] .plan .pbtn.go{color:#111}
+.plan .pbtn[aria-disabled="true"]{opacity:.6;cursor:default}
+.prsec{margin-top:40px}
+.prsec h2{font-size:22px;margin:0 0 6px}
+.prsec>p{margin:0 0 16px;color:var(--muted)}
+.prtable{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:15.5px}
+.prtable th,.prtable td{padding:13px 18px;text-align:left;border-bottom:1px solid var(--line)}
+.prtable tr:last-child td{border-bottom:0}
+.prtable th{background:var(--soft);font-size:13.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.prtable td.n,.prtable th.n{text-align:center;width:22%}
+.prtable td.hl,.prtable th.hl{background:color-mix(in srgb,var(--pri) 7%,transparent);font-weight:700}
+.prtable .yes{color:var(--ok);font-weight:700}.prtable .no{color:var(--muted)}
+.prtable tr.total td{font-weight:800;font-size:16.5px}
+.prtable .save{color:var(--ok)}
+.faq{display:flex;flex-direction:column;gap:10px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.faq summary{cursor:pointer;font-weight:700;font-size:16px}
+.faq details p{margin:10px 0 2px;color:var(--ink2);line-height:1.55}
+.prfoot{margin:22px 0 8px;text-align:center;color:var(--muted);font-size:13.5px}
+#toast.act{pointer-events:auto}
+#toast .tgo{margin-left:10px;background:none;border:0;color:#8ab4f8;font-weight:700;font-size:15px;cursor:pointer;padding:0}
+.plans.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.plans.four .plan{padding:24px 18px 20px}.plans.four .price b{font-size:38px}
+.plan .badge.soft{background:var(--ok-bg);color:var(--ok)}
+@media (max-width:1180px){.plans.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.plans,.plans.four{grid-template-columns:1fr}.plan .pdesc,.plan .pnote{min-height:0}.prtable td,.prtable th{padding:11px 12px}}
 </style>
 </head>
 <body>
@@ -1327,7 +1383,7 @@ h2.sectitle{margin:26px 0 14px}
         <button data-sub="resources">Resources</button>
         <button data-sub="practice">Practice</button>
       </div>
-      <button class="navi" data-page="casper"><svg viewBox="0 0 24 24"><path d="M15 10a3 3 0 1 0-6 0v3a3 3 0 0 0 6 0z"/><path d="M19 10v3a7 7 0 0 1-14 0v-3"/><path d="M12 20v3"/></svg>Casper<svg class="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button class="navi" data-page="casper"><svg viewBox="0 0 24 24"><path d="M15 10a3 3 0 1 0-6 0v3a3 3 0 0 0 6 0z"/><path d="M19 10v3a7 7 0 0 1-14 0v-3"/><path d="M12 20v3"/></svg>Casper<span class="soonpill">Soon</span><svg class="chev suonly" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
       <div class="subnav" id="caspersub">
         <button data-sub="guide">Guide</button>
         <button data-sub="practice">Practice</button>
@@ -1339,6 +1395,7 @@ h2.sectitle{margin:26px 0 14px}
       </div>
       <div class="lbl">Track</div>
       <button class="navi hidden" id="adminNav" data-page="admin"><svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Super user</button>
+      <button class="navi" data-page="pricing"><svg viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Plans &amp; pricing<span class="uppill" id="planPill">Trial</span></button>
       <button class="navi" id="mistakesBtn"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg>Review mistakes</button>
     </nav>
     <div class="grow"></div>
@@ -1402,17 +1459,17 @@ h2.sectitle{margin:26px 0 14px}
             <p>Video lessons and summary notes for the science you need.</p>
             <span class="go">Open lessons</span>
           </button>
-          <button class="seccard" data-go="casper">
-            <div class="top"><span class="tag">Casper</span></div>
+          <button class="seccard mmicard" data-go="casper">
+            <div class="top"><span class="tag">Casper</span><span class="stp none soononly">Coming soon</span></div>
             <div class="hrow"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M15 10a3 3 0 1 0-6 0v3a3 3 0 0 0 6 0z"/><path d="M19 10v3a7 7 0 0 1-14 0v-3"/><path d="M12 20v3"/></svg></span><h3>Situational Judgement</h3></div>
             <p>3 sets of 11 scenarios, video and typed, timed like the real test.</p>
-            <span class="go">Open guide</span>
+            <span class="go"><span class="soononly">Coming soon</span><span class="suonly">Open guide</span></span>
           </button>
           <button class="seccard mmicard" data-go="mmi">
-            <div class="top"><span class="tag">MMI</span><span class="stp none">Coming soon</span></div>
+            <div class="top"><span class="tag">MMI</span><span class="stp none soononly">Coming soon</span></div>
             <div class="hrow"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg></span><h3>Multiple Mini Interview</h3></div>
             <p>Timed stations with interviewer follow-ups and a self-check.</p>
-            <span class="go">Coming soon</span>
+            <span class="go"><span class="soononly">Coming soon</span><span class="suonly">Open stations</span></span>
           </button>
         </div>
       </section>
@@ -1568,7 +1625,7 @@ h2.sectitle{margin:26px 0 14px}
         <h2 class="sectitle" id="s3prac">
           <span>Practice</span>
           <div class="controls">
-            <div class="seg" role="group" aria-label="Mode"><button data-smode="tutor" class="on">Tutor</button><button data-smode="exam">Timed</button></div>
+            <span class="muted" style="font-size:14.5px">Answers are marked as you go</span>
           </div>
         </h2>
         <div class="topics" id="s3topics"></div>
@@ -1586,7 +1643,7 @@ h2.sectitle{margin:26px 0 14px}
           <div class="art" aria-hidden="true"><svg viewBox="0 0 260 200"><circle cx="130" cy="96" r="96" fill="var(--pri-bg)"/><rect x="44" y="52" width="104" height="66" rx="18" fill="#5b5fe0"/><path d="M70 118l-8 22 28-22z" fill="#5b5fe0"/><path d="M68 76h56M68 94h38" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect x="118" y="92" width="100" height="62" rx="18" fill="#3cc8a8"/><path d="M196 154l10 20-30-20z" fill="#3cc8a8"/><circle cx="146" cy="123" r="6" fill="#fff"/><circle cx="168" cy="123" r="6" fill="#fff"/><circle cx="190" cy="123" r="6" fill="#fff"/><circle cx="214" cy="58" r="16" fill="#f07c6a"/><path d="M214 49v10l6 4" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></svg></div>
         </div>
 
-        <div class="soonbox"><h2>Coming soon</h2><p>MMI practice is being finished and will open here soon: timed stations, interviewer follow-up questions and a self-check for each station. Your subscription will include it.</p><button class="btnk sm" data-go="casper">Practise Casper® in the meantime</button></div>
+        <div class="soonbox"><h2>Coming soon</h2><p>MMI practice is being finished and will open here soon: timed stations, interviewer follow-up questions and a self-check for each station. Your subscription will include it.</p><button class="btnk sm" data-go="s1">Practise Section 1 in the meantime</button></div>
         <div class="subview" data-view="guide">
           <h2 class="sectitle"><span>Guide</span></h2>
           <div class="cgrid">
@@ -1719,7 +1776,7 @@ h2.sectitle{margin:26px 0 14px}
         <div id="adminBody"></div>
       </section>
 
-      <section id="pageCasper" class="hidden">
+      <section id="pageCasper" class="hidden mmisoon">
         <button class="crumb" data-go="home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Back to Home</button>
         <div class="pagehd">
           <span class="blob"></span>
@@ -1730,6 +1787,8 @@ h2.sectitle{margin:26px 0 14px}
           </div>
           <div class="art" aria-hidden="true"><svg viewBox="0 0 260 200" ><circle cx="130" cy="80" r="100" fill="var(--pri-bg)"/><path d="M70 110V96a60 60 0 0 1 120 0v14" fill="none" stroke="#5b5fe0" stroke-width="12" stroke-linecap="round"/><rect x="56" y="100" width="28" height="52" rx="12" fill="#3cc8a8"/><rect x="48" y="108" width="12" height="36" rx="6" fill="#f07c6a"/><rect x="176" y="100" width="28" height="52" rx="12" fill="#3cc8a8"/><rect x="200" y="108" width="12" height="36" rx="6" fill="#f07c6a"/><rect x="106" y="62" width="48" height="84" rx="24" fill="#9ea2f3"/><path d="M118 88h24M118 100h24M118 112h24" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M96 120a34 34 0 0 0 68 0" fill="none" stroke="#5b5fe0" stroke-width="6" stroke-linecap="round"/><path d="M130 154v22M108 180h44" stroke="#5b5fe0" stroke-width="8" stroke-linecap="round"/></svg></div>
         </div>
+
+        <div class="soonbox"><h2>Coming soon</h2><p>Casper® practice is being finished and will open here soon: timed video and typed scenarios, model answers and feedback. Your subscription will include it.</p><button class="btnk sm" data-go="s1">Practise Section 1 in the meantime</button></div>
 
         <div class="subview" data-view="guide">
           <h2 class="sectitle" id="casperguide"><span>Guide</span></h2>
@@ -1759,6 +1818,11 @@ h2.sectitle{margin:26px 0 14px}
       </section>
 
       <!-- PROGRESS -->
+      <section id="pagePricing" class="hidden">
+        <button class="crumb" data-go="home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Back to Home</button>
+        <div id="pricingBody"></div>
+      </section>
+
       <section id="pageProgress" class="hidden"></section>
 
     </div>
@@ -1831,7 +1895,7 @@ h2.sectitle{margin:26px 0 14px}
   </div>
   <div class="efoot">
     <button class="xbtn flagbtn" id="flagBtn" title="Flag">⚑</button>
-    <span class="kbd">A–D choose · Enter check/next · ← → move · F flag</span>
+    <span class="kbd">A–D choose · Enter next · ← → move · F flag</span>
     <span class="sp"></span>
     <button class="btnk ghost sm" id="prevBtn">← Previous</button>
     <button class="btnk sm" id="mainBtn">Check answer</button>
@@ -1923,7 +1987,17 @@ async function loadRemote(){const rows=await sbRest('progress?select=data&user_i
 function supaSave(){ if(!useSupa||!sbSess||!sbUser) return; const data={a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null,s2:S.s2||{},cas:S.cas||{}};
   sbRest('progress',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sbUser.id,data,updated_at:new Date().toISOString()})}).catch(async e=>{ if(/\b401\b/.test(String(e))&&await refreshSess()) supaSave(); }); }
 /* ---- paid content: rows come from Supabase; the database only returns free rows or rows the subscription covers ---- */
-const SUBSCRIBE_URL='';   /* put your Stripe payment link or pricing page here when it's ready */
+/* ---- Plans & pricing: change prices and add your Stripe links here ----
+   link:   a Stripe Payment Link for that plan (Stripe > Payment Links). The page adds the student's
+           account id and email to it, so the webhook knows who paid.
+   portal: your Stripe customer portal link, where subscribers manage or cancel their plan. */
+const PLANS={
+  cur:'A$',
+  monthly:{price:20,  months:1,  link:''},
+  half:   {price:72,  months:6,  link:''},
+  yearly: {price:120, months:12, link:''},
+  portal:''
+};
 let ACCESS={access:false,totals:{}}, PDFOK=new Set(), contentErr='';
 const pendingGrades={};
 async function sbCall(path,opt){try{return await sbRest(path,opt);}catch(e){if(/\b401\b/.test(String(e))&&await refreshSess())return await sbRest(path,opt);throw e;}}
@@ -1953,18 +2027,90 @@ async function loadContent(){
   try{ACCESS=await sbCall('rpc/my_access',{method:'POST',body:'{}'})||ACCESS;}catch(e){}
   renderPaywall();
 }
+/* ---------- Plans & pricing page ---------- */
+function money(n){return PLANS.cur+(Math.round(n*100)%100?n.toFixed(2):String(Math.round(n)));}
+function updatePlanPill(){const p=$('planPill');if(!p)return;p.textContent=ACCESS.access?'Full':'Trial';p.classList.toggle('full',!!ACCESS.access);}
+function planLink(kind){const l=PLANS[kind]&&PLANS[kind].link;if(!l)return '';const q=new URLSearchParams();if(sbUser&&sbUser.id)q.set('client_reference_id',sbUser.id);if(sbUser&&sbUser.email)q.set('prefilled_email',sbUser.email);return l+(l.includes('?')?'&':'?')+q.toString();}
+function renderPricing(){
+  const el=$('pricingBody'); if(!el) return; updatePlanPill();
+  const t=ACCESS.totals||{}, full=!!ACCESS.access, m=PLANS.monthly.price;
+  const paid=[['monthly','Monthly','Full access, billed every month. Cancel any time.','month'],
+              ['half','6 months','Covers a typical study run for one sitting.','6 months'],
+              ['yearly','Yearly','Full access for 12 months. Ideal for two sittings or an early start.','year']]
+    .map(([k,name,desc,per])=>{const pl=PLANS[k],mo=pl.price/pl.months,save=m*pl.months-pl.price;return {k,name,desc,per,price:pl.price,months:pl.months,mo,save,pct:Math.round(100*save/(m*pl.months))};});
+  const until=ACCESS.until?new Date(ACCESS.until).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}):'';
+  const stat=full?`<div class="plstat full"><i></i>You have full access${until?' · renews or ends '+esc(until):''}</div>`
+                 :`<div class="plstat"><i></i>You’re on the free trial</div>`;
+  const btn=(kind,label)=>{
+    if(full) return PLANS.portal?`<a class="pbtn" href="${esc(PLANS.portal)}" target="_blank" rel="noopener">Manage your plan</a>`:`<span class="pbtn" aria-disabled="true">Included in your plan</span>`;
+    const l=planLink(kind); return l?`<a class="pbtn go" href="${esc(l)}" target="_blank" rel="noopener">${label}</a>`:`<span class="pbtn go" aria-disabled="true" title="Payments aren’t switched on yet">Opening soon</span>`;};
+  const n=(k,d)=>t[k]||d, lessons=Math.round(n('pdf',74)/2);
+  const everything=[`All ${n('s1',81)} Section 1 reasoning sets`,`All ${n('s2bank',24)} Section 2 essay prompts and ${n('s2theme',24)} resource themes`,`All ${n('s3',70)} Section 3 science sets`,'Casper® practice when it opens',`${lessons} science and maths lessons (PDF)`,'Every answer marked with an explanation'];
+  const best=paid.reduce((a,b)=>b.mo<a.mo?b:a);
+  const card=x=>`<div class="plan${x===best?' best':''}">${x===best?`<span class="badge">Best value · save ${x.pct}%</span>`:x.save>0?`<span class="badge soft">Save ${x.pct}%</span>`:''}
+      <h3>${x.name}</h3><p class="pdesc">${x.desc}</p>
+      <div class="price"><b>${money(x.price)}</b><span>/ ${x.per}</span></div>
+      <p class="pnote">${x.months>1?`Works out to ${money(x.mo)} a month. <em>You save ${money(x.save)}.</em>`:`${money(x.price*6)} for 6 months, ${money(x.price*12)} for a year.`}</p>
+      <ul>${everything.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>${btn(x.k,'Choose '+x.name.toLowerCase())}</div>`;
+  const hl=x=>x===best?' hl':'';
+  const row=(label,f,cls='')=>`<tr class="${cls}"><td>${label}</td>${paid.map(x=>`<td class="n${hl(x)}">${f(x)}</td>`).join('')}</tr>`;
+  el.innerHTML=`
+  <div class="prhead"><span class="eyebrow">Plans &amp; pricing</span><h1>Unlock every question</h1>
+    <p>Try one item from every section for free. Upgrade when you’re ready for the full bank.</p>${stat}</div>
+  <div class="plans four">
+    <div class="plan"><h3>Free trial</h3><p class="pdesc">A taste of every section, no card needed.</p>
+      <div class="price"><b>${PLANS.cur}0</b><span>forever</span></div><p class="pnote">Your progress carries over if you upgrade.</p>
+      <ul><li>1 Section 1 set</li><li>1 Section 2 essay prompt and 1 resource theme</li><li>1 Section 3 set</li><li>Chemistry Lesson 1 notes + practice</li></ul>
+      <span class="pbtn" aria-disabled="true">${full?'Included':'Your current plan'}</span></div>
+    ${paid.map(card).join('')}
+  </div>
+
+  <div class="prsec"><h2>Price breakdown</h2><p>What each plan costs, side by side.</p>
+    <table class="prtable"><thead><tr><th></th>${paid.map(x=>`<th class="n${hl(x)}">${x.name}</th>`).join('')}</tr></thead><tbody>
+      ${row('You pay',x=>x.months===1?`${money(x.price)} every month`:`${money(x.price)} every ${x.per}`)}
+      ${row('Access per payment',x=>x.months===1?'1 month':x.months+' months')}
+      ${row('Per month',x=>money(x.mo))}
+      ${row('Per week',x=>money(x.price/(x.months*52/12)))}
+      ${row('Total over 12 months',x=>money(x.mo*12),'total')}
+      ${row('Saving vs monthly',x=>x.save>0?`<span class="save">${money(x.save*12/x.months)} a year (${x.pct}%)</span>`:'<span class="no">—</span>')}
+    </tbody></table></div>
+
+  <div class="prsec"><h2>What’s included</h2><p>The free trial against full access. Every paid plan includes everything.</p>
+    <table class="prtable"><thead><tr><th></th><th class="n">Free trial</th><th class="n hl">Any paid plan</th></tr></thead><tbody>
+      <tr><td>Section 1 reasoning sets</td><td class="n">1</td><td class="n hl">${n('s1',81)}</td></tr>
+      <tr><td>Section 2 essay prompts</td><td class="n">1</td><td class="n hl">${n('s2bank',24)}</td></tr>
+      <tr><td>Section 2 resource themes</td><td class="n">1</td><td class="n hl">${n('s2theme',24)}</td></tr>
+      <tr><td>Section 3 science sets</td><td class="n">1</td><td class="n hl">${n('s3',70)}</td></tr>
+      <tr><td>Casper® practice</td><td class="n no">—</td><td class="n hl">Coming soon</td></tr>
+      <tr><td>Science &amp; maths lessons (PDF)</td><td class="n">1</td><td class="n hl">${lessons}</td></tr>
+      <tr><td>Answers marked with explanations</td><td class="n yes">✓</td><td class="n hl yes">✓</td></tr>
+      <tr><td>Progress saved across devices</td><td class="n yes">✓</td><td class="n hl yes">✓</td></tr>
+      <tr><td>Review mistakes</td><td class="n yes">✓</td><td class="n hl yes">✓</td></tr>
+      <tr><td>MMI practice</td><td class="n no">—</td><td class="n hl">Coming soon</td></tr>
+    </tbody></table></div>
+
+  <div class="prsec"><h2>Questions</h2><div class="faq">
+    <details><summary>Which plan should I pick?</summary><p>Most students prepare for 3–6 months before a sitting, so the 6-month plan suits one sitting. If you’re starting early, sitting in both March and September, or might resit, the yearly plan is the best value.</p></details>
+    <details><summary>Can I cancel?</summary><p>Yes. Plans renew automatically at the end of each period until you cancel, and you keep full access until the end of the period you’ve already paid for.</p></details>
+    <details><summary>What happens to my trial progress?</summary><p>It stays. Everything you’ve answered on the free trial carries over when you upgrade.</p></details>
+    <details><summary>How is payment handled?</summary><p>Securely by Stripe. Prognosis never sees or stores your card details.</p></details>
+    <details><summary>Is Prognosis connected to ACER or Acuity Insights?</summary><p>No. GAMSAT® is a registered trademark of ACER and Casper® is a trademark of Acuity Insights. Prognosis is independent and not affiliated with or endorsed by either.</p></details>
+  </div></div>
+  <p class="prfoot">Prices are in Australian dollars.</p>`;
+}
 function renderPaywall(){
   document.querySelectorAll('[data-pdf]').forEach(a=>a.classList.toggle('locked',!PDFOK.has(a.dataset.pdf)));
   const el=$('paywall'); if(!el) return;
   if(contentErr){el.className='paywall err';el.innerHTML=esc(contentErr);return;}
+  updatePlanPill();
   if(ACCESS.access){el.className='paywall hidden';el.innerHTML='';return;}
   const t=ACCESS.totals||{}, part=(n,k,label)=>t[k]?`${n} of ${t[k]} ${label}`:'';
-  const bits=[part(U.length,'s1','Section 1 sets'),part(SCI.length,'s3','Section 3 sets'),part(S2BANK.A.length+S2BANK.B.length,'s2bank','Section 2 essay prompts'),part(CASES.length,'casper','Casper scenarios')].filter(Boolean);
+  const bits=[part(U.length,'s1','Section 1 sets'),part(SCI.length,'s3','Section 3 sets'),part(S2BANK.A.length+S2BANK.B.length,'s2bank','Section 2 essay prompts')].filter(Boolean);
   el.className='paywall';
   el.innerHTML=`<div><b>You’re using the free sample.</b> <span>${esc(bits.join(' · '))}${bits.length?'. ':''}Subscribe to unlock every question, essay theme, scenario and PDF.</span></div>`+
-    (SUBSCRIBE_URL?`<a class="btnk sm" href="${esc(SUBSCRIBE_URL)}" target="_blank" rel="noopener">Subscribe</a>`:`<span class="pwsoon">Subscriptions open soon</span>`);
+    `<button class="btnk sm pri" data-go="pricing" type="button">See plans</button>`;
 }
-function toast(msg){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t);}t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),4000);}
+function toast(msg){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t);}t.textContent=msg;const up=/subscribe/i.test(msg)&&!ACCESS.access;t.classList.toggle('act',up);if(up){const b=document.createElement('button');b.className='tgo';b.type='button';b.dataset.go='pricing';b.textContent='See plans →';b.onclick=()=>t.classList.remove('show');t.appendChild(b);}t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),up?6000:4000);}
 /* Grade on the server: the correct answer and explanation only arrive after the student has answered. */
 function gradeQ(id,L){
   const p=sbCall('rpc/check_answer',{method:'POST',body:JSON.stringify({p_qid:id,p_choice:L})}).then(r=>{
@@ -2055,7 +2201,7 @@ function renderSection1(){
 
 /* Section 3 (learning resources) is static HTML — no render needed */
 
-$('topics').addEventListener('click',e=>{const b=e.target.closest('[data-startcat]'); if(b){const cid=b.dataset.startcat; const ids=U.filter(u=>u.cat===cid).flatMap(u=>u.qs.map(q=>q.id)); const c=CATS.find(x=>x.id===cid); startT(ids, c?c.name:'Topic', S1PACE);}});
+$('topics').addEventListener('click',e=>{const b=e.target.closest('[data-startcat]'); if(b){const cid=b.dataset.startcat; const ids=U.filter(u=>u.cat===cid).flatMap(u=>u.qs.map(q=>q.id)); const c=CATS.find(x=>x.id===cid); start(ids, c?c.name:'Topic', 'tutor');}});
 function shuffled(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
 /* GAMSAT pace: Section 1 = 62 questions in 100 min (~1.6 min each); Section 3 = 75 in 150 min (2 min each). */
 const S1PACE=1.6, S3PACE=2;
@@ -2224,7 +2370,7 @@ function renderS3Practice(){
 }
 function startS3Timed(mins){startGroupsTimed(SCI,S3PACE,mins,'Section 3 timed');}
 (function wireS3(){
-  const t=$('s3topics'); if(t) t.addEventListener('click',e=>{const b=e.target.closest('[data-scisubj]');if(!b)return;const s=SCISUBJ.find(x=>x.id===b.dataset.scisubj);const ids=SCI.filter(u=>u.subject===b.dataset.scisubj).flatMap(u=>u.qs.map(q=>q.id));if(ids.length)start(ids,s?s.name:'Science');});
+  const t=$('s3topics'); if(t) t.addEventListener('click',e=>{const b=e.target.closest('[data-scisubj]');if(!b)return;const s=SCISUBJ.find(x=>x.id===b.dataset.scisubj);const ids=SCI.filter(u=>u.subject===b.dataset.scisubj).flatMap(u=>u.qs.map(q=>q.id));if(ids.length)start(ids,s?s.name:'Science','tutor');});
   document.querySelectorAll('#pageS3 [data-smode]').forEach(b=>b.addEventListener('click',()=>{S.mode=b.dataset.smode;save();renderS3Practice();}));
   document.querySelectorAll('[data-s3timed]').forEach(b=>b.addEventListener('click',()=>{let m=b.dataset.s3timed;if(m==='custom'){const v=prompt('Minutes for the timed set?','20');if(!v)return;m=parseInt(v,10);if(!m||m<1)return;}else m=parseInt(m,10);startS3Timed(m);}));
   const s3sub=$('s3sub'); if(s3sub) s3sub.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;showPage('s3');setSub('s3',b.dataset.sub);});
@@ -2263,11 +2409,11 @@ function renderProgress(){
   h+=`</div></div>`;
   $('pageProgress').innerHTML=h;
   const rb=$('resetBtn2'); if(rb) rb.addEventListener('click',()=>{if(confirm('Clear all saved answers and flags?')){S.a={};S.f={};save();renderProgress();}});
-  $('pageProgress').querySelectorAll('[data-unit]').forEach(b=>b.addEventListener('click',()=>{const u=U.find(x=>x.id===b.dataset.unit);if(u)startT(u.qs.map(q=>q.id),u.title,S1PACE)}));
+  $('pageProgress').querySelectorAll('[data-unit]').forEach(b=>b.addEventListener('click',()=>{const u=U.find(x=>x.id===b.dataset.unit);if(u)start(u.qs.map(q=>q.id),u.title,'tutor')}));
 }
 
 /* ---------------- navigation ---------------- */
-const PAGES={home:'pageHome',s1:'pageS1',s2:'pageS2',s3:'pageS3',casper:'pageCasper',resources:'pageResources',progress:'pageProgress',admin:'pageAdmin',mmi:'pageMMI'};
+const PAGES={home:'pageHome',s1:'pageS1',s2:'pageS2',s3:'pageS3',casper:'pageCasper',resources:'pageResources',progress:'pageProgress',admin:'pageAdmin',mmi:'pageMMI',pricing:'pagePricing'};
 function setSub(sec,view){const pg=$(PAGES[sec]);if(!pg)return;pg.querySelectorAll('.subview').forEach(v=>v.classList.toggle('hidden',v.dataset.view!==view));const sub=$(sec+'sub');if(sub)sub.querySelectorAll('[data-sub]').forEach(b=>b.classList.toggle('on',b.dataset.sub===view));try{window.scrollTo(0,0);$('home').querySelector('.main').scrollTo(0,0);}catch(e){}}
 function showPage(p){
   if(!PAGES[p]) p='home';
@@ -2277,7 +2423,7 @@ function showPage(p){
   if(p==='s1') renderSection1();
   if(p==='s2') renderSection2();
   if(p==='s3') renderS3Practice();
-  if(p==='casper'){ renderCasper(); renderReady(); }   if(p==='admin') renderAdmin();   if(p==='mmi') renderMMI();
+  if(p==='casper'){ renderCasper(); renderReady(); }   if(p==='admin') renderAdmin();   if(p==='mmi') renderMMI();   if(p==='pricing') renderPricing();
   if(p==='progress') renderProgress();
   document.querySelectorAll('.subnav button').forEach(b=>b.classList.remove('on')); if(p==='s1'){const b=document.querySelector('#s1sub [data-sub]'); if(b) b.classList.add('on');}
   if(p==='s2'||p==='s3') setSub(p,'resources');
@@ -2651,7 +2797,7 @@ function show(){
   $('flagBtn').classList.toggle('on',!!S.f[id]);
   $('prevBtn').disabled=X.i===0;
   const last=X.i===X.ids.length-1;
-  if(X.mode==='tutor'&&!rev){ const pend=!!pendingGrades[id]; $('mainBtn').textContent=pend?'Checking…':'Check answer'; $('mainBtn').disabled=!picked||pend }
+  if(X.mode==='tutor'&&!rev){ const pend=!!pendingGrades[id]; $('mainBtn').textContent=pend?'Checking…':'Pick an answer'; $('mainBtn').disabled=true }
   else { $('mainBtn').textContent=last?'Finish':'Next →'; $('mainBtn').disabled=false }
   strip();
 }
@@ -2664,7 +2810,7 @@ $('qpane').addEventListener('click',e=>{
   const o=e.target.closest('.opt[data-l]'); if(!o||o.disabled) return;
   choose(o.dataset.l);
 });
-function choose(L){const id=X.ids[X.i]; if(revealed(id)) return; X.picked[id]=L; if(X.mode==='exam'){record(id,L)} show()}
+function choose(L){const id=X.ids[X.i]; if(revealed(id)||pendingGrades[id]) return; X.picked[id]=L; record(id,L); show()}  /* tutor mode marks each answer straight away; exam mode records silently until the end */
 function record(id,L){S.a[id]={c:L,t:Date.now()}; save(); return gradeQ(id,L);}
 let pendingCue=null;
 function cueClick(phrase){ const id=X.ids[X.i], {u}=QX[id]; pendingCue=phrase; const cur=X.view[u.id]||(u.orig&&u.orig.length?X.defView:null)||u.view||'text'; if(cur==='page'&&u.orig&&u.orig.length){ X.view[u.id]='text'; lastUnit=null; show(); } else { applyCue(); } }
@@ -2729,7 +2875,7 @@ $('clearHl').addEventListener('click',()=>{$('stim').querySelectorAll('mark').fo
 
 /* ---------------- login / accounts ---------------- */
 let authMode='login';
-function updateUser(){const md=(sbUser&&sbUser.user_metadata)||{};const disp=md.name||(sbUser&&sbUser.email?sbUser.email.split('@')[0]:'Guest');document.querySelectorAll('.avatar').forEach(a=>{a.textContent=(disp||'?').charAt(0).toUpperCase();a.title=disp;});const nm=$('userName');if(nm)nm.innerHTML=esc(disp);const hi=$('hiName');if(hi)hi.textContent=(disp&&disp!=='Guest')?'Welcome back, '+disp:'Welcome back';const an=$('adminNav');if(an)an.classList.toggle('hidden',!isAdmin());renderExamChip();}
+function updateUser(){const md=(sbUser&&sbUser.user_metadata)||{};const disp=md.name||(sbUser&&sbUser.email?sbUser.email.split('@')[0]:'Guest');document.querySelectorAll('.avatar').forEach(a=>{a.textContent=(disp||'?').charAt(0).toUpperCase();a.title=disp;});const nm=$('userName');if(nm)nm.innerHTML=esc(disp);const hi=$('hiName');if(hi)hi.textContent=(disp&&disp!=='Guest')?'Welcome back, '+disp:'Welcome back';const an=$('adminNav');if(an)an.classList.toggle('hidden',!isAdmin());document.body.classList.toggle('su',isAdmin());renderExamChip();}
 /* Super user: the role lives in Supabase app_metadata, which only the database owner can set. The database checks it again on every request (supabase/setup.sql), so this flag only decides what is shown. */
 function isAdmin(){return !!(sbUser&&sbUser.app_metadata&&sbUser.app_metadata.role==='admin');}
 async function renderAdmin(){const b=$('adminBody');if(!b)return;if(!isAdmin()){b.innerHTML='<div class="empty">Only a super user can see this page.</div>';return;}b.innerHTML='<div class="empty">Loading accounts…</div>';let rows;try{rows=await sbRest('rpc/admin_overview',{method:'POST',body:'{}'});}catch(e){const m=String(e.message||e);b.innerHTML='<div class="empty">'+(/PGRST202|admin_overview/.test(m)?'The super user tools are not set up in the database yet. Run supabase/setup.sql in the Supabase SQL editor.':/42501|not allowed/.test(m)?'The database does not list this account as a super user. Sign out and back in after promoting it.':'Could not load accounts: '+esc(m))+'</div>';return;}rows=rows||[];const act=rows.filter(r=>r.answered>0).length,tot=rows.reduce((n,r)=>n+(r.answered||0),0);$('adminStat').textContent=rows.length+' accounts · '+act+' have started · '+tot+' questions answered in total';const d=t=>t?new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'—';b.innerHTML='<div class="atable"><table><thead><tr><th>Account</th><th>Joined</th><th>Last sign-in</th><th class="n">Answered</th><th class="n">Accuracy</th><th>Last activity</th></tr></thead><tbody>'+rows.map(r=>'<tr><td><b>'+esc(r.name||(r.email||'').split('@')[0])+'</b><span>'+esc(r.email||'')+'</span></td><td>'+d(r.joined)+'</td><td>'+d(r.last_sign_in)+'</td><td class="n">'+(r.answered||0)+'</td><td class="n">'+(r.answered?Math.round(100*r.correct/r.answered)+'%':'—')+'</td><td>'+d(r.updated_at)+'</td></tr>').join('')+'</tbody></table></div>';}
