@@ -1706,6 +1706,35 @@ body{font-feature-settings:"ss01" 0}
 .switch input:checked+.slider{background-color:#2a332e!important}
 /* no tinted glow shadows on buttons */
 .btnk,.navi.on,.lpbtn.go{box-shadow:none!important}
+/* ---------- bolder pass: landing ---------- */
+#landing .lphero2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;align-items:center;text-align:left;padding:84px 0 72px}
+#landing .lphero2 h1{font-size:clamp(40px,4.6vw,62px);line-height:1.02;letter-spacing:-.025em;margin:0 0 22px;max-width:none;text-wrap:balance}
+#landing .lphero2 h1 em{font-style:italic;color:var(--blue);font-weight:400}
+#landing .lphero2 .lphcopy>p{margin:0 0 28px;max-width:46ch;font-size:19px;line-height:1.55;color:var(--ink2);text-wrap:pretty}
+#landing .lphero2 .ctas{justify-content:flex-start;margin:0}
+#landing .lphero2 .lpbtn{padding:13px 22px;font-size:16px}
+.lpfine{max-width:none!important;margin:18px 0 0!important;font-size:15px!important;color:var(--muted)!important}
+.lpstack{position:relative;isolation:isolate}
+.lpstack::before,.lpstack::after{content:'';position:absolute;inset:0;border:1px solid var(--line);border-radius:var(--r-lg,18px);background:var(--panel);z-index:-1}
+.lpstack::before{transform:rotate(3deg) translate(14px,10px);background:var(--lav)}
+.lpstack::after{transform:rotate(1.4deg) translate(7px,5px)}
+#landing .lphero2 .lpdemo{margin:0;max-width:none;box-shadow:0 1px 2px rgba(28,30,29,.05),0 18px 40px rgba(28,30,29,.09)}
+.lprows dt{font-family:var(--disp)!important;font-size:24px!important;font-weight:500;color:var(--ink)!important;letter-spacing:-.01em;padding-top:0!important}
+.lprows>div{padding:28px 4px!important}
+.lprows dd p:first-child{font-size:17px;color:var(--ink)}
+.lpeg{margin:10px 0 0!important;font-size:15.5px;color:var(--muted)!important}
+.lpeg i{font-family:var(--serif);font-size:19px;color:var(--ink2);margin-right:8px}
+.lptags{display:flex;flex-wrap:wrap;gap:8px}
+.lptags span{font-size:14.5px;padding:4px 11px;border-radius:999px;background:var(--lav);color:var(--blue);font-weight:500}
+.lprows .lpsoon dt{color:var(--muted)!important}
+.lpband{margin:88px 0 0;padding:56px 56px;border-radius:22px;background:var(--btn);color:#fff;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:end}
+.lpband-big{margin:0;font-family:var(--disp);font-size:clamp(30px,3.6vw,46px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.lpband-big em{font-style:italic;opacity:.9}
+.lpband-side p{margin:0 0 20px;font-size:17px;line-height:1.55;color:rgba(255,255,255,.88)}
+.lpbtn.inv{background:#fff;color:var(--btn);border-color:#fff}
+.lpbtn.inv:hover{background:rgba(255,255,255,.9)}
+@media(max-width:900px){#landing .lphero2{grid-template-columns:1fr;gap:44px;padding:48px 0 40px}.lpstack::before{transform:rotate(2deg) translate(6px,8px)}.lpstack::after{transform:rotate(1deg) translate(3px,4px)}.lpband{grid-template-columns:1fr;gap:24px;padding:36px 26px;margin-top:64px}}
+@media (prefers-reduced-motion:no-preference){.lpstack::before,.lpstack::after{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.lpstack:hover::before{transform:rotate(4deg) translate(18px,12px)}}
 /* ---------- stacked fractions and question tables ---------- */
 .frac{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;margin:0 .15em;font-size:.9em;line-height:1.2;white-space:nowrap}
 .frac>span{display:block;padding:0 .2em}
@@ -2341,10 +2370,14 @@ body{font-feature-settings:"ss01" 0}
     <div class="acts"><button class="lpbtn" type="button" data-auth="login">Log in</button><button class="lpbtn go" type="button" data-auth="signup">Sign up</button></div>
   </nav>
   <div class="lpwrap">
-    <header class="lphero" id="lpTop">
-      <h1>GAMSAT practice questions</h1>
-      <p>Sections 1, 2 and 3. Each answer is marked straight away, with a short explanation.</p>
-      <div class="ctas"><button class="lpbtn go" type="button" data-auth="signup">Try it free</button><button class="lpbtn" type="button" data-lpgo="lpPricing">Pricing</button></div>
+    <header class="lphero lphero2" id="lpTop">
+      <div class="lphcopy">
+      <h1>GAMSAT practice, <em>all in one place.</em></h1>
+      <p>Sections 1, 2 and 3, with Casper and MMI on the way. Every answer is marked straight away, with a short explanation.</p>
+      <div class="ctas"><button class="lpbtn go" type="button" data-auth="signup">Try it free</button><button class="lpbtn" type="button" data-lpgo="lpPricing">See pricing</button></div>
+      <p class="lpfine">Free trial, no card needed · Full access from <span class="lpFrom">A$10</span> a month</p>
+      </div>
+      <div class="lpstack">
       <div class="lpdemo" id="lpDemo">
         <div class="lpdemo-hd"><span>Section 3 · sample question</span><span class="lpdemo-hint">Try it</span></div>
         <p class="lpdemo-q">At rest, a patient's heart rate is 60 beats per minute and their stroke volume is 70 mL. During exercise the heart rate rises to 90 beats per minute while stroke volume stays the same. By how much does cardiac output increase?</p>
@@ -2356,16 +2389,22 @@ body{font-feature-settings:"ss01" 0}
         </div>
         <div class="lpdemo-exp" id="lpDemoExp" aria-live="polite" hidden></div>
       </div>
+      </div>
     </header>
 
     <section class="lpsec" id="lpInside">
       <h2>What you get</h2>
       <dl class="lprows">
-        <div><dt>Section 1</dt><dd><p>81 sets on poems, stories, essays, cartoons and data.</p></dd></div>
-        <div><dt>Section 2</dt><dd><p>24 essay prompts and 24 theme notes.</p></dd></div>
-        <div><dt>Section 3</dt><dd><p>70 sets in biology, chemistry, physics and maths, plus 37 lesson PDFs.</p></dd></div>
+        <div><dt>Section 1</dt><dd><p>81 sets on poems, stories, essays, cartoons and data.</p><p class="lpeg"><i>“Shall I compare thee to a summer’s day?”</i> <span>Shakespeare, Sonnet 18</span></p></dd></div>
+        <div><dt>Section 2</dt><dd><p>24 essay prompts and 24 theme notes.</p><p class="lpeg lptags"><span>Laws</span><span>Religions</span><span>Economics</span><span>Social narratives</span></p></dd></div>
+        <div><dt>Section 3</dt><dd><p>70 sets in biology, chemistry, physics and maths, plus 37 lesson PDFs.</p><p class="lpeg lptags"><span>Hardy–Weinberg</span><span>SUVAT</span><span>Semi-log plots</span></p></dd></div>
         <div class="lpsoon"><dt>Casper &amp; MMI</dt><dd><p>Coming soon.</p></dd></div>
       </dl>
+    </section>
+
+    <section class="lpband" aria-label="The offer">
+      <p class="lpband-big">Every section. One subscription. <em>From <span class="lpFrom">A$10</span> a month.</em></p>
+      <div class="lpband-side"><p>Start with one free set from each section. No card needed, and your progress carries over when you upgrade.</p><button class="lpbtn inv" type="button" data-auth="signup">Start the free trial</button></div>
     </section>
 
     <section class="lpsec" id="lpPricing"></section>
@@ -2653,6 +2692,7 @@ function renderLanding(){
   wireDemo();
   const y=$('lpYear'); if(y) y.textContent=new Date().getFullYear();
   renderPricing('lpPricing',true);
+  try{const f=money(PLANS.yearly.price/PLANS.yearly.months);document.querySelectorAll('.lpFrom').forEach(e=>e.textContent=f);}catch(e){}
 }
 function showLanding(){renderLanding();$('landing').classList.remove('hidden');$('auth').classList.add('hidden');$('home').classList.add('hidden');$('exam').classList.add('hidden');$('summary').classList.add('hidden');}
 function openAuth(mode){showAuth();setAuthMode(mode==='signup'?'signup':'login');}
