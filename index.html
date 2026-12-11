@@ -1521,6 +1521,95 @@ h1,h2,h3,.prhead p,.dashhd p{text-wrap:balance}
 #legal .lgtm{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
 @media (max-width:620px){#legal .lgbarin{padding:10px 14px}#legal .lgtabs{order:3;width:100%;justify-content:space-between}#legal .lgtabs button{flex:1}#legal .lgbody{padding:28px 16px 64px;font-size:15px}}
 @media print{#legal{position:static}#legal .lgbar{display:none}}
+
+/* ================= admin: live dashboard ================= */
+#pageAdmin .adminhd h1{flex-basis:auto;margin-right:4px}
+#pageAdmin .adminhd .hstat{flex-basis:100%;font-size:15px;color:var(--muted)}
+.dlive{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:var(--ink2);padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-variant-numeric:tabular-nums}
+.dlive i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 55%,transparent);animation:dpulse 2s ease-out infinite}
+.dlive.stale{color:var(--muted)}.dlive.stale i{background:var(--line2);animation:none}
+@keyframes dpulse{70%,100%{box-shadow:0 0 0 7px transparent}}
+@media (prefers-reduced-motion:reduce){.dlive i{animation:none}}
+.dseg{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--panel);margin-left:auto}
+.dseg button{border:0;background:none;font:inherit;font-size:13.5px;font-weight:500;color:var(--muted);padding:5px 12px;border-radius:999px;cursor:pointer}
+.dseg button:hover{color:var(--ink)}.dseg button.on{background:var(--btn);color:var(--btn-ink)}
+.dash{display:flex;flex-direction:column;gap:16px}
+.dkpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}
+.dkpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.dkl{font-size:13px;font-weight:500;color:var(--muted)}
+.dkpi b{font-family:var(--disp);font-size:30px;font-weight:600;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.dks{font-size:12.5px;color:var(--muted);line-height:1.4}
+.dgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:1000px){.dgrid2{grid-template-columns:minmax(0,1fr)}}
+.dcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px;min-width:0}
+.dch{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 12px}
+.dch h2{font-size:16px;margin:0;color:var(--ink);letter-spacing:0}
+.dch span{font-size:13px;color:var(--muted);white-space:nowrap}
+.dchart{position:relative;min-height:40px}
+.dchart svg{display:block;overflow:visible;touch-action:pan-y}
+.dgl{stroke:var(--line);stroke-width:1}
+.dbase{stroke:var(--line2);stroke-width:1}
+.dax{fill:var(--muted);font-size:11px;font-family:var(--sans);font-variant-numeric:tabular-nums}
+.dbarm{fill:var(--blue);transition:opacity .12s}
+.dchart.hov .dbarm{opacity:.4}.dchart.hov .dbarm.on{opacity:1}
+.dln{fill:none;stroke:var(--blue);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.dar{fill:var(--blue);opacity:.09}
+.dxh{stroke:var(--line2);stroke-width:1}
+.ddot{fill:var(--blue);stroke:var(--panel);stroke-width:2}
+.dtip{position:absolute;top:-4px;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:6px 10px;font-size:12.5px;line-height:1.4;white-space:nowrap;box-shadow:var(--shadow2);z-index:2;font-variant-numeric:tabular-nums}
+.dtip b{display:block;font-weight:600}
+.dsec{display:grid;gap:7px;padding:10px 0;border-top:1px solid var(--line)}.dsec:first-child{border-top:0;padding-top:2px}
+.dsl{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;font-size:14px}
+.dsl b{color:var(--ink);font-weight:600}.dsl span{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}.dsl strong{color:var(--ink);font-weight:600}
+.dbar{height:8px;border-radius:999px;background:var(--soft);overflow:hidden}.dbar i{display:block;height:100%;background:var(--blue);border-radius:999px}
+.dmini{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.dmini th{text-align:left;font-size:12.5px;font-weight:600;color:var(--muted);padding:0 10px 8px 0;border-bottom:1px solid var(--line)}
+.dmini td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top}
+.dmini tr:last-child td{border-bottom:0}
+.dmini td span{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.dmini .n{text-align:right;white-space:nowrap;padding-right:0}.dmini td.n+td.n,.dmini th.n+th.n{padding-left:12px}
+.dmini strong{color:var(--ink);font-weight:600}
+.dempty{color:var(--muted);font-size:14px;padding:6px 0}
+.dtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.dtools input{flex:1 1 220px;min-width:0;font:inherit;font-size:14.5px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.dtools input:focus{outline:2px solid var(--blue);outline-offset:-1px;border-color:transparent}
+.dfilt{display:flex;flex-wrap:wrap;gap:6px}
+.dfilt button{font:inherit;font-size:13px;font-weight:500;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink2);cursor:pointer}
+.dfilt button:hover{border-color:var(--line2)}.dfilt button.on{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
+.atable.dusers{border-radius:12px}
+.dusers table{font-size:14.5px}
+.dusers th{font-size:13px;padding:10px 14px}.dusers td{padding:10px 14px;vertical-align:middle}
+.dusers th.n,.dusers td.n{text-align:right}
+.dusers th button{all:unset;cursor:pointer;border-radius:4px}.dusers th button:hover{color:var(--ink)}
+.dusers th button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.dusers th[aria-sort] button{color:var(--ink)}
+.dusers th[aria-sort=ascending] button::after{content:' ↑'}.dusers th[aria-sort=descending] button::after{content:' ↓'}
+.dusers tbody tr{cursor:pointer}.dusers tbody tr:hover td{background:var(--soft)}
+.dusers tbody tr:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.dusers td b{display:block;color:var(--ink);font-weight:600}.dusers td .em{display:block;font-size:12.5px;color:var(--muted)}
+.dnote{margin:12px 0 0;font-size:12.5px;color:var(--muted)}
+.dbadge{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--ink2);white-space:nowrap;text-transform:none}
+.dbadge.paid{background:var(--ok-bg);color:var(--ok)}.dbadge.comp{background:var(--blue-bg);color:var(--blue)}
+.dbadge.admin{background:var(--ink);color:var(--bg)}.dbadge.unv{background:var(--bad-bg);color:var(--bad)}
+.ddrawer{position:fixed;inset:0;z-index:90;display:flex;justify-content:flex-end}
+.ddscrim{position:absolute;inset:0;background:rgba(15,23,42,.38)}
+.ddpanel{position:relative;width:min(480px,100%);height:100%;overflow:auto;background:var(--bg);border-left:1px solid var(--line);box-shadow:var(--shadow3);padding:22px 22px 48px}
+.ddhd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:10px}
+.ddhd h2{margin:0;font-size:22px;color:var(--ink)}.ddhd p{margin:3px 0 0;color:var(--muted);font-size:14px;word-break:break-all}
+.ddx{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:13.5px;font-weight:500;padding:7px 14px;border-radius:999px;cursor:pointer}
+.ddx:hover{border-color:var(--line2)}
+.ddfacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 4px}
+.ddfacts div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0}
+.ddfacts dt{font-size:12px;color:var(--muted)}.ddfacts dd{margin:2px 0 0;font-weight:600;color:var(--ink);font-size:14.5px;font-variant-numeric:tabular-nums}
+.ddfacts small{font-weight:400;color:var(--muted)}
+#ddMore h3{font-size:14px;margin:22px 0 10px;color:var(--ink)}
+.ddrec{list-style:none;margin:0;padding:0}
+.ddrec li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
+.ddrec li:first-child{border-top:0}
+.ddrec em{display:block;font-style:normal;font-size:12px;color:var(--muted)}
+.ddrec .ok{color:var(--ok);font-weight:700}.ddrec .no{color:var(--bad);font-weight:700}
+.ddrec small{margin-left:auto;color:var(--muted);white-space:nowrap;font-size:12.5px}
+@media (max-width:620px){.dseg{margin-left:0}.dkpi b{font-size:26px}.dcard{padding:14px}.ddpanel{padding:18px 16px 40px}.dusers th:nth-child(3),.dusers td:nth-child(3){display:none}}
 </style>
 </head>
 <body>
@@ -1936,7 +2025,7 @@ h1,h2,h3,.prhead p,.dashhd p{text-wrap:balance}
 
       <section id="pageAdmin" class="hidden">
         <button class="crumb" data-go="home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Back to Home</button>
-        <div class="adminhd"><h1>Super user</h1><p class="hstat" id="adminStat">Every account and how far each one has got.</p><button class="fpill" id="adminRefresh" type="button">Refresh</button></div>
+        <div class="adminhd"><h1>Dashboard</h1><span class="dlive" id="dLive" role="status"><i></i><span>Connecting…</span></span><div class="dseg" id="dRange" role="group" aria-label="Date range"><button type="button" data-days="7">7 days</button><button type="button" data-days="30" class="on">30 days</button><button type="button" data-days="90">90 days</button></div><button class="fpill" id="adminRefresh" type="button">Refresh</button><p class="hstat" id="adminStat">Everyone who has signed up, updating live every 15 seconds.</p></div>
         <div id="adminBody"></div>
       </section>
 
@@ -3110,8 +3199,165 @@ let authMode='login';
 function updateUser(){const md=(sbUser&&sbUser.user_metadata)||{};const disp=md.name||(sbUser&&sbUser.email?sbUser.email.split('@')[0]:'Guest');document.querySelectorAll('.avatar').forEach(a=>{a.textContent=(disp||'?').charAt(0).toUpperCase();a.title=disp;});const nm=$('userName');if(nm)nm.innerHTML=esc(disp);const hi=$('hiName');if(hi)hi.textContent=(disp&&disp!=='Guest')?'Welcome back, '+disp:'Welcome back';const an=$('adminNav');if(an)an.classList.toggle('hidden',!isAdmin());document.body.classList.toggle('su',isAdmin());renderExamChip();}
 /* Super user: the role lives in Supabase app_metadata, which only the database owner can set. The database checks it again on every request (supabase/setup.sql), so this flag only decides what is shown. */
 function isAdmin(){return !!(sbUser&&sbUser.app_metadata&&sbUser.app_metadata.role==='admin');}
-async function renderAdmin(){const b=$('adminBody');if(!b)return;if(!isAdmin()){b.innerHTML='<div class="empty">Only a super user can see this page.</div>';return;}b.innerHTML='<div class="empty">Loading accounts…</div>';let rows;try{rows=await sbRest('rpc/admin_overview',{method:'POST',body:'{}'});}catch(e){const m=String(e.message||e);b.innerHTML='<div class="empty">'+(/PGRST202|admin_overview/.test(m)?'The super user tools are not set up in the database yet. Run supabase/setup.sql in the Supabase SQL editor.':/42501|not allowed/.test(m)?'The database does not list this account as a super user. Sign out and back in after promoting it.':'Could not load accounts: '+esc(m))+'</div>';return;}rows=rows||[];const act=rows.filter(r=>r.answered>0).length,tot=rows.reduce((n,r)=>n+(r.answered||0),0);$('adminStat').textContent=rows.length+' accounts · '+act+' have started · '+tot+' questions answered in total';const d=t=>t?new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'—';b.innerHTML='<div class="atable"><table><thead><tr><th>Account</th><th>Joined</th><th>Last sign-in</th><th class="n">Answered</th><th class="n">Accuracy</th><th>Last activity</th></tr></thead><tbody>'+rows.map(r=>'<tr><td><b>'+esc(r.name||(r.email||'').split('@')[0])+'</b><span>'+esc(r.email||'')+'</span></td><td>'+d(r.joined)+'</td><td>'+d(r.last_sign_in)+'</td><td class="n">'+(r.answered||0)+'</td><td class="n">'+(r.answered?Math.round(100*r.correct/r.answered)+'%':'—')+'</td><td>'+d(r.updated_at)+'</td></tr>').join('')+'</tbody></table></div>';}
-document.addEventListener('click',e=>{if(e.target.closest('#adminRefresh'))renderAdmin();});
+/* ---------- Super user: live dashboard (polls admin_dashboard every 15 s while the page is open) ---------- */
+const DASH={days:30,data:null,at:0,err:'',busy:false,timer:null,tick:null,rt:null,q:'',filter:'all',sort:'last_active',dir:-1,open:null};
+const SECNAME={s1:'Section 1',s3:'Section 3',s2bank:'Section 2 prompts',s2theme:'Section 2 themes',casper:'Casper',mmi:'MMI'};
+const nf=n=>(n||0).toLocaleString();
+const pctf=(a,b)=>b?Math.round(100*a/b)+'%':'—';
+function dashDate(t){return t?new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'—';}
+function dashAgo(t){if(!t)return'—';const s=(Date.now()-new Date(t))/1000;if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';const d=Math.floor(s/86400);return d<30?d+(d===1?' day ago':' days ago'):dashDate(t);}
+function dayLabel(day,long){const d=new Date(day+'T00:00');return d.toLocaleDateString(undefined,long?{weekday:'short',day:'numeric',month:'short'}:{day:'numeric',month:'short'});}
+function userStatus(u){if(u.admin)return['admin','Admin'];if(u.paid&&u.status==='comp')return['comp','Free access'];if(u.paid)return['paid',u.plan?'Paid · '+u.plan:'Paid'];if(!u.confirmed)return['unv','Unverified'];return['trial','Free trial'];}
+function dashVisible(){const p=$('pageAdmin');return !!p&&!p.classList.contains('hidden')&&document.visibilityState==='visible'&&isAdmin();}
+function dashStart(){dashStop();DASH.timer=setInterval(()=>{const p=$('pageAdmin');if(!p||p.classList.contains('hidden')){dashStop();return;}if(dashVisible())dashLoad();},15000);DASH.tick=setInterval(dashLiveLabel,5000);}
+function dashStop(){clearInterval(DASH.timer);clearInterval(DASH.tick);DASH.timer=DASH.tick=null;}
+function dashLiveLabel(){const el=$('dLive');if(!el)return;const s=Math.round((Date.now()-DASH.at)/1000),t=el.querySelector('span');
+  el.classList.toggle('stale',!DASH.at||!!DASH.err||s>45);
+  t.textContent=!DASH.at?(DASH.err?'Not connected':'Connecting…'):DASH.err?'Reconnecting…':s<10?'Live · updated just now':'Live · updated '+(s<60?s+' s':Math.floor(s/60)+' min')+' ago';}
+async function dashRpc(fn,body){try{return await sbRest('rpc/'+fn,{method:'POST',body:JSON.stringify(body||{})});}catch(e){if(/\b401\b/.test(String(e))&&await refreshSess())return await sbRest('rpc/'+fn,{method:'POST',body:JSON.stringify(body||{})});throw e;}}
+
+async function renderAdmin(){
+  const b=$('adminBody');if(!b)return;
+  if(!isAdmin()){b.innerHTML='<div class="empty">Only a super user can see this page.</div>';dashStop();return;}
+  if(!$('dKpis')&&!DASH.data)b.innerHTML='<div class="empty">Loading the dashboard…</div>';
+  dashStart();await dashLoad();
+}
+async function dashLoad(){
+  if(DASH.busy)return;DASH.busy=true;
+  try{DASH.data=await dashRpc('admin_dashboard',{p_days:DASH.days});DASH.at=Date.now();DASH.err='';dashPaint();}
+  catch(e){const m=String(e.message||e);DASH.err=m;
+    if(!DASH.data)$('adminBody').innerHTML='<div class="empty">'+(/PGRST202|admin_dashboard/.test(m)?'The dashboard isn’t set up in the database yet. Run supabase/admin-dashboard.sql in the Supabase SQL editor, then press Refresh.':/42501|not allowed/.test(m)?'The database does not list this account as a super user. Sign out and back in after promoting it.':'Could not load the dashboard: '+esc(m))+'</div>';}
+  finally{DASH.busy=false;dashLiveLabel();}
+}
+function dashShell(){return `<div class="dash">
+  <div class="dkpis" id="dKpis"></div>
+  <div class="dgrid2">
+    <section class="dcard"><div class="dch"><h2>Sign-ups per day</h2><span id="dSignSum"></span></div><div class="dchart" id="dSign"></div></section>
+    <section class="dcard"><div class="dch"><h2>Active users per day</h2><span id="dActSum"></span></div><div class="dchart" id="dAct"></div></section>
+  </div>
+  <div class="dgrid2">
+    <section class="dcard"><div class="dch"><h2>Accuracy by section</h2><span>all time</span></div><div id="dSec"></div></section>
+    <section class="dcard"><div class="dch"><h2>Most-missed questions</h2><span>3+ answers</span></div><div id="dMiss"></div></section>
+  </div>
+  <section class="dcard"><div class="dch"><h2>Users</h2><span id="dUserCount"></span></div>
+    <div class="dtools"><input id="dSearch" type="search" placeholder="Search name or email" aria-label="Search users" autocomplete="off">
+      <div class="dfilt" id="dFilt" role="group" aria-label="Filter users">${[['all','All'],['paid','Paid'],['trial','Free trial'],['inactive','Inactive 14+ days'],['unv','Unverified']].map(([k,l])=>`<button type="button" data-f="${k}"${k===DASH.filter?' class="on"':''}>${l}</button>`).join('')}</div></div>
+    <div class="atable dusers" id="dUsers"></div>
+    <p class="dnote">Click a row for that user’s activity. Active means they answered a question, saved progress or signed in that day (Sydney time).</p></section>
+</div>
+<div id="dDrawer" class="ddrawer hidden" role="dialog" aria-modal="true" aria-label="User details"><div class="ddscrim" data-dclose></div><aside class="ddpanel" id="dDetail"></aside></div>`;}
+function dashPaint(){
+  const b=$('adminBody'),d=DASH.data,T=d.totals||{};
+  if(!$('dKpis')){b.innerHTML=dashShell();const q=$('dSearch');if(q)q.value=DASH.q;}
+  const diff=(T.new7||0)-(T.newPrev7||0);
+  const k=(label,val,sub)=>`<div class="dkpi"><span class="dkl">${label}</span><b>${val}</b><span class="dks">${sub}</span></div>`;
+  $('dKpis').innerHTML=[
+    k('Users',nf(T.users),`${nf(T.new7)} new this week${(T.new7||T.newPrev7)?` (${diff>=0?'+':'−'}${Math.abs(diff)} vs last week)`:''}`),
+    k('Active today',nf(T.active1),'in the last 24 hours'),
+    k('Active this week',nf(T.active7),`${pctf(T.active7,T.users)} of users · ${nf(T.active30)} in 30 days`),
+    k('Paying',nf(T.paid),`${pctf(T.paid,T.users)} of users${T.comp?` · ${nf(T.comp)} free access`:''}`),
+    k('Answers',nf(T.answered),`${pctf(T.correct,T.answered)} correct · ${nf(d.answersToday)} today`)].join('');
+  $('adminStat').textContent=`${nf(T.users)} accounts · ${nf(T.confirmed)} verified · charts show the last ${d.days} days`;
+  document.querySelectorAll('#dRange [data-days]').forEach(x=>x.classList.toggle('on',+x.dataset.days===DASH.days));
+  dashCharts();dashSections();dashMissed();dashUsers();
+}
+function niceTicks(max){max=Math.max(1,max);const raw=max/4,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p;const step=Math.max(1,(m<=1?1:m<=2?2:m<=5?5:10)*p);const top=Math.ceil(max/step)*step,t=[];for(let v=0;v<=top;v+=step)t.push(v);return{top,t};}
+function dashFrame(el,rows,key,H){
+  const W=Math.max(260,el.clientWidth||600),L=30,R=6,Tp=8,B=22,iw=W-L-R,ih=H-Tp-B,max=Math.max(0,...rows.map(r=>r[key]||0)),{top,t}=niceTicks(max);
+  const y=v=>Tp+ih-ih*v/top,n=rows.length;
+  const grid=t.map(v=>`<line class="dgl" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text class="dax" x="${L-6}" y="${y(v)+3.5}" text-anchor="end">${v}</text>`).join('');
+  const lab=[...new Set([0,Math.floor((n-1)/2),n-1])].filter(i=>i>=0&&i<n);
+  return{W,H,L,R,Tp,B,iw,ih,y,n,grid,lab};
+}
+function dashBars(el,rows,key,tip,H){
+  if(!el)return;const f=dashFrame(el,rows,key,H||190),bw=f.iw/f.n,w=Math.max(2,Math.min(28,bw-Math.max(2,bw*.3))),xc=i=>f.L+bw*i+bw/2;
+  const bars=rows.map((r,i)=>{const v=r[key]||0;if(!v)return'';const x=xc(i)-w/2,yt=f.y(v),h=f.Tp+f.ih-yt,rr=Math.min(4,w/2,h);
+    return `<path class="dbarm" data-i="${i}" d="M${x},${yt+h}V${yt+rr}Q${x},${yt} ${x+rr},${yt}H${x+w-rr}Q${x+w},${yt} ${x+w},${yt+rr}V${yt+h}Z"/>`;}).join('');
+  const xl=f.lab.map(i=>`<text class="dax" x="${xc(i)}" y="${f.H-5}" text-anchor="${i===0?'start':i===f.n-1?'end':'middle'}">${dayLabel(rows[i].day)}</text>`).join('');
+  el.innerHTML=`<svg width="${f.W}" height="${f.H}" role="img" aria-label="${el.dataset.label||''}">${f.grid}<line class="dbase" x1="${f.L}" x2="${f.W-f.R}" y1="${f.Tp+f.ih}" y2="${f.Tp+f.ih}"/>${bars}${xl}</svg><div class="dtip" hidden></div>`;
+  dashHover(el,f.n,xc,tip,i=>{el.classList.toggle('hov',i>=0);el.querySelectorAll('.dbarm').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));});
+}
+function dashLine(el,rows,key,tip){
+  if(!el)return;const f=dashFrame(el,rows,key,190),x=i=>f.n>1?f.L+f.iw*i/(f.n-1):f.L+f.iw/2;
+  const pts=rows.map((r,i)=>[x(i),f.y(r[key]||0)]),line='M'+pts.map(p=>p.join(',')).join('L'),area=line+`L${x(f.n-1)},${f.Tp+f.ih}L${x(0)},${f.Tp+f.ih}Z`;
+  const xl=f.lab.map(i=>`<text class="dax" x="${x(i)}" y="${f.H-5}" text-anchor="${i===0?'start':i===f.n-1?'end':'middle'}">${dayLabel(rows[i].day)}</text>`).join('');
+  el.innerHTML=`<svg width="${f.W}" height="${f.H}" role="img" aria-label="${el.dataset.label||''}">${f.grid}<path class="dar" d="${area}"/><path class="dln" d="${line}"/><line class="dxh" y1="${f.Tp}" y2="${f.Tp+f.ih}" visibility="hidden"/><circle class="ddot" r="4.5" visibility="hidden"/>${xl}</svg><div class="dtip" hidden></div>`;
+  const xh=el.querySelector('.dxh'),dot=el.querySelector('.ddot');
+  dashHover(el,f.n,x,tip,i=>{const v=i<0?'hidden':'visible';xh.setAttribute('visibility',v);dot.setAttribute('visibility',v);if(i>=0){xh.setAttribute('x1',pts[i][0]);xh.setAttribute('x2',pts[i][0]);dot.setAttribute('cx',pts[i][0]);dot.setAttribute('cy',pts[i][1]);}});
+}
+function dashHover(el,n,xOf,tip,mark){
+  const svg=el.querySelector('svg'),t=el.querySelector('.dtip');
+  svg.onpointermove=ev=>{const r=svg.getBoundingClientRect(),px=ev.clientX-r.left;let i=0,bd=1e9;for(let j=0;j<n;j++){const dd=Math.abs(xOf(j)-px);if(dd<bd){bd=dd;i=j;}}
+    t.innerHTML=tip(i);t.hidden=false;const tw=t.offsetWidth;t.style.left=Math.min(Math.max(0,xOf(i)-tw/2),el.clientWidth-tw)+'px';mark(i);};
+  svg.onpointerleave=()=>{t.hidden=true;mark(-1);};
+}
+function dashCharts(){
+  const d=DASH.data;if(!d||!$('dSign'))return;const rows=d.daily||[];
+  const su=rows.reduce((a,r)=>a+r.signups,0),act=rows.length?Math.round(rows.reduce((a,r)=>a+r.active,0)/rows.length*10)/10:0;
+  $('dSignSum').textContent=`${nf(su)} in ${d.days} days`;$('dActSum').textContent=`about ${act} a day`;
+  $('dSign').dataset.label=`Sign-ups per day: ${su} in the last ${d.days} days`;$('dAct').dataset.label=`Active users per day: about ${act} a day over ${d.days} days`;
+  dashBars($('dSign'),rows,'signups',i=>`<b>${dayLabel(rows[i].day,1)}</b>${rows[i].signups} sign-up${rows[i].signups===1?'':'s'}`);
+  dashLine($('dAct'),rows,'active',i=>`<b>${dayLabel(rows[i].day,1)}</b>${rows[i].active} active user${rows[i].active===1?'':'s'} · ${rows[i].answers} answer${rows[i].answers===1?'':'s'}`);
+}
+const SECORDER=['s1','s2bank','s2theme','s3','casper','mmi'];
+function secBars(list){
+  const rows=(list||[]).slice().sort((a,b)=>SECORDER.indexOf(a.kind)-SECORDER.indexOf(b.kind));
+  if(!rows.length)return'<div class="dempty">No answers yet.</div>';
+  return rows.map(r=>{const p=r.n?Math.round(100*r.ok/r.n):0;return `<div class="dsec"><div class="dsl"><b>${esc(SECNAME[r.kind]||r.kind)}</b><span><strong>${p}%</strong> correct · ${nf(r.n)} answers${r.users!=null?` · ${nf(r.users)} user${r.users===1?'':'s'}`:''}</span></div><div class="dbar" role="img" aria-label="${p}% correct"><i style="width:${p}%"></i></div></div>`;}).join('');
+}
+function dashSections(){$('dSec').innerHTML=secBars(DASH.data.sections);}
+function dashMissed(){
+  const m=DASH.data.missed||[];
+  $('dMiss').innerHTML=m.length?`<table class="dmini"><thead><tr><th>Question</th><th class="n">Answers</th><th class="n">Wrong</th></tr></thead><tbody>${m.map(q=>`<tr><td>${esc(q.title)}<span>${esc(SECNAME[q.kind]||q.kind)} · ${esc(q.qid)}</span></td><td class="n">${nf(q.n)}</td><td class="n"><strong>${pctf(q.wrong,q.n)}</strong></td></tr>`).join('')}</tbody></table>`
+    :'<div class="dempty">Questions show here once they have 3 or more answers.</div>';
+}
+function dashUsers(){
+  const d=DASH.data;if(!d||!$('dUsers'))return;const now=Date.now(),q=DASH.q.trim().toLowerCase();
+  const F={all:()=>true,paid:u=>u.paid,trial:u=>!u.paid&&!u.admin&&u.confirmed,inactive:u=>!u.last_active||now-new Date(u.last_active)>14*864e5,unv:u=>!u.confirmed};
+  const key={name:u=>(u.name||u.email||'').toLowerCase(),status:u=>userStatus(u)[1],joined:u=>+new Date(u.joined||0),last_active:u=>+new Date(u.last_active||0),answered:u=>u.answered||0,acc:u=>u.answered?u.correct/u.answered:-1}[DASH.sort];
+  const rows=(d.users||[]).filter(F[DASH.filter]).filter(u=>!q||(u.email||'').toLowerCase().includes(q)||(u.name||'').toLowerCase().includes(q))
+    .sort((a,b)=>{const x=key(a),y=key(b);return(x<y?-1:x>y?1:0)*DASH.dir;});
+  document.querySelectorAll('#dFilt [data-f]').forEach(x=>x.classList.toggle('on',x.dataset.f===DASH.filter));
+  $('dUserCount').textContent=rows.length===(d.users||[]).length?`${nf(rows.length)} accounts`:`${nf(rows.length)} of ${nf((d.users||[]).length)}`;
+  const cols=[['name','Account'],['status','Status'],['joined','Joined'],['last_active','Last active'],['answered','Answered','n'],['acc','Accuracy','n']];
+  const shown=rows.slice(0,500);
+  $('dUsers').innerHTML=rows.length?`<table><thead><tr>${cols.map(([k,l,c])=>`<th${c?` class="${c}"`:''}${DASH.sort===k?` aria-sort="${DASH.dir>0?'ascending':'descending'}"`:''}><button type="button" data-sort="${k}">${l}</button></th>`).join('')}</tr></thead><tbody>${shown.map(u=>{const[c,l]=userStatus(u);
+    return `<tr data-uid="${esc(u.id)}" tabindex="0"><td><b>${esc(u.name||(u.email||'').split('@')[0])}</b><span class="em">${esc(u.email||'')}</span></td><td><span class="dbadge ${c}">${esc(l)}</span></td><td>${dashDate(u.joined)}</td><td>${dashAgo(u.last_active)}</td><td class="n">${nf(u.answered)}</td><td class="n">${pctf(u.correct,u.answered)}</td></tr>`;}).join('')}</tbody></table>${rows.length>500?`<p class="dnote">Showing the first 500. Search to narrow it down.</p>`:''}`
+    :'<div class="dempty">No users match.</div>';
+}
+async function dashOpenUser(id){
+  const u=(DASH.data.users||[]).find(x=>x.id===id);if(!u)return;DASH.open=id;
+  const[c,l]=userStatus(u),p=$('dDetail');$('dDrawer').classList.remove('hidden');
+  const fact=(k,v)=>`<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  p.innerHTML=`<div class="ddhd"><div><h2>${esc(u.name||(u.email||'').split('@')[0])}</h2><p>${esc(u.email||'')}</p></div><button class="ddx" type="button" data-dclose>Close</button></div>
+    <span class="dbadge ${c}">${esc(l)}</span>
+    <dl class="ddfacts">${fact('Joined',dashDate(u.joined))}${fact('Last sign-in',dashAgo(u.last_sign_in))}${fact('Last active',dashAgo(u.last_active))}${fact('Plan',u.paid?esc(u.status==='comp'?'Free access':(u.plan||u.status))+(u.current_period_end?` <small>until ${dashDate(u.current_period_end)}</small>`:''):'Free trial')}${fact('Answered',nf(u.answered))}${fact('Accuracy',pctf(u.correct,u.answered))}${fact('Casper answers',nf(u.casper))}${fact('Lessons done',nf(u.lessons))}</dl>
+    <div id="ddMore"><div class="dempty">Loading activity…</div></div>`;
+  p.querySelector('[data-dclose]').focus();
+  let x;try{x=await dashRpc('admin_user',{p_user:id});}catch(e){if(DASH.open===id)$('ddMore').innerHTML='<div class="dempty">Could not load this user’s activity.</div>';return;}
+  if(DASH.open!==id)return;
+  const days=[],by={};(x.activity||[]).forEach(a=>by[a.day]=a.n);
+  for(let i=29;i>=0;i--){const t=new Date();t.setDate(t.getDate()-i);const k=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');days.push({day:k,n:by[k]||0});}
+  const rec=x.recent||[],top=x.topics||[];
+  $('ddMore').innerHTML=`<h3>Answers, last 30 days</h3><div class="dchart" id="ddAct"></div>
+    <h3>By section</h3>${secBars(x.sections)}
+    ${top.length?`<h3>Weakest topics</h3><table class="dmini"><tbody>${top.map(t=>`<tr><td>${esc(t.topic||'General')}<span>${esc(SECNAME[t.kind]||t.kind)}</span></td><td class="n">${t.ok} / ${t.n} correct</td></tr>`).join('')}</tbody></table>`:''}
+    <h3>Recent answers</h3>${rec.length?`<ul class="ddrec">${rec.map(r=>`<li><span class="${r.correct?'ok':'no'}" aria-label="${r.correct?'Correct':'Wrong'}">${r.correct?'✓':'✗'}</span><span>${esc(r.title)}<em>${esc(SECNAME[r.kind]||r.kind)} · chose ${esc(r.choice)}</em></span><small>${dashAgo(r.answered_at)}</small></li>`).join('')}</ul>`:'<div class="dempty">No answers yet.</div>'}`;
+  dashBars($('ddAct'),days,'n',i=>`<b>${dayLabel(days[i].day,1)}</b>${days[i].n} answer${days[i].n===1?'':'s'}`,130);
+}
+function dashClose(){DASH.open=null;const d=$('dDrawer');if(d)d.classList.add('hidden');}
+document.addEventListener('click',e=>{
+  if(e.target.closest('#adminRefresh')){dashLoad();return;}
+  const r=e.target.closest('#dRange [data-days]');if(r){DASH.days=+r.dataset.days;document.querySelectorAll('#dRange [data-days]').forEach(x=>x.classList.toggle('on',x===r));dashLoad();return;}
+  const f=e.target.closest('#dFilt [data-f]');if(f){DASH.filter=f.dataset.f;dashUsers();return;}
+  const s=e.target.closest('#dUsers [data-sort]');if(s){const k=s.dataset.sort;DASH.dir=DASH.sort===k?-DASH.dir:(k==='name'||k==='status'?1:-1);DASH.sort=k;dashUsers();const b=document.querySelector(`#dUsers [data-sort="${k}"]`);if(b)b.focus();return;}
+  const tr=e.target.closest('#dUsers tr[data-uid]');if(tr){dashOpenUser(tr.dataset.uid);return;}
+  if(e.target.closest('[data-dclose]'))dashClose();
+});
+document.addEventListener('input',e=>{if(e.target.id==='dSearch'){DASH.q=e.target.value;dashUsers();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&DASH.open){dashClose();return;}if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#dUsers tr[data-uid]')){e.preventDefault();dashOpenUser(e.target.dataset.uid);}});
+document.addEventListener('visibilitychange',()=>{if(dashVisible()&&DASH.timer&&Date.now()-DASH.at>10000)dashLoad();});
+window.addEventListener('resize',()=>{clearTimeout(DASH.rt);DASH.rt=setTimeout(()=>{if(DASH.data&&$('dSign')&&!$('pageAdmin').classList.contains('hidden'))dashCharts();},150);});
 function showAuth(){$('auth').classList.remove('hidden');$('home').classList.add('hidden');$('exam').classList.add('hidden');$('summary').classList.add('hidden');$('authErr').textContent='';setTimeout(()=>{try{(authMode==='signup'?$('authName'):authMode==='setpw'?$('authPass'):$('authEmail')).focus()}catch(e){}},30);}
 function hideAuth(){$('auth').classList.add('hidden');$('landing').classList.add('hidden');$('home').classList.remove('hidden');}
 document.addEventListener('click',e=>{if(e.target.closest('#authBack')){$('auth').classList.add('hidden');showLanding();}});
