@@ -1709,7 +1709,7 @@ h1,h2,h3,.prhead p,.dashhd p{text-wrap:balance}
           <button class="seccard" data-view="resources" data-go="s3">
             <div class="top"><span class="tag">Section 3 · Resources</span></div>
             <div class="hrow"><span class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span><h3>Science &amp; Maths Lessons</h3></div>
-            <p>Video lessons and summary notes for the science you need.</p>
+            <p>Summary notes and practice quizzes for the science you need.</p>
             <span class="go">Open lessons</span>
           </button>
           <button class="seccard mmicard" data-go="casper">
@@ -2025,7 +2025,7 @@ h1,h2,h3,.prhead p,.dashhd p{text-wrap:balance}
 
       <section id="pageAdmin" class="hidden">
         <button class="crumb" data-go="home"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Back to Home</button>
-        <div class="adminhd"><h1>Dashboard</h1><span class="dlive" id="dLive" role="status"><i></i><span>Connecting…</span></span><div class="dseg" id="dRange" role="group" aria-label="Date range"><button type="button" data-days="7">7 days</button><button type="button" data-days="30" class="on">30 days</button><button type="button" data-days="90">90 days</button></div><button class="fpill" id="adminRefresh" type="button">Refresh</button><p class="hstat" id="adminStat">Everyone who has signed up, updating live every 15 seconds.</p></div>
+        <div class="adminhd"><h1>Dashboard</h1><span class="dlive" id="dLive" role="status"><i></i><span>Connecting…</span></span><div class="dseg" id="dRange" role="group" aria-label="Date range"><button type="button" data-days="7">7 days</button><button type="button" data-days="30" class="on">30 days</button><button type="button" data-days="90">90 days</button></div><button class="fpill" id="adminRefresh" type="button">Refresh</button><p class="hstat" id="adminStat">Everyone who has signed up, refreshed automatically once a week. Press Refresh for the latest.</p></div>
         <div id="adminBody"></div>
       </section>
 
@@ -3199,7 +3199,7 @@ let authMode='login';
 function updateUser(){const md=(sbUser&&sbUser.user_metadata)||{};const disp=md.name||(sbUser&&sbUser.email?sbUser.email.split('@')[0]:'Guest');document.querySelectorAll('.avatar').forEach(a=>{a.textContent=(disp||'?').charAt(0).toUpperCase();a.title=disp;});const nm=$('userName');if(nm)nm.innerHTML=esc(disp);const hi=$('hiName');if(hi)hi.textContent=(disp&&disp!=='Guest')?'Welcome back, '+disp:'Welcome back';const an=$('adminNav');if(an)an.classList.toggle('hidden',!isAdmin());document.body.classList.toggle('su',isAdmin());renderExamChip();}
 /* Super user: the role lives in Supabase app_metadata, which only the database owner can set. The database checks it again on every request (supabase/setup.sql), so this flag only decides what is shown. */
 function isAdmin(){return !!(sbUser&&sbUser.app_metadata&&sbUser.app_metadata.role==='admin');}
-/* ---------- Super user: live dashboard (polls admin_dashboard every 15 s while the page is open) ---------- */
+/* ---------- Super user: live dashboard (loads on open, then re-polls admin_dashboard weekly while the page is open) ---------- */
 const DASH={days:30,data:null,at:0,err:'',busy:false,timer:null,tick:null,rt:null,q:'',filter:'all',sort:'last_active',dir:-1,open:null};
 const SECNAME={s1:'Section 1',s3:'Section 3',s2bank:'Section 2 prompts',s2theme:'Section 2 themes',casper:'Casper',mmi:'MMI'};
 const nf=n=>(n||0).toLocaleString();
@@ -3209,11 +3209,11 @@ function dashAgo(t){if(!t)return'—';const s=(Date.now()-new Date(t))/1000;if(s
 function dayLabel(day,long){const d=new Date(day+'T00:00');return d.toLocaleDateString(undefined,long?{weekday:'short',day:'numeric',month:'short'}:{day:'numeric',month:'short'});}
 function userStatus(u){if(u.admin)return['admin','Admin'];if(u.paid&&u.status==='comp')return['comp','Free access'];if(u.paid)return['paid',u.plan?'Paid · '+u.plan:'Paid'];if(!u.confirmed)return['unv','Unverified'];return['trial','Free trial'];}
 function dashVisible(){const p=$('pageAdmin');return !!p&&!p.classList.contains('hidden')&&document.visibilityState==='visible'&&isAdmin();}
-function dashStart(){dashStop();DASH.timer=setInterval(()=>{const p=$('pageAdmin');if(!p||p.classList.contains('hidden')){dashStop();return;}if(dashVisible())dashLoad();},15000);DASH.tick=setInterval(dashLiveLabel,5000);}
+function dashStart(){dashStop();DASH.timer=setInterval(()=>{const p=$('pageAdmin');if(!p||p.classList.contains('hidden')){dashStop();return;}if(dashVisible())dashLoad();},604800000);DASH.tick=setInterval(dashLiveLabel,30000);}
 function dashStop(){clearInterval(DASH.timer);clearInterval(DASH.tick);DASH.timer=DASH.tick=null;}
 function dashLiveLabel(){const el=$('dLive');if(!el)return;const s=Math.round((Date.now()-DASH.at)/1000),t=el.querySelector('span');
-  el.classList.toggle('stale',!DASH.at||!!DASH.err||s>45);
-  t.textContent=!DASH.at?(DASH.err?'Not connected':'Connecting…'):DASH.err?'Reconnecting…':s<10?'Live · updated just now':'Live · updated '+(s<60?s+' s':Math.floor(s/60)+' min')+' ago';}
+  el.classList.toggle('stale',!DASH.at||!!DASH.err||s>604800000/1000);
+  t.textContent=!DASH.at?(DASH.err?'Not connected':'Connecting…'):DASH.err?'Reconnecting…':s<60?'Updated just now':'Updated '+(s<3600?Math.floor(s/60)+' min':s<86400?Math.floor(s/3600)+' h':Math.floor(s/86400)+' d')+' ago';}
 async function dashRpc(fn,body){try{return await sbRest('rpc/'+fn,{method:'POST',body:JSON.stringify(body||{})});}catch(e){if(/\b401\b/.test(String(e))&&await refreshSess())return await sbRest('rpc/'+fn,{method:'POST',body:JSON.stringify(body||{})});throw e;}}
 
 async function renderAdmin(){
@@ -3356,7 +3356,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='dSearch'){DASH.q=e.target.value;dashUsers();}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&DASH.open){dashClose();return;}if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#dUsers tr[data-uid]')){e.preventDefault();dashOpenUser(e.target.dataset.uid);}});
-document.addEventListener('visibilitychange',()=>{if(dashVisible()&&DASH.timer&&Date.now()-DASH.at>10000)dashLoad();});
+document.addEventListener('visibilitychange',()=>{if(dashVisible()&&DASH.timer&&Date.now()-DASH.at>604800000)dashLoad();});
 window.addEventListener('resize',()=>{clearTimeout(DASH.rt);DASH.rt=setTimeout(()=>{if(DASH.data&&$('dSign')&&!$('pageAdmin').classList.contains('hidden'))dashCharts();},150);});
 function showAuth(){$('auth').classList.remove('hidden');$('home').classList.add('hidden');$('exam').classList.add('hidden');$('summary').classList.add('hidden');$('authErr').textContent='';setTimeout(()=>{try{(authMode==='signup'?$('authName'):authMode==='setpw'?$('authPass'):$('authEmail')).focus()}catch(e){}},30);}
 function hideAuth(){$('auth').classList.add('hidden');$('landing').classList.add('hidden');$('home').classList.remove('hidden');}
