@@ -1464,6 +1464,7 @@ h1,h2,h3,.prhead p,.dashhd p{text-wrap:balance}
 @media(max-width:1500px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:820px;margin-inline:auto}}
 @media(max-width:640px){.plans{grid-template-columns:1fr!important}}
 .pempty{margin:0;color:var(--muted);font-size:15.5px}
+.caudio{margin:4px 0 10px;white-space:normal}.caudio audio{width:100%;max-width:520px;display:block}
 /* ---------- refine pass 2 ---------- */
 /* pricing: room for the floating badges, and the landing grid uses its full column */
 .plans{row-gap:30px}
@@ -2822,7 +2823,7 @@ function renderCase(){
   const back=`<button class="fpill" id="cBack">← All sets</button>`;
   const prog=cSet?`<span class="cst" style="margin-left:auto">${esc(cSet.name)} · Scenario ${cIdx+1} of ${cSet.cases.length}</span>`:'';
   let body=`<div style="margin:8px 0 12px;display:flex;align-items:center;gap:10px">${back}${prog}</div><div class="caserow on" style="cursor:default"><span class="ctype ${c.type}">${c.type==='video'?'Video':'Typed'}</span><span class="cttl">${esc(c.title)}</span></div>`;
-  body+=`<div class="scenario"><span class="slbl">${c.type==='video'?'Video scene':'Scenario'}</span>${c.role?`<b class="crole">${esc(c.role)}</b>`:''}${esc(c.scenario)}</div>`;
+  body+=`<div class="scenario"><span class="slbl">${c.type==='video'?'Video scene':'Scenario'}</span>${c.audio?`<div class="caudio"><button type="button" class="btnk sm" id="cAudioBtn">Play scene audio</button><audio id="cAudio" preload="none" controls hidden></audio></div>`:''}${c.role?`<b class="crole">${esc(c.role)}</b>`:''}${esc(c.scenario)}</div>`;
   if(c.type==='typed'){
     body+=`<div class="cbar"><span class="ctimer" id="cTimerEl">3:30</span><button class="fpill" id="cStartBtn">Pause</button><span class="sp" style="flex:1"></span><span class="cwc" id="cWc">0 words</span></div>`;
     c.qs.forEach((q,i)=>{ body+=`<div class="qblock"><div class="ql"><span>Q${i+1}.</span> ${esc(q.stem)}</div><textarea class="cta" data-ans="${i}" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="Type your response…"></textarea>${ptsToggle(q)}</div>`; });
@@ -2963,6 +2964,12 @@ function vAdvance(){
 }
 /* abort everything (leaving the scenario) */
 function stopRec(){clearInterval(vTimerH);vTimerH=null;vRecStop();vCameraOff();if(vPhase!=='done')vPhase='idle';}
+/* Casper: recorded scene audio from the private casper-audio bucket (signed link, like lesson PDFs) */
+async function casperAudio(){const c=cCur,b=$('cAudioBtn'),a=$('cAudio');if(!c||!c.audio||!a||!sbSess)return;b.disabled=true;b.textContent='Loading…';
+  const sign=()=>fetch(SUPA_URL+'/storage/v1/object/sign/casper-audio/'+encodeURIComponent(c.audio),{method:'POST',headers:{'apikey':SUPA_KEY,'Authorization':'Bearer '+sbSess.access_token,'Content-Type':'application/json'},body:JSON.stringify({expiresIn:3600})});
+  try{let r=await sign();if((r.status===401||r.status===403)&&await refreshSess())r=await sign();const j=await r.json();const u=j.signedURL||j.signedUrl;if(!r.ok||!u)throw 0;
+    if(cCur!==c)return;a.src=SUPA_URL+'/storage/v1'+u;a.hidden=false;b.hidden=true;a.play().catch(()=>{});}
+  catch(e){b.disabled=false;b.textContent='Audio unavailable, try again';}}
 /* delegated clicks for Casper */
 (function(){const m=$('casperMount'); if(!m) return;
   m.addEventListener('click',e=>{
@@ -2972,6 +2979,7 @@ function stopRec(){clearInterval(vTimerH);vTimerH=null;vRecStop();vCameraOff();i
     if(e.target.closest('#cPrev')){if(cIdx>0)go(cIdx-1);return;}
     const rv=e.target.closest('[data-cidx]'); if(rv){go(+rv.dataset.cidx);return;}
     if(e.target.closest('#cBack')){cStop();cCur=null;cSet=null;stopRec();renderCasper();return;}
+    if(e.target.closest('#cAudioBtn')){casperAudio();return;}
     if(e.target.closest('#cStartBtn')){cStart();return;}
     if(e.target.closest('#cMark')){doMark();return;}
     if(e.target.closest('#cModelBtn')){showModels();return;}
