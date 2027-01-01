@@ -2664,8 +2664,8 @@ function rebuildIndex(){
   Object.keys(QX).forEach(k=>delete QX[k]);
   U.forEach(u=>u.qs.forEach((q,i)=>{QX[q.id]={u,q,i}}));
   SCI.forEach(u=>u.qs.forEach((q,i)=>{QX[q.id]={u,q,i}}));
-  total=U.reduce((n,u)=>n+u.qs.length,0);
-  allIds=U.flatMap(u=>u.qs.map(q=>q.id));
+  allIds=s1Bank().flatMap(u=>u.qs.map(q=>q.id));
+  total=allIds.length;
   sciIds=SCI.flatMap(u=>u.qs.map(q=>q.id));
 }
 function applyKey(r){const x=QX[r.qid];if(x){x.q.key=r.key;x.q.exp=r.exp;}}
@@ -2915,13 +2915,13 @@ function timeOf(u){return Math.max(3,Math.round(u.qs.length*1.6))+' min'}
 /* ---------------- Section 1 rendering ---------------- */
 let query='';
 function matchQuery(u){ if(!query) return true; const q=query.toLowerCase(); return (u.title+' '+u.src+' '+(u.stim||'').replace(/<[^>]+>/g,'')+' '+u.theme).toLowerCase().includes(q); }
-function catsPresent(){ return CATS.filter(c=>U.some(u=>u.cat===c.id)); }
+function catsPresent(){ return CATS.filter(c=>s1Bank().some(u=>u.cat===c.id)); }
 
 let s1flt='all';
 function renderTopics(){
   let h='',n=0;
   catsPresent().forEach(c=>{
-    const us=U.filter(u=>u.cat===c.id); if(query && !us.some(matchQuery)) return;
+    const us=s1Bank().filter(u=>u.cat===c.id); if(query && !us.some(matchQuery)) return;
     const qs=us.flatMap(u=>u.qs), nq=qs.length, a=qs.filter(q=>S.a[q.id]).length, fl=qs.some(q=>S.f[q.id]);
     const p=nq?Math.round(a/nq*100):0, st=a===0?'none':a>=nq?'done':'prog';
     if(s1flt==='prog'&&st!=='prog')return; if(s1flt==='new'&&st!=='none')return; if(s1flt==='star'&&!fl)return;
@@ -2931,7 +2931,7 @@ function renderTopics(){
   });
   $('topics').innerHTML=h||'<div class="empty">'+(s1flt==='star'?'No starred questions yet.':'Nothing here yet.')+'</div>';
   const cn=$('s1cnt'); if(cn) cn.textContent=n+(n===1?' category':' categories');
-  const pr=qProg(U); const it=$('introText'); if(it) it.textContent=`${pr.n} questions in ${pr.sets} sets, ${pr.p}% done`; setBar('s1bar',pr.p); const lb=$('s1lab'); if(lb) lb.textContent=pr.p+'% done overall';
+  const pr=qProg(s1Bank()); const it=$('introText'); if(it) it.textContent=`${pr.n} questions in ${pr.sets} sets, ${pr.p}% done`; setBar('s1bar',pr.p); const lb=$('s1lab'); if(lb) lb.textContent=pr.p+'% done overall';
 }
 document.addEventListener('click',e=>{const f=e.target.closest('[data-flt]');if(!f)return;s1flt=f.dataset.flt;document.querySelectorAll('[data-flt]').forEach(b=>b.classList.toggle('on',b===f));renderTopics();});
 function renderSection1(){
@@ -2939,12 +2939,14 @@ function renderSection1(){
 }
 /* ---- Practice papers (super user only for now): whole original papers, sat in order ----
    A paper is every set in its section whose id starts with its prefix, in id order.
-   Section 3 papers have subject 'past', which keeps them out of the normal practice, timed sets and progress.
+   Private pv- papers stay out of the normal practice, timed sets and progress in both sections.
    Ids starting pv- are private: the database only returns them to the super user (supabase/private-papers.sql). */
 const PAPERS=[{id:'t1',name:'Practice test 1',pre:'t1-'},{id:'pv-t1',name:'GAMSAT Practice Test 1',pre:'pv-t1-'},{id:'pv-t2',name:'GAMSAT Practice Test 2',pre:'pv-t2-'},{id:'pv-t3',name:'GAMSAT Practice Test 3',pre:'pv-t3-'},{id:'pv-t4',name:'GAMSAT Practice Test 4',pre:'pv-t4-'},
   {id:'pv-s3t1',name:'GAMSAT Practice Test 1',pre:'pv-s3t1-',sec:3},{id:'pv-s3t2',name:'GAMSAT Practice Test 2',pre:'pv-s3t2-',sec:3},
   {id:'pv-s3t3',name:'GAMSAT Practice Test 3',pre:'pv-s3t3-',sec:3},{id:'pv-s3t4',name:'GAMSAT Practice Test 4',pre:'pv-s3t4-',sec:3}];
-const sciBank=()=>SCI.filter(u=>u.subject!=='past');
+/* What the normal practice, timed sets, progress and mistakes draw from: never the private pv- papers. */
+function s1Bank(){return U.filter(u=>!u.id.startsWith('pv-'));}
+const sciBank=()=>SCI.filter(u=>u.subject!=='past'&&!u.id.startsWith('pv-'));
 function paperIds(p){return (p.sec===3?SCI:U).filter(u=>u.id.startsWith(p.pre)).sort((a,b)=>a.id<b.id?-1:1).flatMap(u=>u.qs.map(q=>q.id));}
 function paperMins(n,p){return Math.round(n*(p&&p.sec===3?S3PACE:S1PACE));}
 function hm(m){const h=Math.floor(m/60),r=m%60;return h?h+' h'+(r?' '+r+' min':''):r+' min';}
@@ -2968,7 +2970,7 @@ document.addEventListener('click',e=>{
 
 /* Section 3 (learning resources) is static HTML — no render needed */
 
-$('topics').addEventListener('click',e=>{const b=e.target.closest('[data-startcat]'); if(b){const cid=b.dataset.startcat; const ids=U.filter(u=>u.cat===cid).flatMap(u=>u.qs.map(q=>q.id)); const c=CATS.find(x=>x.id===cid); start(ids, c?c.name:'Topic', 'tutor');}});
+$('topics').addEventListener('click',e=>{const b=e.target.closest('[data-startcat]'); if(b){const cid=b.dataset.startcat; const ids=s1Bank().filter(u=>u.cat===cid).flatMap(u=>u.qs.map(q=>q.id)); const c=CATS.find(x=>x.id===cid); start(ids, c?c.name:'Topic', 'tutor');}});
 function shuffled(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
 /* GAMSAT pace: Section 1 = 62 questions in 100 min (~1.6 min each); Section 3 = 75 in 150 min (2 min each). */
 const S1PACE=1.6, S3PACE=2;
@@ -2985,7 +2987,7 @@ function startGroupsTimed(units,pace,mins,label){
   }
   save(); start(ids,`${label} · ${mins} min · ${ids.length} questions`,'exam'); X.limit=mins*60; tick();
 }
-function startTimed(mins){startGroupsTimed(U,S1PACE,mins,'Section 1 timed');}
+function startTimed(mins){startGroupsTimed(s1Bank(),S1PACE,mins,'Section 1 timed');}
 document.querySelectorAll('[data-timed]').forEach(b=>b.addEventListener('click',()=>{let m=b.dataset.timed;if(m==='custom'){const v=prompt('Minutes for the timed set?','20');if(!v)return;m=parseInt(v,10);if(!m||m<1)return;}else{m=parseInt(m,10);}startTimed(m);}));
 $('mistakesBtn').addEventListener('click',()=>{const bad=allIds.filter(id=>S.a[id]&&!S.a[id].ok);if(!bad.length){alert('No incorrect answers yet.');return}if(!confirm(`Redo your ${bad.length} incorrect question${bad.length>1?'s':''}? Your earlier answers on them will be cleared so you can try again.`))return;bad.forEach(id=>delete S.a[id]);save();closeNav();start(order(bad),'Review mistakes','tutor');});
 /* exam countdown */
@@ -3001,7 +3003,7 @@ function qProg(units){const ids=units.flatMap(u=>u.qs.map(q=>q.id));const a=ids.
 function s2Prog(){const th=allThemes();const st=S.s2||{};let v=0,done=0;th.forEach(t=>{const x=st[tkey(t)];if(x===2)done++;v+=x===2?1:x===1?.5:0});return {n:th.length,done,p:th.length?Math.round(v/th.length*100):0};}
 function setBar(id,p){const e=$(id);if(e)e.style.width=p+'%';}
 function renderHome(){
-  const a=qProg(U),b=s2Prog(),c=qProg(sciBank());
+  const a=qProg(s1Bank()),b=s2Prog(),c=qProg(sciBank());
   [[1,a.p,`${a.n} questions in ${a.sets} sets`],[2,b.p,`${b.n} core resource topics`],[3,c.p,`${c.n} questions in ${c.sets} sets`]].forEach(([k,p,sub])=>{const st=$('hs'+k+'st');if(st)st.innerHTML=stPill(p);const s=$('hs'+k+'sub');if(s)s.textContent=sub;const l=$('hs'+k+'pl');if(l)l.textContent=p+'% done';setBar('hs'+k+'bar',p);});
 }
 function openExamModal(){const e=(S&&S.exam)||{};$('examS13').value=e.s13||'';$('examS2').value=e.s2||'';$('examModal').classList.remove('hidden');}
@@ -3280,15 +3282,15 @@ function renderProgress(){
   h+=`<div class="panelbox"><h3>Your progress by topic</h3>`;
   if(!catsPresent().length) h+='<p class="pempty">Topics show here once questions load.</p>';
   catsPresent().forEach(c=>{
-    const us=U.filter(u=>u.cat===c.id); let cn=0,cok=0,cbad=0; us.forEach(u=>{const s=uStat(u);cn+=s.n;cok+=s.ok;cbad+=s.bad});
+    const us=s1Bank().filter(u=>u.cat===c.id); let cn=0,cok=0,cbad=0; us.forEach(u=>{const s=uStat(u);cn+=s.n;cok+=s.ok;cbad+=s.bad});
     const pct=Math.round(100*(cok+cbad)/cn);
     h+=`<div class="pbar"><div class="lab"><span class="ico"><span class="c ic-${c.id}">${CATICON[c.id]||''}</span>${esc(SHORT[c.id]||c.name)}</span><span class="pc">${cok+cbad}/${cn} · ${cok+cbad?Math.round(100*cok/(cok+cbad))+'% correct':'not started'}</span></div><div class="track"><i style="width:${pct}%"></i></div></div>`;
   });
   h+=`</div>`;
   // up next
   h+=`<div class="panelbox plan"><h3>Up next</h3>`;
-  const next=U.filter(u=>{const s=uStat(u);return s.ok+s.bad<s.n}).slice(0,5);
-  if(!next.length){ h+='<p class="muted" style="margin:0">'+(U.length?'All topics attempted.':'Nothing to suggest yet.')+'</p>'; }
+  const next=s1Bank().filter(u=>{const s=uStat(u);return s.ok+s.bad<s.n}).slice(0,5);
+  if(!next.length){ h+='<p class="muted" style="margin:0">'+(s1Bank().length?'All topics attempted.':'Nothing to suggest yet.')+'</p>'; }
   else next.forEach(u=>{const s=uStat(u),done=s.ok+s.bad>0; h+=`<button class="pi ${done?'':''}" data-unit="${esc(u.id)}" style="width:100%;border:0;background:none;text-align:left;cursor:pointer"><span class="bx">${done?'<svg viewBox=\'0 0 24 24\'><path d=\'M20 6L9 17l-5-5\'/></svg>':''}</span><span class="tx">${esc(u.title)}<small>${esc(SHORT[u.cat]||'')} · ${u.qs.length} questions</small></span></button>`});
   h+=`<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="btnk sm" data-go="s1">Go to practice →</button><button class="btnk ghost sm" id="resetBtn2">Reset progress</button></div>`;
   h+=`</div></div>`;

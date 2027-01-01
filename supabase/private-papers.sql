@@ -1,6 +1,6 @@
 -- Private papers: content whose id starts with 'pv-' is visible to the super user only.
 -- Run after paywall.sql and payments.sql, and again if you re-run either of them
--- (they replace check_answer and my_access). Safe to run more than once.
+-- (they replace check_answer, my_access and my_answer_keys). Safe to run more than once.
 --
 -- Use the 'pv-' prefix for anything subscribers must never receive, such as third-party
 -- test papers kept for your own study. Holds rules only, no questions or answers.
@@ -53,4 +53,17 @@ as $$
     'totals', (select coalesce(json_object_agg(kind, n), '{}'::json)
                  from (select kind, count(*) n from public.content where id not like 'pv-%' group by kind) x)
   )
+$$;
+
+-- Saved answers. Same function as before, plus one line: a former super user can't fetch pv- answers.
+create or replace function public.my_answer_keys()
+returns table(qid text, key text, exp text)
+language sql stable security definer set search_path = ''
+as $$
+  select a.qid, a.key, a.exp
+    from public.attempts t
+    join public.answer_keys a on a.qid = t.qid
+    join public.content c on c.id = a.unit_id
+   where t.user_id = auth.uid() and (c.free or public.has_access())
+     and (c.id not like 'pv-%' or public.is_admin())
 $$;
