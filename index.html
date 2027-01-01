@@ -2666,7 +2666,8 @@ function rebuildIndex(){
 function applyKey(r){const x=QX[r.qid];if(x){x.q.key=r.key;x.q.exp=r.exp;}}
 async function loadContent(){
   contentErr='';
-  const rows=await sbCall('content?select=id,kind,body&order=sort.asc');
+  const rows=await sbCall('content?select=id,kind,body&id=not.like.pv-*&order=sort.asc');
+  pvRun++;  /* drop any private load still running: the lists are about to be emptied */
   [U,SCI,S2THEMES.A,S2THEMES.B,S2BANK.A,S2BANK.B,CASES,CASPER_SETS,MMI].forEach(a=>{a.length=0;});
   PDFOK=new Set();
   (rows||[]).forEach(r=>{const b=r.body;switch(r.kind){
@@ -2680,6 +2681,23 @@ async function loadContent(){
   try{(await sbCall('rpc/my_answer_keys',{method:'POST',body:'{}'})||[]).forEach(applyKey);}catch(e){}
   try{ACCESS=await sbCall('rpc/my_access',{method:'POST',body:'{}'})||ACCESS;}catch(e){}
   renderPaywall();
+  loadPrivate();
+}
+/* The super user's private papers are several MB, so they load in the background after sign-in instead of holding it up. */
+let pvState='', pvRun=0;
+async function loadPrivate(){
+  const run=++pvRun; if(!isAdmin()){pvState='';return;}
+  pvState='loading'; renderPapers();
+  try{
+    const rows=await sbCall('content?select=id,kind,body&id=like.pv-*&order=sort.asc');
+    if(run!==pvRun||!isAdmin()) return;
+    (rows||[]).forEach(r=>{if(r.kind==='s1')U.push(r.body);else if(r.kind==='s3')SCI.push(r.body);});
+    rebuildIndex(); pvState='';
+    try{(await sbCall('rpc/my_answer_keys',{method:'POST',body:'{}'})||[]).forEach(applyKey);}catch(e){}
+  }catch(e){if(run===pvRun)pvState='error';}
+  if(run!==pvRun) return;
+  const on=k=>!$(PAGES[k]).classList.contains('hidden');
+  if(on('home'))renderHome(); else if(on('s1'))renderSection1(); else if(on('s3'))renderS3Practice(); else if(on('progress'))renderProgress();
 }
 /* ---------- Plans & pricing page ---------- */
 function money(n){return PLANS.cur+(Math.round(n*100)%100?n.toFixed(2):String(Math.round(n)));}
@@ -2931,7 +2949,7 @@ function renderPaperBox(boxId,cntId,sec){
   const list=PAPERS.filter(p=>(p.sec||1)===sec).map(p=>({p,ids:paperIds(p)})).filter(x=>x.ids.length);
   $(cntId).textContent=list.length+(list.length===1?' paper':' papers');
   box.innerHTML=list.map(({p,ids})=>{const r=(S.papers||{})[p.id];
-    return `<div class="paper"><b>${esc(p.name)}</b><small>${ids.length} questions<br>${hm(paperMins(ids.length,p))}</small><small class="pscore">${r?`Last score ${r.ok}/${r.n}`:'Not sat yet'}</small><div class="pbtns"><button class="fpill" type="button" data-paper="${p.id}">${r?'Sit again':'Start'}</button>${r?`<button class="fpill" type="button" data-paperrev="${p.id}">Review</button>`:''}</div></div>`;}).join('')||'<div class="empty">No papers yet.</div>';
+    return `<div class="paper"><b>${esc(p.name)}</b><small>${ids.length} questions<br>${hm(paperMins(ids.length,p))}</small><small class="pscore">${r?`Last score ${r.ok}/${r.n}`:'Not sat yet'}</small><div class="pbtns"><button class="fpill" type="button" data-paper="${p.id}">${r?'Sit again':'Start'}</button>${r?`<button class="fpill" type="button" data-paperrev="${p.id}">Review</button>`:''}</div></div>`;}).join('')+(pvState==='loading'?'<div class="empty">Loading your GAMSAT practice tests…</div>':pvState==='error'?'<div class="empty">Couldn’t load your GAMSAT practice tests. Refresh the page to try again.</div>':list.length?'':'<div class="empty">No papers yet.</div>');
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-paper],[data-paperrev]'); if(!b||!isAdmin()) return;
@@ -3929,8 +3947,11 @@ const PWINFO=[{l:'Too short',c:'var(--bad)',w:'12%'},{l:'Weak',c:'var(--bad)',w:
 function updateMeter(){const el=$('pwMeter');if(!el)return;const p=$('authPass').value;if(authMode!=='setpw'||!p){el.style.display='none';return;}el.style.display='flex';const info=PWINFO[pwStrength(p)];$('pwFill').style.width=info.w;$('pwFill').style.background=info.c;$('pwLabel').textContent=info.l;$('pwLabel').style.color=info.c;}
 
 function randSalt(){let a=new Uint8Array(12);try{crypto.getRandomValues(a)}catch(e){for(let i=0;i<12;i++)a[i]=Math.floor(Math.random()*256)}return[...a].map(b=>b.toString(16).padStart(2,'0')).join('');}
+/* While signing in, say so: loading the question bank can take a few seconds on a slow connection. */
+function authBusy(on){const b=$('authBtn');b.disabled=on;if(on)b.textContent='Signing in…';else b.textContent=AUTHM[authMode].b;}
 async function doAuth(){
-  const err=t=>{$('authErr').textContent=t;$('authBtn').disabled=false;}, email=$('authEmail').value.trim(), p=$('authPass').value;
+  if($('authBtn').disabled) return;
+  const err=t=>{$('authErr').textContent=t;authBusy(false);}, email=$('authEmail').value.trim(), p=$('authPass').value;
   $('authErr').textContent=''; $('authBtn').disabled=true;
   try{
     if(authMode==='signup'||authMode==='reset'){
@@ -3942,6 +3963,7 @@ async function doAuth(){
       setAuthMode('sent',`We sent a link to ${email}. Open it on this device to ${authMode==='reset'?'set a new password':'verify your email and set your password'}. It can take a minute — check your spam folder too.`);
     } else if(authMode==='login'){
       if(!email||!p) return err('Enter your email and password.');
+      authBusy(true);
       const s=await sbAuth('token?grant_type=password',{email,password:p});
       storeSess(s,$('authRemember').checked); await enterSupa();
     } else if(authMode==='setpw'){
@@ -3960,7 +3982,7 @@ async function doAuth(){
     if(/Failed to fetch|NetworkError|Load failed/i.test(m)) return err('Could not reach the server — check your connection.');
     return err(m);
   }
-  $('authBtn').disabled=false; $('authPass').value=''; $('authPass2').value='';
+  authBusy(false); $('authPass').value=''; $('authPass2').value='';
 }
 async function enterSupa(){
   if(!sbUser||!sbUser.id){ sbUser=await sbAuth('user'); }
@@ -3994,7 +4016,9 @@ $('logoutBtn').addEventListener('click',logout);
     if(need){ showAuth(); setAuthMode('setpw'); return; }
     storeSess(sbSess,true); await enterSupa(); return;
   }
-  if(await refreshSess()){ try{ await enterSupa(); return; }catch(e){} }
+  if(savedRefresh()){ authBusy(true); $('authSub').textContent='You’re already signed in. Opening your account…';
+    if(await refreshSess()){ try{ await enterSupa(); authBusy(false); $('authSub').textContent=''; return; }catch(e){} }
+    authBusy(false); $('authSub').textContent=''; }
   showLanding();
 
 })();
