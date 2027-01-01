@@ -1720,6 +1720,11 @@ body{font-feature-settings:"ss01" 0}
 .ccard .row1 .ti{display:none!important}
 .ccard .row1 b{font-size:22px}
 .ccard{min-height:0!important}
+.papernote{color:var(--muted);margin:-4px 2px 14px;font-size:15px}
+.papers{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-bottom:24px}
+.paper{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px}
+.paper b{font-size:18px;font-weight:600}.paper small{color:var(--muted);font-size:15px;line-height:1.5}.paper .pscore{color:var(--ink2)}
+.pbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
 .stem{font-weight:500!important}.stem b,.stem strong{font-weight:600}
 /* coming-soon cards: quiet but readable (no opacity wash) */
 .seccard.dis{opacity:1!important;background:var(--soft)!important;box-shadow:none!important}
@@ -1942,6 +1947,7 @@ body{font-feature-settings:"ss01" 0}
       <button class="navi" data-page="s1"><svg viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Section 1<svg class="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
       <div class="subnav" id="s1sub">
         <button data-sub="topics">Practice</button>
+        <button data-sub="papers" class="suonly">Practice papers</button>
       </div>
       <button class="navi" data-page="s2"><svg viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>Section 2<svg class="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
       <div class="subnav" id="s2sub">
@@ -2075,6 +2081,11 @@ body{font-feature-settings:"ss01" 0}
           <h2>Practice<span class="cnt" id="s1cnt"></span></h2>
         </div>
         <div class="topics" id="topics"></div>
+        <div class="suonly" id="s1papers">
+          <div class="sectitle"><h2>Practice papers<span class="cnt" id="paperCnt"></span></h2></div>
+          <p class="papernote">Only your super user account can see this. Each paper runs in order against the clock, with your score and the explanations at the end.</p>
+          <div class="papers" id="papers"></div>
+        </div>
       </section>
 
       <!-- SECTION 2 / 3 placeholders -->
@@ -2619,7 +2630,7 @@ function savedRefresh(){try{const s=JSON.parse(localStorage.getItem(SKEY)||sessi
 async function refreshSess(){const r=savedRefresh();if(!r)return false;try{const s=await sbAuth('token?grant_type=refresh_token',{refresh_token:r.t});storeSess(s,r.remember);return true;}catch(e){return false;}}
 async function sbRest(path,opt){const r=await fetch(SUPA_URL+'/rest/v1/'+path,Object.assign({},opt,{headers:Object.assign({'apikey':SUPA_KEY,'Authorization':'Bearer '+sbSess.access_token,'Content-Type':'application/json'},(opt&&opt.headers)||{})}));const x=await r.text();if(!r.ok)throw new Error('rest '+r.status+' '+x);return x?JSON.parse(x):null;}
 async function loadRemote(){const rows=await sbRest('progress?select=data&user_id=eq.'+encodeURIComponent(sbUser.id));return rows&&rows[0]?rows[0].data:null;}
-function supaSave(){ if(!useSupa||!sbSess||!sbUser) return; const data={a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null,s2:S.s2||{},s2my:S.s2my||{},cas:S.cas||{}};
+function supaSave(){ if(!useSupa||!sbSess||!sbUser) return; const data={a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null,s2:S.s2||{},s2my:S.s2my||{},papers:S.papers||{},cas:S.cas||{}};
   sbRest('progress',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sbUser.id,data,updated_at:new Date().toISOString()})}).catch(async e=>{ if(/\b401\b/.test(String(e))&&await refreshSess()) supaSave(); }); }
 /* ---- paid content: rows come from Supabase; the database only returns free rows or rows the subscription covers ---- */
 /* ---- Plans & pricing ----
@@ -2833,8 +2844,8 @@ document.addEventListener('click',async e=>{
 });
 /* ---- shared database sync (claude.ai runtime); falls back to localStorage ---- */
 let DB=null, dbWriteTimer=null;
-function pushUp(){ if(!DB||!currentUser) return; try{ DB.collection('progress').doc(currentUser).set({a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null,s2:S.s2||{},s2my:S.s2my||{},cas:S.cas||{},u:Date.now()}).catch(function(){}); }catch(e){} }
-function mergeState(d){ if(!d) return; S.a=Object.assign({},d.a||{},S.a||{}); S.f=Object.assign({},d.f||{},S.f||{}); S.lessons=Object.assign({},d.lessons||{},S.lessons||{}); if(!S.mode&&d.mode)S.mode=d.mode; if(!S.exam&&d.exam)S.exam=d.exam; S.s2=Object.assign({},d.s2||{},S.s2||{}); S.s2my=mergeMine(d.s2my,S.s2my); S.cas=Object.assign({},d.cas||{},S.cas||{}); }
+function pushUp(){ if(!DB||!currentUser) return; try{ DB.collection('progress').doc(currentUser).set({a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null,s2:S.s2||{},s2my:S.s2my||{},papers:S.papers||{},cas:S.cas||{},u:Date.now()}).catch(function(){}); }catch(e){} }
+function mergeState(d){ if(!d) return; const loc=S.papers; S.a=Object.assign({},d.a||{},S.a||{}); S.f=Object.assign({},d.f||{},S.f||{}); S.lessons=Object.assign({},d.lessons||{},S.lessons||{}); if(!S.mode&&d.mode)S.mode=d.mode; if(!S.exam&&d.exam)S.exam=d.exam; S.s2=Object.assign({},d.s2||{},S.s2||{}); S.s2my=mergeMine(d.s2my,S.s2my); S.papers=Object.assign({},d.papers||{}); Object.entries(loc||{}).forEach(([k,r])=>{if(!S.papers[k]||r.t>S.papers[k].t)S.papers[k]=r;}); S.cas=Object.assign({},d.cas||{},S.cas||{}); }
 function refreshVisible(){ try{ if(!$('pageS1').classList.contains('hidden')) renderSection1(); if(!$('pageProgress').classList.contains('hidden')) renderProgress(); }catch(e){} }
 async function syncDown(){ if(!DB||!currentUser) return; try{ const snap=await DB.collection('progress').doc(currentUser).get(); if(snap.exists) mergeState(snap.data()); save(); refreshVisible(); }catch(e){} }
 (async function(){ if(useSupa) return; try{ if(window.claude&&claude.use){ DB=await claude.use('db'); } }catch(e){ DB=null; } if(DB&&currentUser) syncDown(); })();
@@ -2892,8 +2903,30 @@ function renderTopics(){
 }
 document.addEventListener('click',e=>{const f=e.target.closest('[data-flt]');if(!f)return;s1flt=f.dataset.flt;document.querySelectorAll('[data-flt]').forEach(b=>b.classList.toggle('on',b===f));renderTopics();});
 function renderSection1(){
-  renderTopics();
+  renderTopics(); renderPapers();
 }
+/* ---- Practice papers (super user only for now): whole original papers, sat in order ----
+   A paper is every Section 1 set whose id starts with its prefix, in id order. */
+const PAPERS=[{id:'t1',name:'Practice test 1',pre:'t1-'}];
+function paperIds(p){return U.filter(u=>u.id.startsWith(p.pre)).sort((a,b)=>a.id<b.id?-1:1).flatMap(u=>u.qs.map(q=>q.id));}
+function paperMins(n){return Math.round(n*S1PACE);}
+function hm(m){const h=Math.floor(m/60),r=m%60;return h?h+' h'+(r?' '+r+' min':''):r+' min';}
+function renderPapers(){
+  const box=$('papers'); if(!box||!isAdmin()) return;
+  const list=PAPERS.map(p=>({p,ids:paperIds(p)})).filter(x=>x.ids.length);
+  $('paperCnt').textContent=list.length+(list.length===1?' paper':' papers');
+  box.innerHTML=list.map(({p,ids})=>{const r=(S.papers||{})[p.id];
+    return `<div class="paper"><b>${esc(p.name)}</b><small>${ids.length} questions<br>${hm(paperMins(ids.length))}</small><small class="pscore">${r?`Last score ${r.ok}/${r.n}`:'Not sat yet'}</small><div class="pbtns"><button class="fpill" type="button" data-paper="${p.id}">${r?'Sit again':'Start'}</button>${r?`<button class="fpill" type="button" data-paperrev="${p.id}">Review</button>`:''}</div></div>`;}).join('')||'<div class="empty">No papers yet.</div>';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-paper],[data-paperrev]'); if(!b||!isAdmin()) return;
+  const p=PAPERS.find(x=>x.id===(b.dataset.paper||b.dataset.paperrev)), ids=p?paperIds(p):[]; if(!ids.length) return;
+  if(b.dataset.paperrev){start(ids,p.name+' · review','tutor');return;}
+  const had=ids.filter(id=>S.a[id]).length;
+  if(had&&!confirm(`Start ${p.name} from the beginning? This clears your answers to ${had} of its questions, including any you did in the normal practice sets.`)) return;
+  ids.forEach(id=>{delete S.a[id];}); save();
+  start(ids,p.name,'exam'); X.limit=paperMins(ids.length)*60; X.paper=p.id; tick();
+});
 
 /* Section 3 (learning resources) is static HTML — no render needed */
 
@@ -3247,7 +3280,7 @@ function showPage(p){
 }
 document.querySelectorAll('.navi[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'); if(g){showPage(g.dataset.go); if(g.dataset.view) setSub(g.dataset.go,g.dataset.view);} const s=e.target.closest('[data-soon]'); if(s){showPage(s.closest('[data-soon]').dataset.soon.includes('Written')?'s2':'s3');}});
-$('s1sub').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;showPage('s1');const map={top:'pageS1',topics:'topics'};const el=$(map[b.dataset.sub]);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:b.dataset.sub==='top'?'start':'center'}),60);});
+$('s1sub').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;showPage('s1');if(b.dataset.sub==='papers')$('s1sub').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const map={top:'pageS1',topics:'topics',papers:'s1papers'};const el=$(map[b.dataset.sub]);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:b.dataset.sub==='topics'?'center':'start'}),60);});
 (function(){const cs=$('caspersub');if(cs)cs.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;showPage('casper');setSub('casper',b.dataset.sub);});})();
 
 /* ============ Casper practice ============ */
@@ -3652,6 +3685,7 @@ async function end(){
   const XX=X, pend=Object.values(pendingGrades); if(pend.length){ $('mainBtn').textContent='Marking…'; $('mainBtn').disabled=true; await Promise.allSettled(pend); if(X!==XX) return; }
   const ids=X.ids, done=ids.filter(id=>S.a[id]&&S.a[id].ok!==undefined), ok=done.filter(id=>S.a[id].ok).length;
   const secs=Math.floor((Date.now()-X.t0)/1000);
+  if(X.paper){S.papers=Object.assign({},S.papers,{[X.paper]:{ok,n:ids.length,t:Date.now()}});X.paper=null;save();}
   let g=ids.map((id,k)=>{const a=S.a[id];return `<button class="qn ${a?(a.ok?'ok':'bad'):''} ${S.f[id]?'fl':''}" data-k="${k}">${k+1}</button>`}).join('');
   $('sumIn').innerHTML=`<h2>${esc(X.title)}</h2><p class="muted">${X.mode==='exam'?'Timed mode':'Tutor mode'} · ${Math.floor(secs/60)} min ${secs%60} s · about ${done.length?Math.round(secs/done.length):0} s per question (the real test allows about 80 s)</p>
     <div class="big">${ok} / ${done.length}</div><p class="muted">${ids.length-done.length?`${ids.length-done.length} not answered · `:''}${done.length?Math.round(100*ok/done.length)+'% correct':''}</p>
