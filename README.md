@@ -20,6 +20,10 @@ Run these in Supabase > SQL Editor, in order:
 
 Then upload the PDFs to Storage > `resources` (file names must match `content-src/pdfs.json`).
 
+## Payments
+
+`supabase/payments.sql` and `supabase/functions/billing/` connect the site to Stripe. Keys are never in this repo: they go in Supabase > Edge Functions > Secrets as `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`. The webhook address is `<project url>/functions/v1/billing/webhook`. While `PAYMENTS` in `index.html` is `'test'`, only accounts marked `stripe_tester` can pay. Run `node --experimental-strip-types tools/test-billing.mjs` after any change.
+
 ## Editing content
 
 The question bank lives in `content-src/*.json`. **These files and `supabase/content-seed.sql` contain every answer, so they must never be committed to a public repository** (they're in `.gitignore`).

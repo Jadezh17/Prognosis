@@ -2567,16 +2567,15 @@ async function loadRemote(){const rows=await sbRest('progress?select=data&user_i
 function supaSave(){ if(!useSupa||!sbSess||!sbUser) return; const data={a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null,s2:S.s2||{},cas:S.cas||{}};
   sbRest('progress',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sbUser.id,data,updated_at:new Date().toISOString()})}).catch(async e=>{ if(/\b401\b/.test(String(e))&&await refreshSess()) supaSave(); }); }
 /* ---- paid content: rows come from Supabase; the database only returns free rows or rows the subscription covers ---- */
-/* ---- Plans & pricing: change prices and add your Stripe links here ----
-   link:   a Stripe Payment Link for that plan (Stripe > Payment Links). The page adds the student's
-           account id and email to it, so the webhook knows who paid.
-   portal: your Stripe customer portal link, where subscribers manage or cancel their plan. */
+/* ---- Plans & pricing ----
+   Prices are also set in supabase/functions/billing/index.ts: change both together.
+   PAYMENTS: 'test' shows working buttons only to accounts marked stripe_tester; 'live' opens them to everyone. */
+const PAYMENTS='test';
 const PLANS={
   cur:'A$',
-  monthly:{price:15,  months:1,  link:''},
-  half:   {price:72,  months:6,  link:''},
-  yearly: {price:120, months:12, link:''},
-  portal:''
+  monthly:{price:15,  months:1},
+  half:   {price:72,  months:6},
+  yearly: {price:120, months:12}
 };
 let ACCESS={access:false,totals:{}}, PDFOK=new Set(), contentErr='';
 const pendingGrades={};
@@ -2610,7 +2609,42 @@ async function loadContent(){
 /* ---------- Plans & pricing page ---------- */
 function money(n){return PLANS.cur+(Math.round(n*100)%100?n.toFixed(2):String(Math.round(n)));}
 function updatePlanPill(){const p=$('planPill');if(!p)return;p.textContent=ACCESS.access?'Full':'Trial';p.classList.toggle('full',!!ACCESS.access);}
-function planLink(kind){const l=PLANS[kind]&&PLANS[kind].link;if(!l)return '';const q=new URLSearchParams();if(sbUser&&sbUser.id)q.set('client_reference_id',sbUser.id);if(sbUser&&sbUser.email)q.set('prefilled_email',sbUser.email);return l+(l.includes('?')?'&':'?')+q.toString();}
+function isTester(){return !!(sbUser&&sbUser.app_metadata&&sbUser.app_metadata.stripe_tester===true);}
+function canPay(){return PAYMENTS==='live'||isTester();}
+async function openBilling(body,btn){
+  const old=btn.textContent; btn.disabled=true; btn.textContent='Opening…';
+  try{
+    const call=()=>fetch(SUPA_URL+'/functions/v1/billing',{method:'POST',headers:{'apikey':SUPA_KEY,'Authorization':'Bearer '+sbSess.access_token,'Content-Type':'application/json'},body:JSON.stringify(body)});
+    let r=await call(); if(r.status===401&&await refreshSess()) r=await call();
+    const j=await r.json().catch(()=>({}));
+    if(r.status===409){ toast('You already have a plan. Opening it now.'); return openBilling({action:'portal'},btn); }
+    if(!r.ok||!/^https:\/\/(checkout|billing)\.stripe\.com\//.test(j.url||'')) throw new Error(j.error||('HTTP '+r.status));
+    location.assign(j.url);
+  }catch(e){ toast(/not open|not set up/.test(String(e))?'Payments aren’t switched on yet.':'Couldn’t open the payment page. Try again in a moment.'); }
+  btn.disabled=false; btn.textContent=old;
+}
+document.addEventListener('click',e=>{
+  const p=e.target.closest('[data-plan]'); if(p){openBilling({action:'checkout',plan:p.dataset.plan},p);return;}
+  const m=e.target.closest('[data-portal]'); if(m) openBilling({action:'portal'},m);
+});
+/* Coming back from Stripe: the payment can land a few seconds after the student does, so check a few times. */
+async function afterBilling(){
+  const q=new URLSearchParams(location.search), b=q.get('billing'); if(!b) return;
+  history.replaceState(null,'',location.pathname); showPage('pricing');
+  if(b==='cancelled'){toast('No payment was taken.');return;}
+  const before=JSON.stringify([ACCESS.status,ACCESS.cancels]);
+  if(b==='success'&&!ACCESS.access) toast('Payment received. Unlocking your plan…');
+  for(let i=0;i<10;i++){
+    if(b==='success'?ACCESS.access:JSON.stringify([ACCESS.status,ACCESS.cancels])!==before) break;
+    await new Promise(r=>setTimeout(r,b==='success'?2000:800));
+    try{ACCESS=await sbCall('rpc/my_access',{method:'POST',body:'{}'})||ACCESS;}catch(e){}
+  }
+  if(b==='success'){
+    if(!ACCESS.access){toast('Your payment is still being confirmed. Refresh this page in a minute.');return;}
+    try{await loadContent();}catch(e){} toast('You’re in. Everything is unlocked.');
+  }
+  renderPaywall(); renderPricing();
+}
 function renderPricing(targetId,pub){
   const el=$(targetId||'pricingBody'); if(!el) return; if(!pub) updatePlanPill();
   const t=pub?{}:(ACCESS.totals||{}), full=!pub&&!!ACCESS.access, m=PLANS.monthly.price;
@@ -2618,13 +2652,15 @@ function renderPricing(targetId,pub){
               ['half','6 months',pub?'Enough for one sitting.':'Covers a typical study run for one sitting.','6 months'],
               ['yearly','Yearly',pub?'For two sittings or an early start.':'Full access for 12 months. Ideal for two sittings or an early start.','year']]
     .map(([k,name,desc,per])=>{const pl=PLANS[k],mo=pl.price/pl.months,save=m*pl.months-pl.price;return {k,name,desc,per,price:pl.price,months:pl.months,mo,save,pct:Math.round(100*save/(m*pl.months))};});
+  const owes=!pub&&!full&&!!ACCESS.managed&&['past_due','unpaid'].includes(ACCESS.status), mine=ACCESS.plan;
   const until=ACCESS.until?new Date(ACCESS.until).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}):'';
-  const stat=pub?'':full?`<div class="plstat full"><i></i>You have full access${until?' · renews or ends '+esc(until):''}</div>`
-                 :`<div class="plstat"><i></i>You’re on the free trial</div>`;
+  const stat=pub?'':full?`<div class="plstat full"><i></i>${ACCESS.status==='past_due'?'Your last payment didn’t go through. Update your card'+(until?' by '+esc(until):'')+' to keep access':'You have full access'+(until?(ACCESS.cancels?' · ends ':' · renews ')+esc(until):'')}</div>`
+                 :`<div class="plstat"><i></i>${owes?'Your last payment didn’t go through. Update your card to get back in':'You’re on the free trial'}</div>`;
   const btn=(kind,label)=>{
     if(pub) return `<button class="pbtn go" type="button" data-auth="signup">Sign up</button>`;
-    if(full) return PLANS.portal?`<a class="pbtn" href="${esc(PLANS.portal)}" target="_blank" rel="noopener">Manage your plan</a>`:`<span class="pbtn" aria-disabled="true">Included in your plan</span>`;
-    const l=planLink(kind); return l?`<a class="pbtn go" href="${esc(l)}" target="_blank" rel="noopener">${label}</a>`:`<span class="pbtn go" aria-disabled="true" title="Payments aren’t switched on yet">Opening soon</span>`;};
+    if((full||owes)&&ACCESS.managed) return (!mine||mine===kind)?`<button class="pbtn go" type="button" data-portal>Manage your plan</button>`:`<span class="pbtn" aria-disabled="true">Included in your plan</span>`;
+    if(full) return `<span class="pbtn" aria-disabled="true">Included in your plan</span>`;
+    return canPay()?`<button class="pbtn go" type="button" data-plan="${kind}">${label}</button>`:`<span class="pbtn go" aria-disabled="true" title="Payments aren’t switched on yet">Opening soon</span>`;};
   const n=(k,d)=>t[k]||d, lessons=Math.round(n('pdf',74)/2);
   const everything=pub?['Every Section 1, 2 and 3 set','All 37 lesson PDFs','Casper and MMI when they open']:[`All ${n('s1',81)} Section 1 reasoning sets`,`All ${n('s2bank',24)} Section 2 essay prompts and ${n('s2theme',24)} resource themes`,`All ${n('s3',70)} Section 3 science sets`,'Casper® practice when it opens',`${lessons} science and maths lessons (PDF)`,'Every answer marked with an explanation'];
   const best=paid.reduce((a,b)=>b.mo<a.mo?b:a);
@@ -3709,7 +3745,7 @@ async function enterSupa(){
   currentUser=sbUser.id; loadS();
   try{ const d=await loadRemote(); if(d) mergeState(d); }catch(e){}
   try{ await loadContent(); }catch(e){ contentErr=/PGRST|42P01|content/.test(String(e))?'The question bank isn’t set up in the database yet. Run supabase/paywall.sql and content-seed.sql in Supabase.':'Couldn’t load the question bank. Check your connection and refresh the page.'; renderPaywall(); }
-  save(); updateUser(); hideAuth(); showPage('home');
+  save(); updateUser(); hideAuth(); showPage('home'); afterBilling();
 }
 function logout(){try{if(sbSess)sbAuth('logout',{}).catch(()=>{})}catch(e){}clearTimeout(sbRefreshTimer);try{localStorage.removeItem(SKEY);sessionStorage.removeItem(SKEY);localStorage.removeItem(CKEY);localStorage.removeItem(RKEY);localStorage.removeItem('casper-aikey');}catch(e){}currentUser=null;sbSess=null;sbUser=null;S={a:{},f:{},mode:'tutor'};[U,SCI,S2THEMES.A,S2THEMES.B,S2BANK.A,S2BANK.B,CASES,CASPER_SETS,MMI].forEach(a=>{a.length=0;});rebuildIndex();ACCESS={access:false,totals:{}};PDFOK=new Set();$('authEmail').value='';$('authPass').value='';setAuthMode('login');showLanding();}
 setAuthMode('login');

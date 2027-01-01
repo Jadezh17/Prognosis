@@ -4,3 +4,7 @@ supabase/content-seed.sql
 resources/
 .DS_Store
 node_modules/
+
+.env
+.env.*
+supabase/functions/.env
