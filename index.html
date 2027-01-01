@@ -2906,8 +2906,9 @@ function renderSection1(){
   renderTopics(); renderPapers();
 }
 /* ---- Practice papers (super user only for now): whole original papers, sat in order ----
-   A paper is every Section 1 set whose id starts with its prefix, in id order. */
-const PAPERS=[{id:'t1',name:'Practice test 1',pre:'t1-'}];
+   A paper is every Section 1 set whose id starts with its prefix, in id order.
+   Ids starting pv- are private: the database only returns them to the super user (supabase/private-papers.sql). */
+const PAPERS=[{id:'t1',name:'Practice test 1',pre:'t1-'},{id:'pv-t1',name:'GAMSAT Practice Test 1',pre:'pv-t1-'}];
 function paperIds(p){return U.filter(u=>u.id.startsWith(p.pre)).sort((a,b)=>a.id<b.id?-1:1).flatMap(u=>u.qs.map(q=>q.id));}
 function paperMins(n){return Math.round(n*S1PACE);}
 function hm(m){const h=Math.floor(m/60),r=m%60;return h?h+' h'+(r?' '+r+' min':''):r+' min';}

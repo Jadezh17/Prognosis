@@ -69,9 +69,9 @@ for (const k of keys) {
   on conflict (qid) do update set unit_id = excluded.unit_id, key = excluded.key, exp = excluded.exp;\n`;
 }
 const list = a => a.map(q).join(', ');
-sql += `-- remove anything that is no longer in content-src
-delete from public.answer_keys where qid not in (${list(keys.map(k => k.qid))});
-delete from public.content where id not in (${list(rows.map(r => r.id))});
+sql += `-- remove anything that is no longer in content-src (private pv- papers are loaded separately, so leave them)
+delete from public.answer_keys where qid not like 'pv-%' and qid not in (${list(keys.map(k => k.qid))});
+delete from public.content where id not like 'pv-%' and id not in (${list(rows.map(r => r.id))});
 -- carry over answers already saved in progress (see paywall.sql step 5)
 insert into public.attempts (user_id, qid, choice, correct, answered_at)
 select p.user_id, e.key, e.value ->> 'c', (e.value ->> 'c') = k.key, p.updated_at

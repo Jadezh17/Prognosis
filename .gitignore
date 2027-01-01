@@ -1,6 +1,7 @@
 # Private: these hold every question and answer. Never commit them to a public repo.
 content-src/
 supabase/content-seed.sql
+supabase/add-*.sql
 resources/
 .DS_Store
 node_modules/

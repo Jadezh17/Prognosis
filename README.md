@@ -20,6 +20,10 @@ Run these in Supabase > SQL Editor, in order:
 
 Then upload the PDFs to Storage > `resources` (file names must match `content-src/pdfs.json`).
 
+## Private papers
+
+Content whose id starts with `pv-` is only returned to the super user, never to subscribers, and isn't counted in the plan totals. Run `supabase/private-papers.sql` after `paywall.sql` and `payments.sql`. The papers themselves hold questions and answers, so their SQL must never be committed.
+
 ## Payments
 
 `supabase/payments.sql` and `supabase/functions/billing/` connect the site to Stripe. Keys are never in this repo: they go in Supabase > Edge Functions > Secrets as `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`. The webhook address is `<project url>/functions/v1/billing/webhook`. While `PAYMENTS` in `index.html` is `'test'`, only accounts marked `stripe_tester` can pay. Run `node --experimental-strip-types tools/test-billing.mjs` after any change.
