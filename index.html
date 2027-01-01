@@ -2918,7 +2918,9 @@ function renderSection1(){
    A paper is every set in its section whose id starts with its prefix, in id order.
    Section 3 papers have subject 'past', which keeps them out of the normal practice, timed sets and progress.
    Ids starting pv- are private: the database only returns them to the super user (supabase/private-papers.sql). */
-const PAPERS=[{id:'t1',name:'Practice test 1',pre:'t1-'},{id:'pv-t1',name:'GAMSAT Practice Test 1',pre:'pv-t1-'},{id:'pv-s3t1',name:'GAMSAT Practice Test 1',pre:'pv-s3t1-',sec:3}];
+const PAPERS=[{id:'t1',name:'Practice test 1',pre:'t1-'},{id:'pv-t1',name:'GAMSAT Practice Test 1',pre:'pv-t1-'},{id:'pv-t2',name:'GAMSAT Practice Test 2',pre:'pv-t2-'},{id:'pv-t3',name:'GAMSAT Practice Test 3',pre:'pv-t3-'},{id:'pv-t4',name:'GAMSAT Practice Test 4',pre:'pv-t4-'},
+  {id:'pv-s3t1',name:'GAMSAT Practice Test 1',pre:'pv-s3t1-',sec:3},{id:'pv-s3t2',name:'GAMSAT Practice Test 2',pre:'pv-s3t2-',sec:3},
+  {id:'pv-s3t3',name:'GAMSAT Practice Test 3',pre:'pv-s3t3-',sec:3},{id:'pv-s3t4',name:'GAMSAT Practice Test 4',pre:'pv-s3t4-',sec:3}];
 const sciBank=()=>SCI.filter(u=>u.subject!=='past');
 function paperIds(p){return (p.sec===3?SCI:U).filter(u=>u.id.startsWith(p.pre)).sort((a,b)=>a.id<b.id?-1:1).flatMap(u=>u.qs.map(q=>q.id));}
 function paperMins(n,p){return Math.round(n*(p&&p.sec===3?S3PACE:S1PACE));}
