@@ -2418,7 +2418,7 @@ body{font-feature-settings:"ss01" 0}
     <section class="lpsec" id="lpInside">
       <h2>What you get</h2>
       <dl class="lprows">
-        <div><dt>Section 1</dt><dd><p>81 sets on poems, stories, essays, cartoons and data.</p><p class="lpeg"><i>“Shall I compare thee to a summer’s day?”</i> <span>Shakespeare, Sonnet 18</span></p></dd></div>
+        <div><dt>Section 1</dt><dd><p>104 sets on poems, stories, essays, cartoons and data.</p><p class="lpeg"><i>“Shall I compare thee to a summer’s day?”</i> <span>Shakespeare, Sonnet 18</span></p></dd></div>
         <div><dt>Section 2</dt><dd><p>24 essay prompts and 24 theme notes.</p><p class="lpeg lptags"><span>Laws</span><span>Religions</span><span>Economics</span><span>Social narratives</span></p></dd></div>
         <div><dt>Section 3</dt><dd><p>70 sets in biology, chemistry, physics and maths, plus 37 lesson PDFs.</p><p class="lpeg lptags"><span>Hardy–Weinberg</span><span>SUVAT</span><span>Semi-log plots</span></p></dd></div>
         <div class="lpsoon"><dt>Casper &amp; MMI</dt><dd><p>Coming soon.</p></dd></div>
@@ -2680,7 +2680,7 @@ function renderPricing(targetId,pub){
     if(full) return `<span class="pbtn" aria-disabled="true">Included in your plan</span>`;
     return canPay()?`<button class="pbtn go" type="button" data-plan="${kind}">${label}</button>`:`<span class="pbtn go" aria-disabled="true" title="Payments aren’t switched on yet">Opening soon</span>`;};
   const n=(k,d)=>t[k]||d, lessons=Math.round(n('pdf',74)/2);
-  const everything=pub?['Every Section 1, 2 and 3 set','All 37 lesson PDFs','Casper and MMI when they open']:[`All ${n('s1',81)} Section 1 reasoning sets`,`All ${n('s2bank',24)} Section 2 essay prompts and ${n('s2theme',24)} resource themes`,`All ${n('s3',70)} Section 3 science sets`,'Casper® practice when it opens',`${lessons} science and maths lessons (PDF)`,'Every answer marked with an explanation'];
+  const everything=pub?['Every Section 1, 2 and 3 set','All 37 lesson PDFs','Casper and MMI when they open']:[`All ${n('s1',104)} Section 1 reasoning sets`,`All ${n('s2bank',24)} Section 2 essay prompts and ${n('s2theme',24)} resource themes`,`All ${n('s3',70)} Section 3 science sets`,'Casper® practice when it opens',`${lessons} science and maths lessons (PDF)`,'Every answer marked with an explanation'];
   const best=paid.reduce((a,b)=>b.mo<a.mo?b:a);
   const card=x=>`<div class="plan${x===best?' best':''}">${x===best?`<span class="badge">Best value · save ${x.pct}%</span>`:x.save>0?`<span class="badge soft">Save ${x.pct}%</span>`:''}
       <h3>${x.name}</h3><p class="pdesc">${x.desc}</p>
@@ -2712,7 +2712,7 @@ function renderPricing(targetId,pub){
 
   ${pub?'':`<div class="prsec"><h2>What’s included</h2><p>The free trial against full access. Every paid plan includes everything.</p>
     <table class="prtable"><thead><tr><th></th><th class="n">Free trial</th><th class="n hl">Any paid plan</th></tr></thead><tbody>
-      <tr><td>Section 1 reasoning sets</td><td class="n">1</td><td class="n hl">${n('s1',81)}</td></tr>
+      <tr><td>Section 1 reasoning sets</td><td class="n">1</td><td class="n hl">${n('s1',104)}</td></tr>
       <tr><td>Section 2 essay prompts</td><td class="n">1</td><td class="n hl">${n('s2bank',24)}</td></tr>
       <tr><td>Section 2 resource themes</td><td class="n">1</td><td class="n hl">${n('s2theme',24)}</td></tr>
       <tr><td>Section 3 science sets</td><td class="n">1</td><td class="n hl">${n('s3',70)}</td></tr>
