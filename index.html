@@ -1903,6 +1903,31 @@ body{font-feature-settings:"ss01" 0}
 .ddrec .ok{color:var(--ok);font-weight:700}.ddrec .no{color:var(--bad);font-weight:700}
 .ddrec small{margin-left:auto;color:var(--muted);white-space:nowrap;font-size:12.5px}
 @media (max-width:620px){.dseg{margin-left:0}.dkpi b{font-size:26px}.dcard{padding:14px}.ddpanel{padding:18px 16px 40px}.dusers th:nth-child(3),.dusers td:nth-child(3){display:none}}
+/* Section 2: your own prompts */
+.ownacts,.ownfoot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ownpanel{border:1px solid var(--line2);border-radius:var(--r-md);padding:20px}
+.ownpanel h3,.ownlist h3{margin:0 0 4px;font-size:19px}
+.ownhint{margin:0;color:var(--muted);font-size:15px;line-height:1.45}
+.ownpanel>.ownhint{margin-bottom:16px}
+.ownpanel .field label{font-size:15px;color:var(--ink2)}
+.ownpanel .field .ownhint{margin-top:6px}
+.ownpanel .field input,.ownpanel textarea{width:100%;border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--panel);color:var(--ink);padding:11px 13px;font:400 16px/1.55 var(--sans)}
+.ownpanel textarea{resize:vertical;min-height:150px}
+.ownpanel textarea::placeholder{color:var(--muted);opacity:1}
+.ownpanel :is(input,textarea):focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.ownimg{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.ownimg img{max-width:180px;max-height:120px;border:1px solid var(--line);border-radius:var(--r-xs)}
+.ownmsg{margin:0 0 12px;font-size:15px;color:var(--ok)}.ownmsg:empty{display:none}.ownmsg.bad{color:var(--bad)}
+.ownpic{display:block;max-width:100%;height:auto;border-radius:var(--r-xs);margin-bottom:12px}
+.ownlist:empty{display:none}
+.ownlist ul{list-style:none;margin:0;padding:0}
+.ownlist li{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:8px 0}
+.ownlist .fpill{font-size:15px;padding:7px 12px;box-shadow:none}
+.ownuse{flex:1;min-width:0;text-align:left;border:0;background:none;color:var(--ink);padding:6px 4px;border-radius:var(--r-xs);font:400 16px/1.4 var(--sans);cursor:pointer}
+.ownuse b{display:block;font-weight:600;overflow-wrap:anywhere}.ownuse small{color:var(--muted);font-size:15px}
+.ownuse:hover b{color:var(--blue)}
+.pquotes blockquote{overflow-wrap:anywhere}
+@media (max-width:560px){.ownfoot .btnk,.ownacts .btnk{flex:1 1 auto}.ownfoot>span:not(.ownhint){display:none}}
 </style>
 </head>
 <body>
@@ -2075,9 +2100,21 @@ body{font-feature-settings:"ss01" 0}
         <div class="panelbox essaybox">
           <div class="essayhd">
             <div class="seg" id="taskSeg" role="group" aria-label="Task"><button data-task="A" class="on">Task A</button><button data-task="B">Task B</button></div>
-            <button class="btnk sm" id="genPrompt">Generate prompt</button>
+            <div class="ownacts"><button class="btnk ghost sm" id="ownAdd" type="button" aria-expanded="false" aria-controls="ownPanel">Add your own</button><button class="btnk sm" id="genPrompt">Generate prompt</button></div>
           </div>
-          <div class="promptbox" id="promptBox"><p class="pempty">Pick a task, then press New prompt.</p></div>
+          <div class="ownpanel hidden" id="ownPanel" role="group" aria-labelledby="ownTitle">
+            <h3 id="ownTitle">Add your own prompt</h3>
+            <p class="ownhint">For Task <b id="ownTask">A</b>. Switch tasks above if you need the other one.</p>
+            <div class="field"><label for="ownTheme">Theme (optional)</label><input id="ownTheme" type="text" maxlength="80" autocomplete="off"></div>
+            <div class="field"><label for="ownText">Comments</label><textarea id="ownText" rows="7" aria-describedby="ownHelp ownMsg" placeholder="Laws are like cobwebs, which may catch small flies, but let wasps and hornets break through.&#10;— Jonathan Swift"></textarea>
+            <p class="ownhint" id="ownHelp">Leave a blank line between comments. To add both tasks at once, start each with a line saying “Task A” or “Task B”.</p></div>
+            <div class="ownimg hidden" id="ownImgRow"><img id="ownThumb" alt="Your picture" src="data:,"><button type="button" class="fpill" id="ownImgDel">Remove picture</button></div>
+            <input type="file" id="ownFile" class="hidden" accept=".txt,.md,.docx,image/*" aria-label="Upload a prompt file">
+            <p class="ownmsg" id="ownMsg" role="status"></p>
+            <div class="ownfoot"><button type="button" class="btnk ghost sm" id="ownPick">Upload a file</button><span class="ownhint">Text, Word or a picture. Pictures stay on this device.</span><span style="flex:1"></span><button type="button" class="btnk ghost sm" id="ownCancel">Cancel</button><button type="button" class="btnk sm" id="ownSave">Save and use</button></div>
+          </div>
+          <div class="promptbox" id="promptBox"><p class="pempty">Generate a prompt or add your own.</p></div>
+          <div class="ownlist" id="ownList"></div>
           <div class="essaytools">
             <span class="etimer" id="eTimer2">30:00</span>
             <button class="fpill" id="startWrite">Start timer</button>
@@ -2582,7 +2619,7 @@ function savedRefresh(){try{const s=JSON.parse(localStorage.getItem(SKEY)||sessi
 async function refreshSess(){const r=savedRefresh();if(!r)return false;try{const s=await sbAuth('token?grant_type=refresh_token',{refresh_token:r.t});storeSess(s,r.remember);return true;}catch(e){return false;}}
 async function sbRest(path,opt){const r=await fetch(SUPA_URL+'/rest/v1/'+path,Object.assign({},opt,{headers:Object.assign({'apikey':SUPA_KEY,'Authorization':'Bearer '+sbSess.access_token,'Content-Type':'application/json'},(opt&&opt.headers)||{})}));const x=await r.text();if(!r.ok)throw new Error('rest '+r.status+' '+x);return x?JSON.parse(x):null;}
 async function loadRemote(){const rows=await sbRest('progress?select=data&user_id=eq.'+encodeURIComponent(sbUser.id));return rows&&rows[0]?rows[0].data:null;}
-function supaSave(){ if(!useSupa||!sbSess||!sbUser) return; const data={a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null,s2:S.s2||{},cas:S.cas||{}};
+function supaSave(){ if(!useSupa||!sbSess||!sbUser) return; const data={a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null,s2:S.s2||{},s2my:S.s2my||{},cas:S.cas||{}};
   sbRest('progress',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sbUser.id,data,updated_at:new Date().toISOString()})}).catch(async e=>{ if(/\b401\b/.test(String(e))&&await refreshSess()) supaSave(); }); }
 /* ---- paid content: rows come from Supabase; the database only returns free rows or rows the subscription covers ---- */
 /* ---- Plans & pricing ----
@@ -2796,8 +2833,8 @@ document.addEventListener('click',async e=>{
 });
 /* ---- shared database sync (claude.ai runtime); falls back to localStorage ---- */
 let DB=null, dbWriteTimer=null;
-function pushUp(){ if(!DB||!currentUser) return; try{ DB.collection('progress').doc(currentUser).set({a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null,s2:S.s2||{},cas:S.cas||{},u:Date.now()}).catch(function(){}); }catch(e){} }
-function mergeState(d){ if(!d) return; S.a=Object.assign({},d.a||{},S.a||{}); S.f=Object.assign({},d.f||{},S.f||{}); S.lessons=Object.assign({},d.lessons||{},S.lessons||{}); if(!S.mode&&d.mode)S.mode=d.mode; if(!S.exam&&d.exam)S.exam=d.exam; S.s2=Object.assign({},d.s2||{},S.s2||{}); S.cas=Object.assign({},d.cas||{},S.cas||{}); }
+function pushUp(){ if(!DB||!currentUser) return; try{ DB.collection('progress').doc(currentUser).set({a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null,s2:S.s2||{},s2my:S.s2my||{},cas:S.cas||{},u:Date.now()}).catch(function(){}); }catch(e){} }
+function mergeState(d){ if(!d) return; S.a=Object.assign({},d.a||{},S.a||{}); S.f=Object.assign({},d.f||{},S.f||{}); S.lessons=Object.assign({},d.lessons||{},S.lessons||{}); if(!S.mode&&d.mode)S.mode=d.mode; if(!S.exam&&d.exam)S.exam=d.exam; S.s2=Object.assign({},d.s2||{},S.s2||{}); S.s2my=mergeMine(d.s2my,S.s2my); S.cas=Object.assign({},d.cas||{},S.cas||{}); }
 function refreshVisible(){ try{ if(!$('pageS1').classList.contains('hidden')) renderSection1(); if(!$('pageProgress').classList.contains('hidden')) renderProgress(); }catch(e){} }
 async function syncDown(){ if(!DB||!currentUser) return; try{ const snap=await DB.collection('progress').doc(currentUser).get(); if(snap.exists) mergeState(snap.data()); save(); refreshVisible(); }catch(e){} }
 (async function(){ if(useSupa) return; try{ if(window.claude&&claude.use){ DB=await claude.use('db'); } }catch(e){ DB=null; } if(DB&&currentUser) syncDown(); })();
@@ -2939,7 +2976,7 @@ function renderSection2(){
       `<div class="topgrid">${allThemes().map(topicCard).join('')}</div>`;
   }
   const pr=s2Prog(); const t=$('s2stat'); if(t) t.textContent=`${pr.n} topics, ${pr.p}% done`; setBar('s2bar',pr.p); const cn=$('s2cnt'); if(cn) cn.textContent=pr.n+' topics';
-  restoreDraft();
+  restoreDraft(); renderMine();
 }
 /* ---- timed essay practice ---- */
 let s2task='A', wTimer=null, wLeft=30*60, wRunning=false, draftTimer=null;
@@ -2957,7 +2994,7 @@ function buildBankPrompt(task,set){
   const items=set.c.map((x,i)=>`<blockquote><b style="font-style:normal;color:var(--lavink)">Comment ${i+1}</b><br>${esc(x.q)}${x.a?`<br><span style="font-style:normal;font-size:15px;color:var(--muted)">— ${esc(x.a)}</span>`:''}</blockquote>`).join('');
   const instr=`<b>Task ${task} · ${esc(set.t)}</b>`;
   $('promptBox').innerHTML=`<div class="pquotes">${items}</div><p class="pinstr">${instr}</p>`;
-  $('promptBox').dataset.on='1'; s2task=task;
+  $('promptBox').dataset.on='1'; delete $('promptBox').dataset.own; s2task=task;
   const seg=$('taskSeg'); if(seg) seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.task===task));
   resetWrite();
 }
@@ -2968,7 +3005,7 @@ function buildPrompt(th){
     ? `<b>Task A.</b> Write a response to the following statements. Your essay should present and defend a considered point of view on the theme of <b>${esc(th.t.toLowerCase())}</b>, supported by reasoning and examples.`
     : `<b>Task B.</b> Write a response to the following statements. Your essay should explore the theme of <b>${esc(th.t.toLowerCase())}</b> in a personal and reflective way, drawing on experience, observation and imagination.`;
   $('promptBox').innerHTML=`<div class="pquotes">${quotes}</div><p class="pinstr">${instr}</p>`;
-  $('promptBox').dataset.on='1';
+  $('promptBox').dataset.on='1'; delete $('promptBox').dataset.own;
   s2task=task;
   const seg=$('taskSeg'); if(seg) seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.task===task));
   resetWrite();
@@ -2981,7 +3018,7 @@ function practiceWith(key){ const th=allThemes().find(x=>tkey(x)===key); if(!th)
 function saveDraft(){try{localStorage.setItem(ekey(),$('essayBox').value)}catch(e){}}
 function restoreDraft(){const box=$('essayBox');if(!box)return;let d='';try{d=localStorage.getItem(ekey())||''}catch(e){}box.value=d;countWords();}
 (function wireS2(){
-  const seg=$('taskSeg'); if(seg) seg.addEventListener('click',e=>{const b=e.target.closest('[data-task]');if(!b)return;s2task=b.dataset.task;seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));});
+  const seg=$('taskSeg'); if(seg) seg.addEventListener('click',e=>{const b=e.target.closest('[data-task]');if(!b)return;setTask(b.dataset.task);if(!$('ownPanel').classList.contains('hidden'))ownCount();});
   const gp=$('genPrompt'); if(gp) gp.addEventListener('click',newPrompt);
   const sw=$('startWrite'); if(sw) sw.addEventListener('click',startWrite);
   const rw=$('resetWrite'); if(rw) rw.addEventListener('click',resetWrite);
@@ -3001,6 +3038,123 @@ function restoreDraft(){const box=$('essayBox');if(!box)return;let d='';try{d=lo
     res.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const c=e.target.closest('.fcard');if(c){e.preventDefault();c.classList.toggle('flip');}});
     res.addEventListener('change',e=>{if(e.target&&e.target.id==='s2pm'){s2practice=e.target.checked;renderSection2();}});
   }
+})();
+
+/* ---- Section 2: the student's own prompts ----
+   Text is saved with their progress (S.s2my), so it follows their account. Pictures stay in this browser (IndexedDB).
+   Deleted prompts leave a small {del:1} marker so another device's older copy can't bring them back. */
+const MYMAX=40, MYCHARS=4000, MYFILE=8*1024*1024;
+let myEdit=null, myImg=null, myUrl='', myShownUrl='';
+function myPrompts(task){return Object.entries(S.s2my||{}).filter(([,p])=>p&&!p.del&&(!task||p.task===task)).map(([id,p])=>Object.assign({id},p)).sort((a,b)=>b.made-a.made);}
+function mergeMine(a,b){const o=Object.assign({},a||{});Object.entries(b||{}).forEach(([k,p])=>{const q=o[k];if(!q||(p&&(p.at||0)>(q.at||0)))o[k]=p;});return o;}
+function imgDB(mode,fn){return new Promise((ok,no)=>{const r=indexedDB.open('prognosis-prompts',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onerror=()=>no(r.error);r.onsuccess=()=>{const d=r.result,t=d.transaction('img',mode),q=fn(t.objectStore('img'));t.oncomplete=()=>{d.close();ok(q&&q.result);};t.onerror=t.onabort=()=>{d.close();no(t.error);};};});}
+const imgKey=id=>pkey()+'::'+id;
+/* Turns pasted or uploaded text into prompts. "Task A" / "Task B" lines start a new prompt, "Theme:" names it, and
+   comments are split at blank lines or, if there are none, one per line. "— Name" at the end becomes the author. */
+function parsePrompts(raw,task){
+  const out=[]; let cur={task,t:'',lines:[]};
+  const flush=()=>{
+    const txt=cur.lines.join('\n').trim(); if(!txt&&!cur.t) return;
+    const parts=(/\n\s*\n/.test(txt)?txt.split(/\n\s*\n/):txt.split('\n')).map(x=>x.trim()).filter(Boolean), c=[], dashes=/^[—–-]\s/.test(parts[0]||''), name=x=>x.trim().split(/\s+/).length<=8;
+    parts.forEach(p=>{
+      let a=''; if(dashes) p=p.replace(/^[—–-]\s+/,''); const only=!dashes&&p.match(/^[—–-]\s*([^\n]{2,80})$/);
+      if(only&&name(only[1])&&c.length&&!c[c.length-1].a){c[c.length-1].a=only[1].trim();return;}
+      p=p.replace(/^(?:(?:comment|quote|statement)\s*\d*\s*[:.)\n-]*|\d{1,2}\s*[.)]\s+|[•*]\s+)/i,'').replace(/\s*\n\s*(?![—–-])/g,' ').trim();
+      const m=p.match(/^([\s\S]*?\S)(?:\s*\n\s*[—–-]\s*|\s+[—–]\s*|(?<=[.!?”"’'])\s+-\s+)([^\n—–]{2,80})$/);
+      if(m&&name(m[2])&&(/\n/.test(p)||/[.!?”"’']$/.test(m[1]))&&!/[.!?]$/.test(m[2].replace(/\b(?:[A-Z]|Jr|Sr|Dr)\.$/,''))){p=m[1];a=m[2];}
+      p=p.replace(/\s*\n\s*/g,' ').replace(/^[“"]([^“”"]*)[”"]$/,'$1').trim(); if(p)c.push({q:p,a:a.trim()});
+    });
+    if(c.length) out.push({task:cur.task,t:cur.t,c});
+  };
+  String(raw).replace(/\r\n?/g,'\n').replace(/\u00a0/g,' ').split('\n').forEach(l=>{
+    const h=l.match(/^\s*(?:writing\s+)?task\s+([ab])\b\s*[:.·—–-]*\s*(.{0,80})$/i), t=l.match(/^\s*(?:theme|topic)\s*[:—–-]\s*(.{1,80})$/i);
+    if(h){flush();cur={task:h[1].toUpperCase(),t:h[2].trim(),lines:[]};} else if(t) cur.t=t[1].trim(); else cur.lines.push(l);
+  });
+  flush(); return out;
+}
+async function docxText(file){
+  const b=new Uint8Array(await file.arrayBuffer()), v=new DataView(b.buffer); let e=b.length-22;
+  while(e>=0&&v.getUint32(e,true)!==0x06054b50) e--; if(e<0) throw new Error('not a docx');
+  let p=v.getUint32(e+16,true); const n=v.getUint16(e+10,true);
+  for(let i=0;i<n;i++){
+    if(v.getUint32(p,true)!==0x02014b50) break;
+    const how=v.getUint16(p+10,true),size=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),at=v.getUint32(p+42,true);
+    if(new TextDecoder().decode(b.subarray(p+46,p+46+nl))==='word/document.xml'){
+      const s=at+30+v.getUint16(at+26,true)+v.getUint16(at+28,true), data=b.subarray(s,s+size); let xml;
+      if(how===0) xml=new TextDecoder().decode(data);
+      else{ const rd=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),bits=[];let got=0; for(;;){const {done,value}=await rd.read();if(done)break;got+=value.length;if(got>MYFILE*2){rd.cancel();throw new Error('too big');}bits.push(value);} xml=await new Blob(bits).text(); }
+      const doc=new DOMParser().parseFromString(xml,'application/xml'), W='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+      return [...doc.getElementsByTagNameNS(W,'p')].map(q=>[...q.getElementsByTagNameNS(W,'*')].map(x=>x.localName==='t'?x.textContent:x.localName==='br'||x.localName==='cr'?'\n':x.localName==='tab'?' ':'').join('')).join('\n');
+    }
+    p+=46+nl+xl+cl;
+  }
+  throw new Error('no text');
+}
+async function shrinkImage(file){
+  const im=await createImageBitmap(file), k=Math.min(1,1600/Math.max(im.width,im.height)), c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(im.width*k)); c.height=Math.max(1,Math.round(im.height*k));
+  const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height); im.close();
+  return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('image')),'image/jpeg',.85));
+}
+function ownMsg(t,bad){const m=$('ownMsg');m.textContent=t||'';m.classList.toggle('bad',!!bad);}
+function setOwnImg(blob){myImg=blob||null;if(myUrl)URL.revokeObjectURL(myUrl);myUrl=blob?URL.createObjectURL(blob):'';$('ownImgRow').classList.toggle('hidden',!blob);$('ownThumb').src=myUrl||'data:,';}
+function ownCount(){const n=parsePrompts($('ownText').value,s2task),c=n.reduce((k,p)=>k+p.c.length,0);ownMsg(!c?'':n.length>1?`Found ${n.length} prompts: ${n.map(p=>'Task '+p.task+' ('+p.c.length+')').join(', ')}`:`Found ${c} comment${c===1?'':'s'} for Task ${n[0].task}`);}
+function openOwn(p){myEdit=p?p.id:null;setOwnImg(null);$('ownTitle').textContent=p?'Edit your prompt':'Add your own prompt';$('ownSave').textContent=p?'Save changes':'Save and use';if(p)setTask(p.task);$('ownTheme').value=p?p.t:'';$('ownText').value=p?p.c.map(x=>x.q+(x.a?'\n— '+x.a:'')).join('\n\n'):'';ownMsg('');$('ownPanel').classList.remove('hidden');$('ownAdd').setAttribute('aria-expanded','true');if(p&&p.img)imgDB('readonly',s=>s.get(imgKey(p.id))).then(b=>{if(b&&myEdit===p.id)setOwnImg(b);}).catch(()=>{});$('ownTheme').focus();}
+function closeOwn(){myEdit=null;setOwnImg(null);$('ownPanel').classList.add('hidden');$('ownAdd').setAttribute('aria-expanded','false');}
+function setTask(t){s2task=t;$('taskSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.task===t));renderMine();}
+function renderMine(){
+  const m=$('ownList'); if(!m) return; const ps=myPrompts(s2task); $('ownTask').textContent=s2task;
+  m.innerHTML=ps.length?`<h3>Your Task ${s2task} prompts</h3><ul>${ps.map(p=>`<li><button type="button" class="ownuse" data-ownuse="${esc(p.id)}"><b>${esc(p.t||'Untitled prompt')}</b><small>${p.c.length?p.c.length+(p.c.length===1?' comment':' comments'):''}${p.c.length&&p.img?' · ':''}${p.img?'picture':''}</small></button><button type="button" class="fpill" data-ownedit="${esc(p.id)}" aria-label="Edit ${esc(p.t||'untitled prompt')}">Edit</button><button type="button" class="fpill" data-owndel="${esc(p.id)}" aria-label="Delete ${esc(p.t||'untitled prompt')}">Delete</button></li>`).join('')}</ul>`:'';
+}
+async function useOwn(p){
+  buildBankPrompt(p.task,{t:p.t||'Your prompt',c:p.c}); renderMine(); const box=$('promptBox'); box.dataset.own=p.id;
+  if(!p.img) return; let b=null; try{b=await imgDB('readonly',s=>s.get(imgKey(p.id)));}catch(e){} if(box.dataset.own!==p.id) return;
+  const d=document.createElement('div');
+  if(b){if(myShownUrl)URL.revokeObjectURL(myShownUrl);myShownUrl=URL.createObjectURL(b);const i=new Image();i.className='ownpic';i.alt='Your uploaded prompt';i.src=myShownUrl;d.appendChild(i);}
+  else{d.className='pempty';d.textContent='The picture for this prompt is only on the device where you added it.';}
+  box.prepend(d);
+}
+async function saveOwn(){
+  const text=$('ownText').value, theme=$('ownTheme').value.trim().slice(0,80), list=parsePrompts(text,s2task);
+  if(!list.length&&!myImg) return ownMsg('Type or paste at least one comment, or upload a file.',true);
+  if(text.length>MYCHARS*Math.max(1,list.length)||list.some(p=>JSON.stringify(p.c).length>MYCHARS*1.5)) return ownMsg(`That’s too long. Keep each prompt under ${MYCHARS.toLocaleString()} characters.`,true);
+  if(!list.length) list.push({task:s2task,t:'',c:[]});
+  const mine=S.s2my=S.s2my||{}, fresh=list.length-(myEdit?1:0);
+  if(myPrompts().length+fresh>MYMAX) return ownMsg(`You can keep up to ${MYMAX} prompts. Delete one you’ve finished with first.`,true);
+  const now=Date.now(), ids=[];
+  for(let i=0;i<list.length;i++){
+    const p=list[i], old=i===0&&myEdit?mine[myEdit]:null, id=old?myEdit:'m'+now.toString(36)+i+Math.random().toString(36).slice(2,6), img=i===0&&!!myImg;
+    try{ if(img) await imgDB('readwrite',s=>s.put(myImg,imgKey(id))); else if(old&&old.img) await imgDB('readwrite',s=>s.delete(imgKey(id))); }
+    catch(e){ if(img) return ownMsg('This browser wouldn’t save the picture. Try a normal window, or type the prompt in.',true); }
+    mine[id]={task:p.task,t:(list.length>1?p.t||(i===0?theme:''):theme||p.t).slice(0,80),c:p.c,img,made:old?old.made:now-i,at:now}; ids.push(id);
+  }
+  save(); closeOwn(); await useOwn(Object.assign({id:ids[0]},mine[ids[0]])); toast(ids.length>1?ids.length+' prompts saved.':'Prompt saved.');
+}
+async function readOwnFile(f){
+  if(f.size>MYFILE) return ownMsg('That file is over 8 MB. Try a smaller one.',true);
+  const name=f.name.toLowerCase();
+  try{
+    if(/^image\//.test(f.type)||/\.(heic|heif)$/.test(name)){ownMsg('Opening picture…');try{setOwnImg(await shrinkImage(f));ownMsg('Picture added.');}catch(e){ownMsg('This browser can’t open that picture. Try a JPG, PNG or screenshot.',true);}return;}
+    let t; if(/\.docx$/.test(name)) t=await docxText(f);
+    else if(/\.(txt|md)$/.test(name)||/^text\/(plain|markdown)/.test(f.type)){t=await f.text();if(t.includes('\ufffd'))t=new TextDecoder('windows-1252').decode(await f.arrayBuffer());}
+    else return ownMsg(/\.pdf$/.test(name)?'PDFs can’t be read here. Copy the text and paste it in, or upload a screenshot.':'Use a .txt or Word .docx file, or a picture.',true);
+    t=t.replace(/\n{3,}/g,'\n\n').trim(); if(!t) return ownMsg('No text found in that file.',true);
+    $('ownText').value=($('ownText').value.trim()?$('ownText').value.trim()+'\n\n':'')+t; ownCount();
+  }catch(e){ownMsg('Couldn’t read that file. Try pasting the text in.',true);}
+}
+(function wireOwn(){
+  $('ownAdd').addEventListener('click',()=>$('ownPanel').classList.contains('hidden')?openOwn():closeOwn());
+  $('ownCancel').addEventListener('click',()=>{closeOwn();$('ownAdd').focus();});
+  $('ownSave').addEventListener('click',async()=>{const b=$('ownSave');if(b.disabled)return;b.disabled=true;try{await saveOwn();}finally{b.disabled=false;}});
+  $('ownText').addEventListener('input',ownCount);
+  $('ownPick').addEventListener('click',()=>$('ownFile').click());
+  $('ownFile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)readOwnFile(f);});
+  $('ownImgDel').addEventListener('click',()=>{setOwnImg(null);ownMsg('');});
+  $('ownList').addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b) return; const id=b.dataset.ownuse||b.dataset.ownedit||b.dataset.owndel, p=myPrompts().find(x=>x.id===id); if(!p) return;
+    if(b.dataset.ownuse) useOwn(p); else if(b.dataset.ownedit) openOwn(p);
+    else if(confirm('Delete this prompt?')){S.s2my[id]={del:1,at:Date.now()};save();imgDB('readwrite',s=>s.delete(imgKey(id))).catch(()=>{});if(myEdit===id)closeOwn();if($('promptBox').dataset.own===id){$('promptBox').innerHTML='<p class="pempty">Generate a prompt or add your own.</p>';delete $('promptBox').dataset.own;}renderMine();}
+  });
 })();
 
 /* ============ SECTION 3 — Science practice bank (original) ============ */
@@ -3918,7 +4072,7 @@ $('logoutBtn').addEventListener('click',logout);
 <h2>2. What we collect</h2>
 <table class="lgtable"><thead><tr><th>Information</th><th>Why we need it</th></tr></thead><tbody>
 <tr><td><strong>Account:</strong> your name and email address. Your password is stored by our authentication provider only as a one-way encrypted hash. We can’t see it.</td><td>To create your account, sign you in, verify your email and reset your password.</td></tr>
-<tr><td><strong>Study progress:</strong> the answers you choose, questions you flag, lessons you finish, your practice settings, and the text you type into Section 2 and Casper practice.</td><td>To mark your answers, show your progress and keep it in sync across devices.</td></tr>
+<tr><td><strong>Study progress:</strong> the answers you choose, questions you flag, lessons you finish, your practice settings, any essay prompts you add, and the text you type into Section 2 and Casper practice.</td><td>To mark your answers, show your progress and keep it in sync across devices.</td></tr>
 <tr><td><strong>Subscription:</strong> your plan, payment status, renewal dates and Stripe customer ID. Stripe collects your card details directly; we never receive them.</td><td>To give you access to paid content and manage your plan.</td></tr>
 <tr><td><strong>Technical:</strong> standard server logs kept by our hosting and database providers (such as IP address, browser type and request times).</td><td>Security, preventing abuse and fixing problems.</td></tr>
 <tr><td><strong>Messages:</strong> anything you send us by email.</td><td>To answer you.</td></tr>
@@ -3933,7 +4087,7 @@ $('logoutBtn').addEventListener('click',logout);
 </ul>
 
 <h2>4. Storage in your browser</h2>
-<p>We store a few small items in your browser’s local storage. These are your sign-in session token (only if you tick “keep me signed in”), your theme and practice preferences, a copy of your progress for offline use and, if you add one, your own AI key. These are not used for tracking and you can clear them at any time through your browser settings.</p>
+<p>We store a few small items in your browser’s local storage. These are your sign-in session token (only if you tick “keep me signed in”), your theme and practice preferences, a copy of your progress for offline use, any pictures you add as Section 2 prompts (these are never uploaded to us) and, if you add one, your own AI key. These are not used for tracking and you can clear them at any time through your browser settings.</p>
 
 <h2>5. Who we share it with</h2>
 <p>We don’t sell, rent or trade personal information. We share it only with the service providers that run the site, and only as much as they need:</p>
