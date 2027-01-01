@@ -1946,7 +1946,7 @@ body{font-feature-settings:"ss01" 0}
       <div class="lbl">Sections</div>
       <button class="navi" data-page="s1"><svg viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>Section 1<svg class="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
       <div class="subnav" id="s1sub">
-        <button data-sub="topics">Practice</button>
+        <button data-sub="practice">Practice</button>
         <button data-sub="papers" class="suonly">Practice papers</button>
       </div>
       <button class="navi" data-page="s2"><svg viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>Section 2<svg class="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
@@ -2066,6 +2066,7 @@ body{font-feature-settings:"ss01" 0}
           </div>
         </div>
 
+        <div class="subview" data-view="practice">
         <div class="timedbar" style="margin-top:4px">
           <span class="tlabel"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M10 2.5h4M12 2.5V6"/></svg> Timed set</span>
           <button class="fpill" data-timed="5">5 min</button>
@@ -2082,10 +2083,14 @@ body{font-feature-settings:"ss01" 0}
           <h2>Practice<span class="cnt" id="s1cnt"></span></h2>
         </div>
         <div class="topics" id="topics"></div>
-        <div class="suonly" id="s1papers">
+        </div>
+
+        <div class="subview hidden" data-view="papers">
+        <div class="suonly">
           <div class="sectitle"><h2>Practice papers<span class="cnt" id="paperCnt"></span></h2></div>
           <p class="papernote">Only your super user account can see this. Each paper runs in order against the clock, with your score and the explanations at the end.</p>
           <div class="papers" id="papers"></div>
+        </div>
         </div>
       </section>
 
@@ -3305,7 +3310,8 @@ function showPage(p){
   if(p==='s3') renderS3Practice();
   if(p==='casper'){ renderCasper(); renderReady(); }   if(p==='admin') renderAdmin();   if(p==='mmi') renderMMI();   if(p==='pricing') renderPricing();
   if(p==='progress') renderProgress();
-  document.querySelectorAll('.subnav button').forEach(b=>b.classList.remove('on')); if(p==='s1'){const b=document.querySelector('#s1sub [data-sub]'); if(b) b.classList.add('on');}
+  document.querySelectorAll('.subnav button').forEach(b=>b.classList.remove('on'));
+  if(p==='s1') setSub('s1','practice');
   if(p==='s2'||p==='s3') setSub(p,'resources');
   if(p==='casper') setSub('casper','guide');
   if(p==='mmi') setSub('mmi','guide');
@@ -3314,7 +3320,7 @@ function showPage(p){
 }
 document.querySelectorAll('.navi[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'); if(g){showPage(g.dataset.go); if(g.dataset.view) setSub(g.dataset.go,g.dataset.view);} const s=e.target.closest('[data-soon]'); if(s){showPage(s.closest('[data-soon]').dataset.soon.includes('Written')?'s2':'s3');}});
-$('s1sub').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;showPage('s1');if(b.dataset.sub==='papers')$('s1sub').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const map={top:'pageS1',topics:'topics',papers:'s1papers'};const el=$(map[b.dataset.sub]);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:b.dataset.sub==='topics'?'center':'start'}),60);});
+$('s1sub').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;showPage('s1');setSub('s1',b.dataset.sub);});
 (function(){const cs=$('caspersub');if(cs)cs.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;showPage('casper');setSub('casper',b.dataset.sub);});})();
 
 /* ============ Casper practice ============ */
