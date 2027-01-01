@@ -39,7 +39,7 @@ async function stripe(method: string, path: string, params?: Record<string, stri
   const res = await fetch("https://api.stripe.com/v1/" + path + (method === "GET" && q ? "?" + q : ""), {
     method,
     headers: {
-      Authorization: "Bearer " + env("STRIPE_SECRET_KEY"), "Stripe-Version": "2025-03-31.basil",
+      Authorization: "Bearer " + env("STRIPE_SECRET_KEY"), "Stripe-Version": "2026-09-30.endive",
       "Content-Type": "application/x-www-form-urlencoded", ...(idem ? { "Idempotency-Key": idem } : {}),
     },
     body: method === "POST" ? q : undefined,
@@ -103,6 +103,9 @@ async function checkout(u: Any, plan: string) {
     mode: "subscription", customer, client_reference_id: u.id,
     "line_items[0][price]": await priceId(plan), "line_items[0][quantity]": "1",
     "subscription_data[metadata][user_id]": u.id, "subscription_data[metadata][plan]": plan,
+    // Sell directly in Australian dollars by card. Managed Payments (on by default for new Stripe accounts) would
+    // make Stripe the legal seller and add a 3.5% fee, which doesn't match our Terms.
+    "managed_payments[enabled]": "false", "adaptive_pricing[enabled]": "false", "allowed_payment_method_types[0]": "card",
     success_url: SITE + "/?billing=success", cancel_url: SITE + "/?billing=cancelled",
   });
   return s.url;
