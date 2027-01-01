@@ -2996,7 +2996,6 @@ function wireModal(m,closeBtn){
 
 let total=0;
 let allIds=[];
-function order(ids){const set=new Set(ids);return allIds.filter(i=>set.has(i))}
 function uStat(u){let ok=0,bad=0,fl=0;u.qs.forEach(q=>{const a=S.a[q.id];if(a){a.ok?ok++:bad++} if(S.f[q.id])fl++});return {ok,bad,fl,n:u.qs.length}}
 
 const SHORT={poem:'Poetry',fiction:'Fiction',nonfic:'Non-fiction',proverb:'Proverbs',argue:'Arguments',data:'Data',cartoon:'Cartoons',review:'Review',extra:'Extra'};
@@ -3099,7 +3098,13 @@ async function startGroupsTimed(units,pace,mins,label){
 }
 function startTimed(mins){startGroupsTimed(s1Bank(),S1PACE,mins,'Section 1 timed');}
 document.querySelectorAll('[data-timed]').forEach(b=>b.addEventListener('click',async()=>{const m=b.dataset.timed==='custom'?await askMinutes():parseInt(b.dataset.timed,10);if(m)startTimed(m);}));
-$('mistakesBtn').addEventListener('click',async()=>{const bad=allIds.filter(id=>S.a[id]&&S.a[id].ok===false);if(!bad.length){tell('No mistakes to review','Questions you get wrong in Section 1 practice are collected here.');return}if(!await ask({title:`Redo ${plural(bad.length,'incorrect question')}?`,body:'Your earlier answers to them are cleared so you can try again.',ok:'Redo them'}))return;bad.forEach(id=>delete S.a[id]);save();closeNav();start(order(bad),'Review mistakes','tutor');});
+/* Section 1 mistakes first, then Section 3. Private papers have their own Review button, so they stay out. */
+$('mistakesBtn').addEventListener('click',async()=>{
+  const wrong=us=>us.flatMap(u=>u.qs.map(q=>q.id)).filter(id=>S.a[id]&&S.a[id].ok===false), a=wrong(s1Bank()), b=wrong(sciBank()), bad=[...a,...b];
+  if(!bad.length){tell('No mistakes to review','Questions you get wrong in Section 1 and Section 3 practice are collected here.');return;}
+  if(!await ask({title:`Redo ${plural(bad.length,'incorrect question')}?`,body:`${a.length&&b.length?`${a.length} from Section 1, then ${b.length} from Section 3.`:`All from Section ${a.length?1:3}.`} Your earlier answers to them are cleared so you can try again.`,ok:'Redo them'})) return;
+  bad.forEach(id=>delete S.a[id]); save(); closeNav(); start(bad,'Review mistakes','tutor');
+});
 /* exam countdown */
 function daysTo(d){if(!d)return null;const t=new Date(d+'T00:00:00');const now=new Date();now.setHours(0,0,0,0);return Math.round((t-now)/86400000);}
 function dLabel(n){return n>1?('in '+n+' days'):n===1?'tomorrow':n===0?'today':((-n)+'d ago');}
@@ -3920,14 +3925,14 @@ async function end(){
   if(exam&&!X.blanks) X.blanks=new Set(ids.filter(id=>!X.picked[id]));  /* left blank when time was up: answering them while reviewing doesn't change the score */
   const done=ids.filter(marked), ok=good(exam?done.filter(id=>!X.blanks.has(id)):done), now=ids.filter(id=>X.seen.has(id)&&marked(id)), secs=X.secs;
   const blank=exam?X.blanks.size:0, failed=exam?ids.filter(id=>X.picked[id]&&!marked(id)).length:0;
-  const answered=exam?ids.length-blank:now.length, sci=QX[ids[0]].u.cat==='sci', each=answered?`, about ${Math.round(secs/answered)} s per question`:'';
+  const answered=exam?ids.length-blank:now.length, sci=QX[ids[0]].u.cat==='sci', mixed=ids.some(id=>(QX[id].u.cat==='sci')!==sci), each=answered?`, about ${Math.round(secs/answered)} s per question`:'';
   if(X.paper){S.papers=Object.assign({},S.papers,{[X.paper]:{ok,n:ids.length,t:Date.now()}});X.paper=null;save();}
   let g=ids.map((id,k)=>{const a=S.a[id];return `<button class="qn ${marked(id)?(a.ok?'ok':'bad'):''} ${S.f[id]?'fl':''}" data-k="${k}" aria-label="Question ${k+1}, ${marked(id)?(a.ok?'correct':'incorrect'):'not answered'}">${k+1}</button>`}).join('');
   const bad=ids.filter(id=>marked(id)&&!S.a[id].ok);
   const score=exam?`<div class="big">${ok} / ${ids.length}</div><p class="muted">${pct(ok,ids.length)}% correct${blank?`. ${plural(blank,'question')} not answered, counted as incorrect`:''}.${failed?` ${plural(failed,'answer')} couldn’t be marked. Check your connection, then open those questions and answer again.`:''}</p>`
     :now.length?`<div class="big">${good(now)} / ${now.length}</div><p class="muted">${pct(good(now),now.length)}% correct this time.${done.length>now.length?` Overall you’ve answered ${done.length} of these ${ids.length}, with ${pct(ok,done.length)}% correct.`:''}</p>`
     :`<div class="big">${done.length?ok+' / '+done.length:'0'}</div><p class="muted">${done.length?`${pct(ok,done.length)}% correct so far. You didn’t answer any new questions this time.`:'No questions answered yet.'}</p>`;
-  $('sumIn').innerHTML=`<h1>${esc(X.title)}</h1><p class="muted">${exam?'Timed':'Untimed'}, ${Math.floor(secs/60)} min ${secs%60} s${each}.${each?` The real test allows about ${Math.round(60*(sci?S3PACE:S1PACE))} s in Section ${sci?3:1}.`:''}</p>
+  $('sumIn').innerHTML=`<h1>${esc(X.title)}</h1><p class="muted">${exam?'Timed':'Untimed'}, ${Math.floor(secs/60)} min ${secs%60} s${each}.${!each?'':mixed?` The real test allows about ${Math.round(60*S1PACE)} s in Section 1 and ${60*S3PACE} s in Section 3.`:` The real test allows about ${Math.round(60*(sci?S3PACE:S1PACE))} s in Section ${sci?3:1}.`}</p>
     ${score}
     <div class="sumgrid" id="sumGrid">${g}</div>
     <div class="controls" style="margin-top:8px"><button class="btnk" id="sumHome">Back to menu</button>${bad.length?`<button class="btnk ghost" id="sumRetry">Retry ${bad.length} incorrect</button>`:''}</div>`;
