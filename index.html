@@ -1958,6 +1958,7 @@ body{font-feature-settings:"ss01" 0}
       <div class="subnav" id="s3sub">
         <button data-sub="resources">Resources</button>
         <button data-sub="practice">Practice</button>
+        <button data-sub="papers" class="suonly">Past papers</button>
       </div>
       <button class="navi" data-page="casper"><svg viewBox="0 0 24 24"><path d="M15 10a3 3 0 1 0-6 0v3a3 3 0 0 0 6 0z"/><path d="M19 10v3a7 7 0 0 1-14 0v-3"/><path d="M12 20v3"/></svg>Casper<span class="soonpill">Soon</span><svg class="chev suonly" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
       <div class="subnav" id="caspersub">
@@ -2223,6 +2224,14 @@ body{font-feature-settings:"ss01" 0}
           </div>
         </h2>
         <div class="topics" id="s3topics"></div>
+        </div>
+
+        <div class="subview hidden" data-view="papers">
+        <div class="suonly">
+          <div class="sectitle"><h2>Past papers<span class="cnt" id="s3paperCnt"></span></h2></div>
+          <p class="papernote">Only your super user account can see this. Each paper runs in order against the clock, with your score and the explanations at the end.</p>
+          <div class="papers" id="s3papers"></div>
+        </div>
         </div>
       </section>
       <section id="pageMMI" class="hidden mmisoon">
@@ -2906,18 +2915,21 @@ function renderSection1(){
   renderTopics(); renderPapers();
 }
 /* ---- Practice papers (super user only for now): whole original papers, sat in order ----
-   A paper is every Section 1 set whose id starts with its prefix, in id order.
+   A paper is every set in its section whose id starts with its prefix, in id order.
+   Section 3 papers have subject 'past', which keeps them out of the normal practice, timed sets and progress.
    Ids starting pv- are private: the database only returns them to the super user (supabase/private-papers.sql). */
-const PAPERS=[{id:'t1',name:'Practice test 1',pre:'t1-'},{id:'pv-t1',name:'GAMSAT Practice Test 1',pre:'pv-t1-'}];
-function paperIds(p){return U.filter(u=>u.id.startsWith(p.pre)).sort((a,b)=>a.id<b.id?-1:1).flatMap(u=>u.qs.map(q=>q.id));}
-function paperMins(n){return Math.round(n*S1PACE);}
+const PAPERS=[{id:'t1',name:'Practice test 1',pre:'t1-'},{id:'pv-t1',name:'GAMSAT Practice Test 1',pre:'pv-t1-'},{id:'pv-s3t1',name:'GAMSAT Practice Test 1',pre:'pv-s3t1-',sec:3}];
+const sciBank=()=>SCI.filter(u=>u.subject!=='past');
+function paperIds(p){return (p.sec===3?SCI:U).filter(u=>u.id.startsWith(p.pre)).sort((a,b)=>a.id<b.id?-1:1).flatMap(u=>u.qs.map(q=>q.id));}
+function paperMins(n,p){return Math.round(n*(p&&p.sec===3?S3PACE:S1PACE));}
 function hm(m){const h=Math.floor(m/60),r=m%60;return h?h+' h'+(r?' '+r+' min':''):r+' min';}
-function renderPapers(){
-  const box=$('papers'); if(!box||!isAdmin()) return;
-  const list=PAPERS.map(p=>({p,ids:paperIds(p)})).filter(x=>x.ids.length);
-  $('paperCnt').textContent=list.length+(list.length===1?' paper':' papers');
+function renderPapers(){renderPaperBox('papers','paperCnt',1);renderPaperBox('s3papers','s3paperCnt',3);}
+function renderPaperBox(boxId,cntId,sec){
+  const box=$(boxId); if(!box||!isAdmin()) return;
+  const list=PAPERS.filter(p=>(p.sec||1)===sec).map(p=>({p,ids:paperIds(p)})).filter(x=>x.ids.length);
+  $(cntId).textContent=list.length+(list.length===1?' paper':' papers');
   box.innerHTML=list.map(({p,ids})=>{const r=(S.papers||{})[p.id];
-    return `<div class="paper"><b>${esc(p.name)}</b><small>${ids.length} questions<br>${hm(paperMins(ids.length))}</small><small class="pscore">${r?`Last score ${r.ok}/${r.n}`:'Not sat yet'}</small><div class="pbtns"><button class="fpill" type="button" data-paper="${p.id}">${r?'Sit again':'Start'}</button>${r?`<button class="fpill" type="button" data-paperrev="${p.id}">Review</button>`:''}</div></div>`;}).join('')||'<div class="empty">No papers yet.</div>';
+    return `<div class="paper"><b>${esc(p.name)}</b><small>${ids.length} questions<br>${hm(paperMins(ids.length,p))}</small><small class="pscore">${r?`Last score ${r.ok}/${r.n}`:'Not sat yet'}</small><div class="pbtns"><button class="fpill" type="button" data-paper="${p.id}">${r?'Sit again':'Start'}</button>${r?`<button class="fpill" type="button" data-paperrev="${p.id}">Review</button>`:''}</div></div>`;}).join('')||'<div class="empty">No papers yet.</div>';
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-paper],[data-paperrev]'); if(!b||!isAdmin()) return;
@@ -2926,7 +2938,7 @@ document.addEventListener('click',e=>{
   const had=ids.filter(id=>S.a[id]).length;
   if(had&&!confirm(`Start ${p.name} from the beginning? This clears your answers to ${had} of its questions, including any you did in the normal practice sets.`)) return;
   ids.forEach(id=>{delete S.a[id];}); save();
-  start(ids,p.name,'exam'); X.limit=paperMins(ids.length)*60; X.paper=p.id; tick();
+  start(ids,p.name,'exam'); X.limit=paperMins(ids.length,p)*60; X.paper=p.id; tick();
 });
 
 /* Section 3 (learning resources) is static HTML — no render needed */
@@ -2964,7 +2976,7 @@ function qProg(units){const ids=units.flatMap(u=>u.qs.map(q=>q.id));const a=ids.
 function s2Prog(){const th=allThemes();const st=S.s2||{};let v=0,done=0;th.forEach(t=>{const x=st[tkey(t)];if(x===2)done++;v+=x===2?1:x===1?.5:0});return {n:th.length,done,p:th.length?Math.round(v/th.length*100):0};}
 function setBar(id,p){const e=$(id);if(e)e.style.width=p+'%';}
 function renderHome(){
-  const a=qProg(U),b=s2Prog(),c=qProg(SCI);
+  const a=qProg(U),b=s2Prog(),c=qProg(sciBank());
   [[1,a.p,`${a.n} questions in ${a.sets} sets`],[2,b.p,`${b.n} core resource topics`],[3,c.p,`${c.n} questions in ${c.sets} sets`]].forEach(([k,p,sub])=>{const st=$('hs'+k+'st');if(st)st.innerHTML=stPill(p);const s=$('hs'+k+'sub');if(s)s.textContent=sub;const l=$('hs'+k+'pl');if(l)l.textContent=p+'% done';setBar('hs'+k+'bar',p);});
 }
 function openExamModal(){const e=(S&&S.exam)||{};$('examS13').value=e.s13||'';$('examS2').value=e.s2||'';$('examModal').classList.remove('hidden');}
@@ -3213,9 +3225,10 @@ function renderS3Practice(){
     h+=`<button class="ccard" data-scisubj="${s.id}" style="--ic:${{math:'#d9822b',chem:'#3d7be0',bio:'#2e9e62',phys:'#7c5ce6'}[s.id]||'#5b5fe0'}"><div class="row1"><span class="ti">${s.icon}</span><b>${esc(s.name)}</b></div><div class="row2">${pill}</div><small>${a} of ${n} answered</small><span class="pbar2"><i style="width:${p}%"></i></span></button>`;
   });
   const t=$('s3topics'); if(t) t.innerHTML=h;
-  const pr=qProg(SCI); const st=$('s3stat'); if(st) st.textContent=`${pr.n} questions in ${pr.sets} sets, ${pr.p}% done`; setBar('s3bar',pr.p);
+  renderPapers();
+  const pr=qProg(sciBank()); const st=$('s3stat'); if(st) st.textContent=`${pr.n} questions in ${pr.sets} sets, ${pr.p}% done`; setBar('s3bar',pr.p);
 }
-function startS3Timed(mins){startGroupsTimed(SCI,S3PACE,mins,'Section 3 timed');}
+function startS3Timed(mins){startGroupsTimed(sciBank(),S3PACE,mins,'Section 3 timed');}
 (function wireS3(){
   const t=$('s3topics'); if(t) t.addEventListener('click',e=>{const b=e.target.closest('[data-scisubj]');if(!b)return;const s=SCISUBJ.find(x=>x.id===b.dataset.scisubj);const ids=SCI.filter(u=>u.subject===b.dataset.scisubj).flatMap(u=>u.qs.map(q=>q.id));if(ids.length)start(ids,s?s.name:'Science','tutor');});
   document.querySelectorAll('#pageS3 [data-smode]').forEach(b=>b.addEventListener('click',()=>{S.mode=b.dataset.smode;save();renderS3Practice();}));
