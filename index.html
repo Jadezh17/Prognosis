@@ -2055,6 +2055,11 @@ button.userbar{width:100%;text-align:left;font:inherit;color:inherit}
 .aiscore dl{margin:0;min-width:min(100%,300px)}.aiscore dl div{display:flex;justify-content:space-between;gap:24px}.aiscore dt{color:var(--ink2)}.aiscore dd{margin:0;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 @media(max-width:370px){.efoot{gap:5px;padding:10px 8px}.efoot .btnk.sm{padding:9px 9px!important}}
 .aiback{margin-top:14px}.aiback label{display:block;font-weight:600;font-size:17.5px;margin-bottom:8px}.aiback textarea{width:100%;border:1px solid var(--line);border-radius:var(--r2);background:var(--panel);color:var(--ink);padding:14px 16px;font:17px/1.6 var(--sans);resize:vertical}
+/* home: progress and accuracy; note shown while the account can't be reached */
+.homebars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 40px;margin:0 0 26px;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.hbt{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}.hbt b{font-weight:600}.hbt span{color:var(--muted);font-variant-numeric:tabular-nums}.homebars .pbar2{display:block;margin:0}
+.resume{display:block}.resume.hidden{display:none}.resrow{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap}.resrow+.resrow{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.resrow>div:first-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.savenote{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:60;width:max-content;max-width:calc(100vw - 32px);padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--panel);font-size:17px;line-height:1.4;text-align:center;pointer-events:none}.savenote:empty{display:none}
 </style>
 </head>
 <body>
@@ -2130,6 +2135,8 @@ button.userbar{width:100%;text-align:left;font:inherit;color:inherit}
           <button class="btnk" data-go="s1">Start practising</button>
         </div>
         <div class="resume hidden" id="resumeBox"></div>
+        <h2 class="sr-only">Your progress</h2>
+        <div class="homebars" id="homeBars"></div>
         <h2 class="sr-only">Sections</h2><div class="secgrid">
           <button class="seccard" data-go="s1">
             <div class="top"><span class="tag">Section 1</span><span id="hs1st"></span></div>
@@ -2729,6 +2736,7 @@ button.userbar{width:100%;text-align:left;font:inherit;color:inherit}
 </div>
 
 <div id="summary" class="hidden" role="main"><div class="sum" id="sumIn"></div></div>
+<div class="savenote" id="saveNote" role="status"></div>
 <button class="hlpop hidden" id="hlPop">Highlight</button>
 
 <script id="data" type="application/json">{"cats": [{"id": "poem", "name": "Poetry & song", "blurb": "Poems and verse: tone, imagery, word value, speaker, structure."}, {"id": "fiction", "name": "Fiction & drama", "blurb": "Novel and play extracts: character, narrator attitude, irony, implication."}, {"id": "nonfic", "name": "Non-fiction & essays", "blurb": "Essays and argument: main idea, assumption, tone, meaning in context."}, {"id": "proverb", "name": "Proverbs & aphorisms", "blurb": "Short sayings: paraphrase, closest meaning, odd one out, tone."}, {"id": "argue", "name": "Arguments & debate", "blurb": "Sets of comments on a question: which support or oppose it, shared assumptions."}, {"id": "data", "name": "Data & diagrams", "blurb": "Tables and figures: reading values, drawing inferences."}, {"id": "cartoon", "name": "Cartoons & visuals", "blurb": "Cartoons and captions: the joke, the target, the irony."}, {"id": "logic", "name": "Logic & rules", "blurb": "Apply stated rules, definitions and conditions to decide what must be true."}], "themes": ["Love & relationships", "Death, time & mortality", "Power, politics & society", "War & history", "Medicine, health & ethics", "Self, identity & belonging", "Knowledge, language & art", "Faith & morality", "Work, money & ambition", "Humour & satire", "Data & models"], "units": []}</script>
@@ -2791,7 +2799,13 @@ let S={a:{},f:{},mode:'tutor'};
 let currentUser=null;
 function pkey(){return KEY+'::'+(currentUser||'guest')}
 function loadS(){S={a:{},f:{},mode:'tutor'};try{const s=JSON.parse(localStorage.getItem(pkey())||'null'); if(s&&s.a) S=Object.assign(S,s);}catch(e){}}
-function save(){try{setTimeout(renderStats,0)}catch(e){}try{localStorage.setItem(pkey(),JSON.stringify(S))}catch(e){} if(useSupa){ if(currentUser&&sbSess){clearTimeout(dbWriteTimer);dbWriteTimer=setTimeout(supaSave,800);} } else if(DB&&currentUser){clearTimeout(dbWriteTimer);dbWriteTimer=setTimeout(pushUp,800);}}
+/* Every change is kept on this device at once and sent to the account about a second later. Anything that can't be sent
+   is tried again until it gets there. saveSeq counts changes, sentSeq the last one the account has. */
+let saveSeq=0, sentSeq=0, sending=false, failN=0, retryT=null, firstWait=0, pulledAt=0;
+const unsent=()=>saveSeq!==sentSeq;
+function keepLocal(){try{localStorage.setItem(pkey(),JSON.stringify(S));return true;}catch(e){return false;}}
+function queueSave(ms){ const now=Date.now(); saveSeq++; if(!firstWait) firstWait=now; clearTimeout(dbWriteTimer); dbWriteTimer=setTimeout(()=>{firstWait=0;if(useSupa)supaSave();else pushUp();},Math.max(0,Math.min(ms,firstWait+10000-now))); }
+function save(){try{setTimeout(renderStats,0)}catch(e){} keepLocal(); if(useSupa?currentUser&&sbSess:DB&&currentUser) queueSave(800);}
 
 
 /* ---- Supabase shared backend (works on any host, including the public site) ---- */
@@ -2812,12 +2826,39 @@ async function sbRest(path,opt){const r=await fetch(SUPA_URL+'/rest/v1/'+path,Ob
 async function again(fn,waits){ for(let i=0;;i++){ try{return await fn();}catch(e){ if(i>=waits.length||/rest 4\d\d/.test(String(e))) throw e; await new Promise(r=>setTimeout(r,waits[i])); } } }
 /* Nothing is saved to the account until its saved progress has been read, so a failed read can't wipe it. */
 let remoteOk=false, remoteBusy=false;
-async function syncRemote(){ const who=currentUser, d=await again(loadRemote,[800,2000]); if(who!==currentUser) return; if(d) mergeState(d); remoteOk=true; }
+async function syncRemote(){ const who=currentUser, d=await again(loadRemote,[800,2000]); if(who!==currentUser) return; if(d) mergeState(d); remoteOk=true; pulledAt=Date.now(); }
 async function loadRemote(){const rows=await sbCall('progress?select=data&user_id=eq.'+encodeURIComponent(sbUser.id));return rows&&rows[0]?rows[0].data:null;}
-function supaSave(){ if(!useSupa||!sbSess||!sbUser) return; if(!remoteOk){ if(!remoteBusy){remoteBusy=true; syncRemote().then(()=>{if(remoteOk) save();}).catch(()=>{if(S.s2d) draftSaved(S.s2d.at,true);}).finally(()=>{remoteBusy=false;});} return; } const data={a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null,s2:S.s2||{},s2my:S.s2my||{},papers:S.papers||{},cas:S.cas||{},s2fc:S.s2fc||{},s2d:S.s2d||null};
-  const body=JSON.stringify({user_id:sbUser.id,data,updated_at:new Date().toISOString()}), at=data.s2d&&data.s2d.at;
+/* What is kept in the account. Add a field here and to mergeState when something new needs saving. */
+const SYNC=['a','ax','f','fx','w','hl','ex','lessons','mode','exam','examAt','s2','s2my','papers','cas','casAt','s2fc','s2d','mmi','mmiNotes','mmiAt','mmiMode'];
+function syncData(){ const d={a:{},f:{},mode:'tutor'}; SYNC.forEach(k=>{if(S[k]!==undefined&&S[k]!==null)d[k]=S[k];}); return d; }
+/* "now" sends straight away because the page is closing. Otherwise the account is read first if that hasn't happened for a
+   minute, so work done on another device is merged in and not written over. */
+function supaSave(now){
+  if(!useSupa||!sbSess||!sbUser) return; const who=currentUser;
+  if(!remoteOk||(now!==true&&Date.now()-pulledAt>60000)){
+    if(now===true||remoteBusy) return; remoteBusy=true;
+    syncRemote().then(()=>{remoteBusy=false; if(who===currentUser){pulled(); if(unsent()) supaSave();}}).catch(()=>{remoteBusy=false; if(who===currentUser) saveFailed();}); return;
+  }
+  if(sending&&now!==true) return; sending=true;
+  const seq=saveSeq, at=S.s2d&&S.s2d.at, body=JSON.stringify({user_id:sbUser.id,data:syncData(),updated_at:new Date().toISOString()});
   /* keepalive lets a save finish after the page is closed; browsers only allow it for small ones */
-  sbRest('progress',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body,keepalive:body.length<20000}).then(()=>draftSaved(at)).catch(async e=>{ if(/\b401\b/.test(String(e))&&await refreshSess()) supaSave(); else draftSaved(at,true); }); }
+  sbRest('progress',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body,keepalive:new Blob([body]).size<60000})
+    .then(()=>{ if(who!==currentUser) return; sending=false; sentSeq=Math.max(sentSeq,seq); failN=0; clearTimeout(retryT); saveNote(false); draftSaved(at); if(unsent()&&!firstWait) supaSave(); })
+    .catch(async e=>{ const ok=/\b401\b/.test(String(e))&&!failN&&await refreshSess(); if(who!==currentUser) return; sending=false; if(ok){failN++;supaSave();} else saveFailed(); });
+}
+function saveFailed(){ failN++; saveNote(true); if(S.s2d) draftSaved(S.s2d.at,true); clearTimeout(retryT); retryT=setTimeout(supaSave,Math.min(60000,5000*failN)); }
+function saveNote(on){ $('saveNote').textContent=on?'Can’t reach your account. Your work is saved on this device.':''; }
+/* after reading the account part-way through a visit */
+function pulled(){
+  const need=Object.keys(S.a).some(id=>QX[id]&&S.a[id].ok!==undefined&&QX[id].q.key==null);
+  if(need) sbCall('rpc/my_answer_keys',{method:'POST',body:'{}'}).then(k=>{(k||[]).forEach(applyKey);if(!X)renderVisible();}).catch(()=>{});
+  if(!X&&!dialogOpen()&&routeOn){ renderVisible(); if(pageOn()==='s2') restoreDraft(); }
+}
+/* send everything now: used when the page is hidden, closed or signed out */
+function flushAll(){ if(!currentUser) return; saveExam(); saveDraft(); if(unsent()){ clearTimeout(dbWriteTimer); firstWait=0; if(useSupa) supaSave(true); else pushUp(); } }
+window.addEventListener('pagehide',flushAll);
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') flushAll(); else if(currentUser&&sbSess&&remoteOk&&Date.now()-pulledAt>30000) { pulledAt=0; supaSave(); } });
+window.addEventListener('online',()=>{ if(currentUser&&unsent()) supaSave(); });
 /* ---- paid content: rows come from Supabase; the database only returns free rows or rows the subscription covers ---- */
 /* ---- Plans & pricing ----
    Prices are also set in supabase/functions/billing/index.ts: change both together.
@@ -3017,12 +3058,12 @@ function renderPaywall(){
 }
 function toast(msg){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t);}t.textContent=msg;const up=/subscribe/i.test(msg)&&!ACCESS.access;t.classList.toggle('act',up);if(up){const b=document.createElement('button');b.className='tgo';b.type='button';b.dataset.go='pricing';b.textContent='See plans →';b.onclick=()=>t.classList.remove('show');t.appendChild(b);}t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),up?6000:4000);}
 /* Grade on the server: the correct answer and explanation only arrive after the student has answered. */
-function gradeQ(id,L){
+function gradeQ(id,L,old){
   const p=sbCall('rpc/check_answer',{method:'POST',body:JSON.stringify({p_qid:id,p_choice:L})}).then(r=>{
     if(!r) return; applyKey({qid:id,key:r.key,exp:r.exp});
     const a=S.a[id]; if(a&&a.c===L){a.ok=!!r.ok; save();}
   }).catch(e=>{
-    const a=S.a[id]; if(a&&a.c===L&&a.ok===undefined){delete S.a[id]; save();}
+    const a=S.a[id]; if(a&&a.c===L&&a.ok===undefined){ if(old){S.a[id]=old; if(X) X.redo.add(id);} else delete S.a[id]; save(); }
     toast(/subscription/i.test(String(e))?'That question is part of the full version — subscribe to unlock it.':/slow down|54000/i.test(String(e))?'You’re answering very quickly. Take a short break and try again in a minute.':'Couldn’t check that answer. Check your connection and try again.');
   }).finally(()=>{delete pendingGrades[id]; if(X&&X.ids[X.i]===id&&!$('exam').classList.contains('hidden')) show();});
   pendingGrades[id]=p; return p;
@@ -3042,8 +3083,22 @@ document.addEventListener('click',async e=>{
 });
 /* ---- shared database sync (claude.ai runtime); falls back to localStorage ---- */
 let DB=null, dbWriteTimer=null;
-function pushUp(){ if(!DB||!currentUser) return; try{ DB.collection('progress').doc(currentUser).set({a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null,s2:S.s2||{},s2my:S.s2my||{},papers:S.papers||{},cas:S.cas||{},s2fc:S.s2fc||{},s2d:S.s2d||null,u:Date.now()}).catch(function(){}); }catch(e){} }
-function mergeState(d){ if(!d) return; const loc=S.papers; S.a=Object.assign({},d.a||{},S.a||{}); S.f=Object.assign({},d.f||{},S.f||{}); S.lessons=Object.assign({},d.lessons||{},S.lessons||{}); if(!S.mode&&d.mode)S.mode=d.mode; if(!S.exam&&d.exam)S.exam=d.exam; S.s2=Object.assign({},d.s2||{},S.s2||{}); S.s2my=mergeMine(d.s2my,S.s2my); S.papers=Object.assign({},d.papers||{}); Object.entries(loc||{}).forEach(([k,r])=>{if(!S.papers[k]||r.t>S.papers[k].t)S.papers[k]=r;}); S.cas=Object.assign({},d.cas||{},S.cas||{}); const fc=S.s2fc||{}; S.s2fc=Object.assign({},d.s2fc||{}); Object.entries(fc).forEach(([k,c])=>{if(!S.s2fc[k]||c[2]>S.s2fc[k][2])S.s2fc[k]=c;}); if(d.s2d&&(!S.s2d||d.s2d.at>S.s2d.at))S.s2d=d.s2d; }
+function pushUp(){ if(!DB||!currentUser) return; try{ DB.collection('progress').doc(currentUser).set(Object.assign(syncData(),{u:Date.now()})).catch(function(){}); }catch(e){} }
+/* Joins the account's copy with this device's. Each item keeps its newest version; ax and fx remember what was cleared. */
+function mergeState(d){
+  if(!d) return; const both=(x,y)=>new Set([...Object.keys(x||{}),...Object.keys(y||{})]), tops=k=>{const o=Object.assign({},d[k]);Object.entries(S[k]||{}).forEach(([i,t])=>{if(!(o[i]>=t))o[i]=t;});return o;};
+  const join=(k,t)=>{const o={},m=S[k]||{},r=d[k]||{};both(m,r).forEach(i=>{const x=m[i],y=r[i];o[i]=!x?y:!y?x:(y[t]||0)>(x[t]||0)?y:x;});return o;};
+  S.ax=tops('ax'); S.fx=tops('fx');
+  const a=join('a','t'), ra=d.a||{}; Object.keys(a).forEach(i=>{ const x=a[i], y=ra[i]; if(!x||(x.t||0)<=S.ax[i]) delete a[i]; else if(x.ok===undefined&&y&&y.ok!==undefined&&y.c===x.c) a[i]=y; }); S.a=a;
+  S.f=tops('f'); Object.keys(S.f).forEach(i=>{if(!S.f[i]||S.f[i]<=S.fx[i])delete S.f[i];});
+  S.w=join('w','at'); Object.keys(S.w).forEach(i=>{const t=S.w[i].at;if((a[i]&&a[i].t>=t)||S.ax[i]>=t)delete S.w[i];});
+  S.hl=join('hl','at'); S.ex=join('ex','at'); S.papers=join('papers','t'); S.mmi=join('mmi','t'); S.s2fc=join('s2fc',2); S.s2=tops('s2'); S.s2my=mergeMine(d.s2my,S.s2my);
+  S.lessons=Object.assign({},d.lessons||{},S.lessons||{}); if(!S.mode&&d.mode)S.mode=d.mode; if(!S.mmiMode&&d.mmiMode)S.mmiMode=d.mmiMode;
+  if((d.examAt||0)>(S.examAt||0)){S.exam=d.exam||undefined;S.examAt=d.examAt;} else if(!S.examAt&&!S.exam&&d.exam)S.exam=d.exam;
+  [['cas','casAt'],['mmiNotes','mmiAt']].forEach(([k,t])=>{ const m=S[k]=S[k]||{}, mt=S[t]=S[t]||{}, r=d[k]||{}, rt=d[t]||{}; Object.keys(r).forEach(i=>{if(m[i]===undefined||(rt[i]||0)>(mt[i]||0)){m[i]=r[i];if(rt[i])mt[i]=rt[i];}}); });
+  if(d.s2d&&(!S.s2d||d.s2d.at>S.s2d.at))S.s2d=d.s2d;
+}
+function clearA(id){ delete S.a[id]; if(S.w) delete S.w[id]; (S.ax=S.ax||{})[id]=Date.now(); }
 function refreshVisible(){ try{ renderVisible(); }catch(e){} }
 async function syncDown(){ if(!DB||!currentUser) return; try{ const snap=await DB.collection('progress').doc(currentUser).get(); if(snap.exists) mergeState(snap.data()); save(); refreshVisible(); }catch(e){} }
 (async function(){ if(useSupa) return; try{ if(window.claude&&claude.use){ DB=await claude.use('db'); } }catch(e){ DB=null; } if(DB&&currentUser) syncDown(); })();
@@ -3151,17 +3206,14 @@ function renderPaperBox(boxId,cntId,sec){
   const list=PAPERS.filter(p=>(p.sec||1)===sec).map(p=>({p,ids:paperIds(p)})).filter(x=>x.ids.length);
   $(cntId).textContent=list.length+(list.length===1?' paper':' papers');
   box.innerHTML=list.map(({p,ids})=>{const r=(S.papers||{})[p.id];
-    return `<div class="paper"><b>${esc(p.name)}</b><small>${ids.length} questions<br>${hm(paperMins(ids.length,p))}</small><small class="pscore">${r?`Last score ${r.ok}/${r.n}`:'Not sat yet'}</small><div class="pbtns"><button class="fpill" type="button" data-paper="${p.id}">${r?'Sit again':'Start'}</button>${r?`<button class="fpill" type="button" data-paperrev="${p.id}">Review</button>`:''}</div></div>`;}).join('')+(pvState==='loading'?'<div class="empty">Loading your GAMSAT practice tests…</div>':pvState==='error'?'<div class="empty">Couldn’t load your GAMSAT practice tests. Refresh the page to try again.</div>':list.length?'':'<div class="empty">No papers yet.</div>');
+    const un=examList().find(e=>e.key===p.id); return `<div class="paper"><b>${esc(p.name)}</b><small>${ids.length} questions<br>${hm(paperMins(ids.length,p))}</small><small class="pscore">${un?`${Object.keys(un.picked||{}).length} of ${ids.length} answered, ${hm(Math.ceil(un.left/60))} left`:r?`Last score ${r.ok}/${r.n}`:'Not sat yet'}</small><div class="pbtns">${un?`<button class="fpill" type="button" data-exres="go" data-exkey="${p.id}">Resume</button>`:''}<button class="fpill" type="button" data-paper="${p.id}">${un?'Start again':r?'Sit again':'Start'}</button>${r?`<button class="fpill" type="button" data-paperrev="${p.id}">Review</button>`:''}</div></div>`;}).join('')+(pvState==='loading'?'<div class="empty">Loading your GAMSAT practice tests…</div>':pvState==='error'?'<div class="empty">Couldn’t load your GAMSAT practice tests. Refresh the page to try again.</div>':list.length?'':'<div class="empty">No papers yet.</div>');
 }
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-paper],[data-paperrev]'); if(!b||!isAdmin()) return;
   const p=PAPERS.find(x=>x.id===(b.dataset.paper||b.dataset.paperrev)), ids=p?paperIds(p):[]; if(!ids.length) return;
   if(b.dataset.paperrev){start(ids,p.name+' · review','tutor');return;}
-  const had=ids.filter(id=>S.a[id]).length;
-  if(had&&!await ask({title:`Start ${p.name} from the beginning?`,body:`This clears your answers to ${had} of its questions${p.pre==='t1-'?', including any you did in normal practice':''}.`,ok:'Start',cancel:'Go back'})) return;
-  if(!await okToReplaceExam()) return;
-  ids.forEach(id=>{delete S.a[id];}); save();
-  start(ids,p.name,'exam'); X.limit=paperMins(ids.length,p)*60; X.paper=p.id; tick();
+  if(examList().some(x=>x.key===p.id)&&!await ask({title:`Start ${p.name} from the beginning?`,body:'This replaces your unfinished attempt.',ok:'Start again',cancel:'Go back'})) return;
+  start(ids,p.name,'exam',null,true); X.limit=paperMins(ids.length,p)*60; X.paper=p.id; tick();
 });
 
 /* Section 3 (learning resources) is static HTML — no render needed */
@@ -3174,16 +3226,16 @@ function startT(ids,title,pace){start(ids,title,'exam');X.limit=Math.max(60,Math
 /* Fill the time with whole random question groups (unattempted first), topped up with the first questions of one more group. */
 async function startGroupsTimed(units,pace,mins,label){
   if(!units.length){toast('Questions are still loading. Try again in a moment.');return;}
-  if(!await okToReplaceExam()) return;
   let left=Math.max(1,Math.floor(mins/pace)); const ids=[];
+  const busy=new Set(examList().flatMap(e=>e.ids)), free=units.filter(u=>!u.qs.some(q=>busy.has(q.id))); if(free.length) units=free;
   const fresh=u=>u.qs.some(q=>!S.a[q.id]);
   const pool=[...shuffled(units.filter(fresh)),...shuffled(units.filter(u=>!fresh(u)))];
   while(left>0&&pool.length){
     let k=pool.findIndex(u=>u.qs.length<=left); if(k<0) k=0;
     const u=pool.splice(k,1)[0], take=u.qs.slice(0,Math.min(left,u.qs.length));
-    take.forEach(q=>{ids.push(q.id);delete S.a[q.id];}); left-=take.length;
+    take.forEach(q=>ids.push(q.id)); left-=take.length;
   }
-  save(); start(ids,`${label} · ${mins} min · ${plural(ids.length,'question')}`,'exam'); X.limit=mins*60; tick();
+  start(ids,`${label} · ${mins} min · ${plural(ids.length,'question')}`,'exam',null,true); X.limit=mins*60; tick();
 }
 function startTimed(mins){startGroupsTimed(s1Bank(),S1PACE,mins,'Section 1 timed');}
 document.querySelectorAll('[data-timed]').forEach(b=>b.addEventListener('click',async()=>{const m=b.dataset.timed==='custom'?await askMinutes():parseInt(b.dataset.timed,10);if(m)startTimed(m);}));
@@ -3192,7 +3244,7 @@ $('mistakesBtn').addEventListener('click',async()=>{
   const wrong=us=>us.flatMap(u=>u.qs.map(q=>q.id)).filter(id=>S.a[id]&&S.a[id].ok===false), a=wrong(s1Bank()), b=wrong(sciBank()), bad=[...a,...b];
   if(!bad.length){tell('No mistakes to review','Questions you get wrong in Section 1 and Section 3 practice are collected here.');return;}
   if(!await ask({title:`Redo ${plural(bad.length,'incorrect question')}?`,body:`${a.length&&b.length?`${a.length} from Section 1, then ${b.length} from Section 3.`:`All from Section ${a.length?1:3}.`} Your earlier answers to them are cleared so you can try again.`,ok:'Redo them'})) return;
-  bad.forEach(id=>delete S.a[id]); save(); closeNav(); start(bad,'Review mistakes','tutor');
+  closeNav(); start(bad,'Review mistakes','tutor',null,true);
 });
 /* exam countdown */
 function daysTo(d){if(!d)return null;const t=new Date(d+'T00:00:00');const now=new Date();now.setHours(0,0,0,0);return Math.round((t-now)/86400000);}
@@ -3210,6 +3262,9 @@ function renderHome(){
   const a=qProg(s1Bank()),b=s2Prog(),c=qProg(sciBank());
   [[1,a.p,`${plural(a.n,'question')} in ${plural(a.sets,'set')}`],[2,b.p,plural(b.n,'theme')],[3,c.p,`${plural(c.n,'question')} in ${plural(c.sets,'set')}`]].forEach(([k,p,sub])=>{const st=$('hs'+k+'st');if(st)st.innerHTML=stPill(p);const s=$('hs'+k+'sub');if(s)s.textContent=sub;const l=$('hs'+k+'pl');if(l)l.textContent=p+'% done';setBar('hs'+k+'bar',p);});
   renderResume(); updateHi();
+  const ids=[...s1Bank(),...sciBank()].flatMap(u=>u.qs.map(q=>q.id)), got=ids.filter(id=>S.a[id]), mk=got.filter(id=>S.a[id].ok!==undefined), ok=mk.filter(id=>S.a[id].ok).length, pc=(x,y)=>y?Math.round(100*x/y):0;
+  const bar=(n,v,t,c)=>`<div><div class="hbt"><b>${n}</b><span>${t}</span></div><div class="pbar2" role="progressbar" aria-label="${n}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v}"><i class="${c}" style="width:${v}%"></i></div></div>`;
+  $('homeBars').innerHTML=bar('Progress',pc(got.length,ids.length),`${pc(got.length,ids.length)}%, ${got.length} of ${plural(ids.length,'question')}`,'')+bar('Accuracy',pc(ok,mk.length),mk.length?`${pc(ok,mk.length)}%, ${ok} of ${mk.length} correct`:'No answers yet','');
 }
 /* "Welcome back" only once there is something to come back to. */
 function updateHi(){const h=$('hiName'); if(!h) return; const n=$('userName').textContent, used=Object.keys(S.a||{}).length||Object.keys(S.s2||{}).length; h.textContent=(used?'Welcome back':'Welcome')+(n&&n!=='Guest'?', '+n:'');}
@@ -3218,7 +3273,7 @@ function closeExamModal(){$('examModal').classList.add('hidden');}
 $('examChip').addEventListener('click',openExamModal);
 $('examCancel').addEventListener('click',closeExamModal);
 wireModal($('examModal'),$('examCancel'));
-$('examSaveBtn').addEventListener('click',()=>{const s13=$('examS13').value||'',s2=$('examS2').value||'';S.exam=(s13||s2)?{s13,s2}:undefined;save();renderExamChip();closeExamModal();});
+$('examSaveBtn').addEventListener('click',()=>{const s13=$('examS13').value||'',s2=$('examS2').value||'';S.exam=(s13||s2)?{s13,s2}:undefined;S.examAt=Date.now();save();renderExamChip();closeExamModal();});
 
 /* ============ SECTION 2 — Written Communication ============ */
 const S2CATICON={
@@ -3384,10 +3439,11 @@ function newPrompt(){
 }
 function practiceWith(key){ const th=allThemes().find(x=>tkey(x)===key); if(!th) return; buildPrompt(th); saveDraft(); save(); setSub('s2','practice'); }
 /* ---- The essay in progress (S.s2d): its prompt, plan, text and time left ----
-   Kept on this device half a second after each change, and sent to the account every two minutes and whenever the page is left.
+   Kept on this device half a second after each change and sent to the account two seconds later, and whenever the page is left.
+   Every two minutes the time left is saved too.
    "at" only moves when something changed, so the newest copy wins when two devices differ. */
 const DRAFTGAP=2*60*1000;
-let dPrompt=null, dShown=null, dSent=null, dFb=null;
+let dPrompt=null, dShown=null, dFb=null;
 const clock=()=>new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
 function emptyPrompt(){ const b=$('promptBox'); b.innerHTML='<p class="pempty">Generate a prompt or add your own.</p>'; delete b.dataset.own; delete b.dataset.on; dPrompt=null; }
 function saveDraft(){
@@ -3395,13 +3451,14 @@ function saveDraft(){
   const d={p:dPrompt,plan:$('planBox').value,text:$('essayBox').value,left:wLeft,fb:dFb}, o=S.s2d;
   if(o?JSON.stringify([o.p,o.plan,o.text,o.left,o.fb||null])===JSON.stringify([d.p,d.plan,d.text,d.left,d.fb]):!d.p&&!d.plan&&!d.text&&d.left===30*60) return;
   d.at=Math.max(Date.now(),o?o.at+1:0); S.s2d=d; dShown=d.at;
-  try{localStorage.setItem(pkey(),JSON.stringify(S));localStorage.removeItem(ekey());}catch(e){}
+  if(keepLocal()) try{localStorage.removeItem(ekey());}catch(e){}
+  if(useSupa?sbSess:DB) queueSave(2000);
 }
 /* send the draft to the account if it has changed since the last time */
-function pushDraft(){ saveDraft(); if(currentUser&&S.s2d&&S.s2d.at!==dSent) supaSave(); }
+function pushDraft(){ saveDraft(); if(currentUser&&unsent()) supaSave(); }
 function draftSaved(at,failed){
   const el=$('eSaved'), d=S.s2d; if(!el||!d||!at) return;
-  if(!failed) dSent=at; const t=d.text||d.plan;
+  const t=d.text||d.plan;
   el.textContent=!t?'':failed?'Saved on this device. Will try your account again soon.':`Saved ${clock()}`;
 }
 function restoreDraft(){
@@ -3417,7 +3474,7 @@ function restoreDraft(){
   countWords(); planBtn(); showMark();
 }
 /* signing out: leave nothing of this account on the page */
-function dropDraft(){ clearTimeout(draftTimer); draftTimer=null; dShown=dSent=null; s2task='A'; emptyPrompt(); resetWrite(); $('essayBox').value=$('planBox').value=''; $('eSaved').textContent=''; $('taskSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.task==='A')); countWords(); planBtn(); dFb=null; $('aiMsg').textContent=''; openBack(false); showMark(); }
+function dropDraft(){ clearTimeout(draftTimer); draftTimer=null; dShown=null; s2task='A'; emptyPrompt(); resetWrite(); $('essayBox').value=$('planBox').value=''; $('eSaved').textContent=''; $('taskSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.task==='A')); countWords(); planBtn(); dFb=null; $('aiMsg').textContent=''; openBack(false); showMark(); }
 /* ---- AI marking: super user only. The mark-essay function checks that again and holds the key. ---- */
 const essayId=t=>{let h=0;for(const c of t.trim())h=(h*31+c.charCodeAt(0))|0;return h;};
 /* turns the feedback's simple Markdown into safe HTML */
@@ -3507,8 +3564,6 @@ async function markEssay(){
 }
 function planBtn(){ $('planOutline').hidden=!!$('planBox').value.trim(); }
 setInterval(pushDraft,DRAFTGAP);
-document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') pushDraft(); });
-window.addEventListener('pagehide',pushDraft);
 (function wireS2(){
   const seg=$('taskSeg'); if(seg) seg.addEventListener('click',e=>{const b=e.target.closest('[data-task]');if(!b)return;setTask(b.dataset.task);if(!$('ownPanel').classList.contains('hidden'))ownCount();});
   const gp=$('genPrompt'); if(gp) gp.addEventListener('click',newPrompt);
@@ -3850,7 +3905,7 @@ function renderCase(){
   }
   body+=`<div class="cbar"><button class="btnk sm" id="cMark">Mark my answer</button><button class="btnk ghost sm" id="cModelBtn">Show model answers</button><span class="sp" style="flex:1"></span>${cSet&&cIdx>0?'<button class="btnk ghost sm" id="cPrev">← Previous</button>':''}${cSet?`<button class="btnk sm" id="cNext">${cIdx<cSet.cases.length-1?'Next scenario →':'Finish set'}</button>`:''}</div><div id="cFeedback"></div>`;
   m.innerHTML=body;
-  const saved=cAns[c.id]||[]; m.querySelectorAll('.cta').forEach((t,i)=>{t.value=saved[i]||'';t.addEventListener('input',()=>{(cAns[c.id]=cAns[c.id]||[])[i]=t.value;ccount();});});
+  const saved=cAns[c.id]||[]; m.querySelectorAll('.cta').forEach((t,i)=>{t.value=saved[i]||'';t.addEventListener('input',()=>{(cAns[c.id]=cAns[c.id]||[])[i]=t.value;(S.casAt=S.casAt||{})[c.id]=Date.now();ccount();});});
   ccount(); cStop(); cLeft=(c.id in cLeftMap)?cLeftMap[c.id]:210; cpaint();
   if(c.type==='typed'){ if(cLeft>0) cStart(); else cTimeUp(); }
   else { vQ=0; vRedo=false; const sv=cAns[c.id]||[]; vPhase=c.qs.every((q,i)=>(sv[i]||'').trim())?'done':'idle'; cLeft=VREFLECT; cpaint(); vPaint(); }
@@ -3957,7 +4012,7 @@ async function vBegin(){const c=cCur;vPhase='starting';vPaint();const ok=await v
 async function vRedoQ(i){const c=cCur;await vCamera();if(cCur!==c){vCameraOff();return;}vQ=i;vRedo=true;vSet('read',VREAD);}
 function vRecStart(){
   const c=cCur, qi=vQ, vid=$('recVid'), box=$('casperMount').querySelector('[data-ans="'+qi+'"]');
-  if(box){box.value='';(cAns[c.id]=cAns[c.id]||[])[qi]='';ccount();}
+  if(box){box.value='';(cAns[c.id]=cAns[c.id]||[])[qi]='';(S.casAt=S.casAt||{})[c.id]=Date.now();ccount();}
   if(mediaStream){
     if(vid&&vid.srcObject!==mediaStream){if(vid.src){vid.pause();vid.removeAttribute('src');}vid.controls=false;vid.muted=true;vid.srcObject=mediaStream;}
     recChunks=[]; mediaRec=new MediaRecorder(mediaStream);
@@ -4050,7 +4105,7 @@ function renderStation(){
     `<div class="scenario"><span class="slbl">Station brief</span>${esc(x.brief)}</div>`+
     `<div class="cbar mbar"><span class="ctimer" id="mTimer"></span><span class="mphase" id="mPhaseLbl"></span><span class="sp" style="flex:1"></span><button class="btnk sm" id="mGo"></button></div>`+
     `<div id="mQs"></div><textarea class="cta mnotes" id="mNotes" spellcheck="false" placeholder="Notes (optional)"></textarea><div id="mReview"></div>`;
-  const n=$('mNotes'); const r=mState()[x.id]; if(n){n.value=(S.mmiNotes||{})[x.id]||'';n.addEventListener('input',()=>{(S.mmiNotes||(S.mmiNotes={}))[x.id]=n.value;clearTimeout(window._msv);window._msv=setTimeout(save,700);});}
+  const n=$('mNotes'); const r=mState()[x.id]; if(n){n.value=(S.mmiNotes||{})[x.id]||'';n.addEventListener('input',()=>{(S.mmiNotes||(S.mmiNotes={}))[x.id]=n.value;(S.mmiAt=S.mmiAt||{})[x.id]=Date.now();clearTimeout(window._msv);window._msv=setTimeout(save,700);});}
   mPaint();
 }
 function mBegin(phase,secs){mPhase=phase;mLeft=secs;mStop();mPaint();if(phase==='review')return;mTH=setInterval(mTick,1000);}
@@ -4115,35 +4170,42 @@ $('scrim').addEventListener('click',closeNav);
 
 /* ---------------- exam engine ---------------- */
 let X=null, timerH=null;
-/* A timed exam is saved in this browser as it goes, so leaving, going back or refreshing never loses it. The clock stops while you're away. */
+/* Timed sets and papers are saved as they go (S.ex), so leaving, going back, refreshing or changing device never loses one.
+   Several can be unfinished at once. The clock stops while you're away. */
 const exKey=()=>pkey()+'::exam';
-function savedExam(){try{const e=JSON.parse(localStorage.getItem(exKey())||'null');return e&&Array.isArray(e.ids)&&e.ids.length&&e.left>0?e:null;}catch(e){return null;}}
-function dropExam(){try{localStorage.removeItem(exKey())}catch(e){}}
-function saveExam(){if(!X||X.mode!=='exam'||X.ended||!X.limit||!currentUser) return; const left=Math.max(0,Math.round(X.limit-(Date.now()-X.t0)/1000));
-  try{localStorage.setItem(exKey(),JSON.stringify({ids:X.ids,title:X.title,i:X.i,left,limit:X.limit,picked:X.picked,struck:X.struck,marked:[...X.marked],paper:X.paper||null}))}catch(e){}}
-window.addEventListener('pagehide',saveExam);
-async function okToReplaceExam(){const e=savedExam(); if(!e) return true; if(!await ask({title:'Start a new exam?',body:`You haven’t finished “${e.title}”. Starting a new one discards it.`,ok:'Start new',cancel:'Go back',danger:true})) return false; dropExam(); return true;}
-function resumeExam(){const e=savedExam(); if(!e) return; if(!e.ids.every(id=>QX[id])){toast('Those questions are still loading. Try again in a moment.');return;}
-  start(e.ids,e.title,'exam'); X.limit=e.limit; X.t0=Date.now()-(e.limit-e.left)*1000; X.i=Math.min(e.i||0,e.ids.length-1); X.picked=Object.assign({},e.picked); X.struck=e.struck||{}; X.marked=new Set(e.marked||[]); X.paper=e.paper||null; lastUnit=null; show(); tick();}
-function renderResume(){const el=$('resumeBox'); if(!el) return; const e=savedExam(); el.classList.toggle('hidden',!e); if(!e){el.innerHTML='';return;}
-  const ready=e.ids.every(id=>QX[id]), m=Math.ceil(e.left/60);
-  el.innerHTML=`<div><b>Unfinished: ${esc(e.title)}</b><span>${Object.keys(e.picked||{}).length} of ${plural(e.ids.length,'question')} answered, ${hm(m)} left</span></div><div class="pbtns"><button class="btnk sm" type="button" data-exres="go"${ready?'':' disabled'}>${ready?'Resume':pvState==='loading'?'Loading…':'Not available'}</button><button class="btnk ghost sm" type="button" data-exres="drop">Discard</button></div>`;}
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-exres]'); if(!b) return; if(b.dataset.exres==='go'){resumeExam();return;} if(await ask({title:'Discard this exam?',body:'You won’t be able to resume it. Answers you gave still count in your progress.',ok:'Discard',danger:true})){dropExam();renderResume();}});
+const examList=()=>Object.entries(S.ex||{}).filter(([,e])=>e&&!e.del&&Array.isArray(e.ids)&&e.ids.length&&e.left>0).map(([key,e])=>Object.assign({key},e)).sort((a,b)=>b.at-a.at);
+function dropExam(key){ if(key&&S.ex&&S.ex[key]){S.ex[key]={del:1,at:Date.now()};save();} }
+function saveExam(){
+  if(!X||X.mode!=='exam'||X.ended||!X.limit||!currentUser) return; const left=Math.max(0,Math.round(X.limit-(Date.now()-X.t0)/1000));
+  X.key=X.key||X.paper||'x'+Date.now(); const ex=S.ex=S.ex||{}, isNew=!ex[X.key]||ex[X.key].del;
+  ex[X.key]={ids:X.ids,title:X.title,i:X.i,left,limit:X.limit,picked:X.picked,struck:X.struck,marked:[...X.marked],redo:[...X.redo],paper:X.paper||null,at:Date.now()};
+  if(isNew){ examList().slice(12).forEach(e=>{ex[e.key]={del:1,at:Date.now()};}); Object.keys(ex).forEach(k=>{if(ex[k].del&&Date.now()-ex[k].at>6e9)delete ex[k];}); }
+  const sig=JSON.stringify([X.i,X.picked,X.struck,[...X.marked]]); if(sig!==X.sig){X.sig=sig;save();} else {keepLocal();saveSeq++;}
+}
+/* an exam left unfinished before they were kept with the account */
+function oldExam(){ try{const e=JSON.parse(localStorage.getItem(exKey())||'null'); localStorage.removeItem(exKey()); if(e&&Array.isArray(e.ids)&&e.ids.length&&e.left>0){(S.ex=S.ex||{})[e.paper||'x'+Date.now()]=Object.assign(e,{at:Date.now()});save();}}catch(e){} }
+function resumeExam(key){const e=examList().find(x=>x.key===key); if(!e) return; if(!e.ids.every(id=>QX[id])){toast('Those questions are still loading. Try again in a moment.');return;}
+  start(e.ids,e.title,'exam'); X.limit=e.limit; X.t0=Date.now()-(e.limit-e.left)*1000; X.i=Math.min(e.i||0,e.ids.length-1); X.picked=Object.assign({},e.picked); X.struck=Object.assign({},e.struck); X.marked=new Set(e.marked||[]); X.redo=new Set(e.redo||[]); X.paper=e.paper||null; X.key=key; X.at=null; lastUnit=null; show(); tick();}
+function renderResume(){const el=$('resumeBox'); if(!el) return; const l=examList(); el.classList.toggle('hidden',!l.length);
+  el.innerHTML=l.map(e=>{const ready=e.ids.every(id=>QX[id]), m=Math.ceil(e.left/60);
+  return `<div class="resrow"><div><b>Unfinished: ${esc(e.title)}</b><span>${Object.keys(e.picked||{}).length} of ${plural(e.ids.length,'question')} answered, ${hm(m)} left</span></div><div class="pbtns"><button class="btnk sm" type="button" data-exres="go" data-exkey="${esc(e.key)}"${ready?'':' disabled'}>${ready?'Resume':pvState==='loading'?'Loading…':'Not available'}</button><button class="btnk ghost sm" type="button" data-exres="drop" data-exkey="${esc(e.key)}">Discard</button></div></div>`;}).join('');}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-exres]'); if(!b) return; const k=b.dataset.exkey; if(b.dataset.exres==='go'){resumeExam(k);return;} if(await ask({title:'Discard this exam?',body:'You won’t be able to resume it. Answers you gave still count in your progress.',ok:'Discard',danger:true})){dropExam(k);renderResume();}});
 const inQuiz=()=>!!X;
 function closeQuiz(back){clearInterval(timerH);X=null;lastUnit=null;$('exam').classList.add('hidden');$('summary').classList.add('hidden');$('home').classList.remove('hidden');renderVisible();setTitle();
   if(back&&history.state&&history.state.quiz) history.back();}
 /* Returns true if the quiz was closed. */
 async function leaveQuiz(back){
-  if(X&&X.mode==='exam'&&!X.ended){ const XX=X; if(!await ask({title:'Leave this timed exam?',body:'Your answers and the time left are saved. You can resume it from Home.',ok:'Save and leave',cancel:'Keep going'})) return false; if(X!==XX) return false; if(!X.ended) saveExam(); }
+  if(X&&X.mode==='exam'&&!X.ended){ const XX=X; if(!await ask({title:'Leave this timed exam?',body:'Your answers and the time left are saved. You can resume it from Home on any device.',ok:'Save and leave',cancel:'Keep going'})) return false; if(X!==XX) return false; if(!X.ended) saveExam(); }
   if(X&&X.mode==='tutor') markRest();
   if(X) closeQuiz(back); return true;
 }
-function start(ids,title,modeOverride,defView){
+/* redo: ask these questions as if new. The old answer is kept until there is a new one, so leaving early loses nothing. */
+function start(ids,title,modeOverride,defView,redo){
   flushRoute(); if(!(history.state&&history.state.quiz)) history.pushState({quiz:1},'');
   document.title=title+' · Prognosis Prep';
-  X={seen:new Set(),marked:new Set(),ids,title,i:0,t0:Date.now(),mode:modeOverride||S.mode,picked:{},struck:{},view:{},defView:defView||null,ended:false};
-  ids.forEach(id=>{if(S.a[id]) X.picked[id]=S.a[id].c});
-  const firstOpen=ids.findIndex(id=>!S.a[id]); X.i=firstOpen<0?0:firstOpen;
+  X={seen:new Set(),marked:new Set(),redo:new Set(redo?ids.filter(id=>S.a[id]):[]),ids,title,i:0,t0:Date.now(),mode:modeOverride||S.mode,picked:{},struck:{},view:{},defView:defView||null,ended:false};
+  ids.forEach(id=>{ const w=(S.w||{})[id]; if(S.a[id]&&!X.redo.has(id)) X.picked[id]=S.a[id].c; else if(w&&X.mode==='tutor'){ if(w.c) X.picked[id]=w.c; if(w.x) X.struck[id]=Object.assign({},w.x); } });
+  const firstOpen=ids.findIndex(id=>!S.a[id]||X.redo.has(id)); X.i=firstOpen<0?0:firstOpen;
   $('home').classList.add('hidden');$('summary').classList.add('hidden');$('exam').classList.remove('hidden');
   $('eTitle').textContent=title; $('exitBtn').title=X.mode==='exam'?'Save and leave':'Back to menu';
   clearInterval(timerH); timerH=setInterval(tick,1000); tick();
@@ -4152,7 +4214,7 @@ function start(ids,title,modeOverride,defView){
 function tick(){if(!X)return;let s=Math.floor((Date.now()-X.t0)/1000);const el=$('eTimer');if(s%5===0)saveExam();
   if(X.limit){s=Math.max(0,X.limit-s);el.style.color=s<=0?'#dc2626':s<=60?'#d97706':'';if(s<=0&&!X.ended){el.textContent='00:00';end();return;}} else el.style.color='';
   el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
-function revealed(id){const a=S.a[id];return !!a && a.ok!==undefined && QX[id].q.key!=null && (X.mode==='tutor'||X.ended||X.marked.has(id))}
+function revealed(id){const a=S.a[id];return !!a && !X.redo.has(id) && a.ok!==undefined && QX[id].q.key!=null && (X.mode==='tutor'||X.ended||X.marked.has(id))}
 function strip(){
   let h='',prevU=null;
   X.ids.forEach((id,k)=>{const {u}=QX[id];const a=S.a[id];let cls='qn';
@@ -4174,7 +4236,7 @@ function show(){
     let h=`<p class="unitsrc">${esc(u.src)}</p>`;
     if(v==='page'&&u.orig&&u.orig.length){h+=u.orig.map(s=>`<img alt="Original page" src="${s}">`).join('')}
     else{ if(u.imgs&&u.imgs.length) h+=u.imgs.map(s=>`<img alt="Stimulus" src="${s}">`).join(''); h+=u.stim||''; if(!hasText&&!(u.imgs&&u.imgs.length)) 0}
-    $('stim').innerHTML=h; $('leftPane').scrollTop=0;
+    $('stim').innerHTML=h; drawHl(); $('leftPane').scrollTop=0;
     $('stimLabel').textContent=(u.cat==='cartoon'||u.cat==='data')?'Stimulus':'Passage';
     $('enlargeBtn').classList.toggle('hidden',!$('stim').querySelector('img'));
   }
@@ -4207,18 +4269,21 @@ $('viewSeg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');i
 $('qpane').addEventListener('click',e=>{
   const id=X.ids[X.i];
   const cue=e.target.closest('[data-cue]'); if(cue){cueClick(cue.dataset.cue);return}
-  const rb=e.target.closest('[data-reset]'); if(rb){delete S.a[id];delete X.picked[id];delete X.struck[id];save();show();return}
-  const s=e.target.closest('[data-s]'); if(s){const st=X.struck[id]=X.struck[id]||{};st[s.dataset.s]=!st[s.dataset.s];show();return}
+  const rb=e.target.closest('[data-reset]'); if(rb){clearA(id);X.marked.delete(id);delete X.picked[id];delete X.struck[id];save();show();return}
+  const s=e.target.closest('[data-s]'); if(s){const st=X.struck[id]=X.struck[id]||{};st[s.dataset.s]=!st[s.dataset.s];if(X.mode==='tutor')keepPick(id);show();return}
   const o=e.target.closest('.opt[data-l]'); if(!o||o.disabled) return;
   choose(o.dataset.l);
 });
-function choose(L){const id=X.ids[X.i]; if(revealed(id)||pendingGrades[id]) return; X.picked[id]=L; if(X.mode==='exam'&&!X.ended) record(id,L); show()}  /* a timed exam keeps each answer as it goes; untimed, nothing counts until it is marked */
-function mark(){ const id=X.ids[X.i], L=X.picked[id]; if(!L||revealed(id)) return; X.marked.add(id); X.look=id; const a=S.a[id];
-  if(!pendingGrades[id]&&!(a&&a.c===L&&a.ok!==undefined&&QX[id].q.key!=null)) record(id,L);
+function choose(L){const id=X.ids[X.i]; if(revealed(id)||pendingGrades[id]) return; X.picked[id]=L; if(X.mode==='exam'&&!X.ended) record(id,L); else if(X.mode==='tutor') keepPick(id); show()}  /* a timed exam keeps each answer as it goes; untimed, nothing counts until it is marked */
+/* picks and crossed-out options that aren't marked yet */
+function keepPick(id){ (S.w=S.w||{})[id]={c:X.picked[id],x:X.struck[id],at:Date.now()}; save(); }
+const settled=id=>{const a=S.a[id];return !X.redo.has(id)&&!!a&&a.ok!==undefined&&a.c===X.picked[id];};
+function mark(){ const id=X.ids[X.i], L=X.picked[id]; if(!L||revealed(id)) return; X.marked.add(id); X.look=id;
+  if(!pendingGrades[id]&&!(settled(id)&&QX[id].q.key!=null)) record(id,L);
   show(); }
 /* answers picked but never marked are marked when you finish or leave */
-function markRest(){ X.ids.forEach(id=>{const a=S.a[id]; if(X.picked[id]&&!pendingGrades[id]&&!(a&&a.ok!==undefined)) record(id,X.picked[id]);}); }
-function record(id,L){X.seen.add(id); S.a[id]={c:L,t:Date.now()}; save(); return gradeQ(id,L);}
+function markRest(){ X.ids.forEach(id=>{ if(X.picked[id]&&!pendingGrades[id]&&!settled(id)) record(id,X.picked[id]); }); }
+function record(id,L){ const old=S.a[id]; X.seen.add(id); X.redo.delete(id); if(S.w) delete S.w[id]; S.a[id]={c:L,t:Date.now()}; save(); return gradeQ(id,L,old&&old.ok!==undefined?old:null); }
 let pendingCue=null;
 function cueClick(phrase){ const id=X.ids[X.i], {u}=QX[id]; pendingCue=phrase; const cur=X.view[u.id]||(u.orig&&u.orig.length?X.defView:null)||u.view||'text'; if(cur==='page'&&u.orig&&u.orig.length){ X.view[u.id]='text'; lastUnit=null; show(); } else { applyCue(); } }
 function applyCue(){ if(!pendingCue) return; const phrase=pendingCue; pendingCue=null; const stim=$('stim'); if(!stim) return; stim.querySelectorAll('mark.cuehi').forEach(function(m){var p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); if(p.normalize)p.normalize();}); const norm=function(x){return x.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\s+/g,' ').toLowerCase();}; const target=norm(phrase).trim(); if(!target) return false; var pat=target.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+').replace(/'/g,'[\u2018\u2019\x27]').replace(/"/g,'[\u201c\u201d"]'); var re; try{re=new RegExp(pat,'i');}catch(e){return false;} var walk=document.createTreeWalker(stim,NodeFilter.SHOW_TEXT,null),node; while(node=walk.nextNode()){ var m=re.exec(node.nodeValue); if(m){ var r=document.createRange(); r.setStart(node,m.index); r.setEnd(node,m.index+m[0].length); var mk=document.createElement('mark'); mk.className='cuehi'; try{ r.surroundContents(mk); mk.scrollIntoView({block:'center'}); }catch(e){} return true; } } return false; }
@@ -4228,16 +4293,16 @@ function main(){
 $('mainBtn').addEventListener('click',main);
 $('markBtn').addEventListener('click',()=>{mark();const b=$('mainBtn');if(X&&revealed(X.ids[X.i]))b.focus({preventScroll:true});});
 $('prevBtn').addEventListener('click',()=>{if(X.i>0){X.i--;show()}});
-$('flagBtn').addEventListener('click',()=>{const id=X.ids[X.i]; if(S.f[id]) delete S.f[id]; else S.f[id]=1; save(); show()});
+$('flagBtn').addEventListener('click',()=>{const id=X.ids[X.i]; if(S.f[id]){delete S.f[id];(S.fx=S.fx||{})[id]=Date.now();} else S.f[id]=Date.now(); save(); show()});
 $('endBtn').addEventListener('click',async()=>{ if(X.mode==='exam'&&!X.ended){ const XX=X, un=X.ids.filter(id=>!X.picked[id]).length; if(!await ask({title:'End the exam and see results?',body:un?`${plural(un,'question is','questions are')} unanswered and will count as incorrect.`:'You’ve answered every question.',ok:'End exam',cancel:'Keep going'})) return; if(X!==XX||X.ended) return; } end()});
 $('exitBtn').addEventListener('click',()=>leaveQuiz(true));
 async function end(){
   const used=X.limit?Math.min(X.limit,Math.round((Date.now()-X.t0)/1000)):Math.floor((Date.now()-X.t0)/1000), first=!X.ended; if(first) X.secs=used;
-  X.ended=true; clearInterval(timerH); document.querySelectorAll('dialog[open]').forEach(d=>d.close()); if(X.mode==='exam') dropExam();
+  X.ended=true; clearInterval(timerH); document.querySelectorAll('dialog[open]').forEach(d=>d.close()); if(X.mode==='exam') dropExam(X.key);
   const XX=X, exam=X.mode==='exam';
   if(first||!exam) markRest();
   const pend=Object.values(pendingGrades); if(pend.length){ $('mainBtn').textContent='Marking…'; $('mainBtn').disabled=true; await Promise.allSettled(pend); if(X!==XX) return; }
-  const ids=X.ids, marked=id=>S.a[id]&&S.a[id].ok!==undefined, good=l=>l.filter(id=>marked(id)&&S.a[id].ok).length, pct=(a,b)=>b?Math.round(100*a/b):0;
+  const ids=X.ids, marked=id=>S.a[id]&&S.a[id].ok!==undefined&&!XX.redo.has(id), good=l=>l.filter(id=>marked(id)&&S.a[id].ok).length, pct=(a,b)=>b?Math.round(100*a/b):0;
   if(exam&&!X.blanks) X.blanks=new Set(ids.filter(id=>!X.picked[id]));  /* left blank when time was up: answering them while reviewing doesn't change the score */
   const done=ids.filter(marked), ok=good(exam?done.filter(id=>!X.blanks.has(id)):done), now=ids.filter(id=>X.seen.has(id)&&marked(id)), secs=X.secs;
   const blank=exam?X.blanks.size:0, failed=exam?ids.filter(id=>X.picked[id]&&!marked(id)).length:0;
@@ -4255,7 +4320,7 @@ async function end(){
   $('exam').classList.add('hidden'); $('summary').classList.remove('hidden');
   $('sumGrid').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;X.i=+b.dataset.k;$('summary').classList.add('hidden');$('exam').classList.remove('hidden');lastUnit=null;show()};
   $('sumHome').onclick=()=>closeQuiz(true);
-  if(bad.length) $('sumRetry').onclick=async()=>{ if(!await ask({title:`Retry ${plural(bad.length,'incorrect question')}?`,body:'Your answers to them are cleared so you can try again.',ok:'Retry'})) return; bad.forEach(id=>delete S.a[id]); save(); const t=X.title.replace(/ · retry$/,''); X=null; lastUnit=null; start(bad,t+' · retry','tutor'); };
+  if(bad.length) $('sumRetry').onclick=async()=>{ if(!await ask({title:`Retry ${plural(bad.length,'incorrect question')}?`,body:'Each old answer stays until you give a new one.',ok:'Retry'})) return; const t=X.title.replace(/ · retry$/,''); X=null; lastUnit=null; start(bad,t+' · retry','tutor',null,true); };
 }
 document.addEventListener('keydown',e=>{
   if(!X||dialogOpen()||$('exam').classList.contains('hidden')||e.metaKey||e.ctrlKey||e.altKey) return;
@@ -4275,8 +4340,19 @@ document.addEventListener('mouseup',()=>{setTimeout(()=>{const sel=getSelection(
   const r=sel.getRangeAt(0); if(!$('stim').contains(r.commonAncestorContainer)){pop.classList.add('hidden');return}
   rng=r.cloneRange(); const b=r.getBoundingClientRect(); pop.style.left=Math.max(8,b.left+b.width/2-40)+'px'; pop.style.top=Math.max(8,b.top-36)+'px'; pop.classList.remove('hidden')},0)});
 pop.addEventListener('mousedown',e=>e.preventDefault());
-pop.addEventListener('click',()=>{if(!rng)return; try{const m=document.createElement('mark'); m.appendChild(rng.extractContents()); rng.insertNode(m)}catch(e){} getSelection().removeAllRanges(); pop.classList.add('hidden')});
-$('clearHl').addEventListener('click',()=>{$('stim').querySelectorAll('mark').forEach(m=>{m.replaceWith(...m.childNodes)})});
+/* Highlights are kept as start and end positions in the passage's text (S.hl), and drawn again each time it opens. */
+const hlUnit=()=>{const {u}=QX[X.ids[X.i]], v=X.view[u.id]||(u.orig&&u.orig.length?X.defView:null)||u.view||'text'; return v==='page'&&u.orig&&u.orig.length?null:u.id;};
+const unmark=q=>{$('stim').querySelectorAll(q).forEach(m=>m.replaceWith(...m.childNodes));$('stim').normalize();};
+function drawHl(){
+  unmark('mark:not(.cuehi)'); const id=X&&hlUnit(), l=id&&S.hl&&S.hl[id]; if(!l||!l.r.length) return;
+  const w=document.createTreeWalker($('stim'),NodeFilter.SHOW_TEXT,null), ns=[]; let n,at=0; while(n=w.nextNode()){ns.push([n,at]);at+=n.length;}
+  ns.forEach(([n,at])=>{ if(!n.nodeValue.trim()||n.parentNode.closest('svg')) return; l.r.slice().reverse().forEach(([a,b])=>{ const x=Math.max(0,a-at), y=Math.min(n.length,b-at); if(x>=y) return; n.splitText(y); const t=x?n.splitText(x):n, m=document.createElement('mark'); t.replaceWith(m); m.appendChild(t); }); });
+}
+pop.addEventListener('click',()=>{ if(!rng||!X)return; const id=hlUnit();
+  if(id) try{ const p=document.createRange(); p.selectNodeContents($('stim')); p.setEnd(rng.startContainer,rng.startOffset); const a=p.toString().length, b=a+rng.toString().length;
+    if(b>a){ const o=[]; [...((S.hl&&S.hl[id]&&S.hl[id].r)||[]),[a,b]].sort((x,y)=>x[0]-y[0]).forEach(x=>{const z=o[o.length-1]; if(z&&x[0]<=z[1]) z[1]=Math.max(z[1],x[1]); else o.push(x.slice());}); (S.hl=S.hl||{})[id]={r:o,at:Date.now()}; save(); } }catch(e){}
+  getSelection().removeAllRanges(); pop.classList.add('hidden'); drawHl(); });
+$('clearHl').addEventListener('click',()=>{ unmark('mark'); const id=X&&hlUnit(); if(id&&S.hl&&S.hl[id]){S.hl[id]={r:[],at:Date.now()};save();} });
 /* lightbox */
 (function(){
   const lb=document.createElement('div'); lb.id='lightbox';
@@ -4516,6 +4592,7 @@ async function enterSupa(){
   if(!sbUser||!sbUser.id){ sbUser=await sbAuth('user'); }
   currentUser=sbUser.id; loadS();
   remoteOk=false; try{ await syncRemote(); }catch(e){}
+  oldExam();
   try{ await loadContent(); }catch(e){ contentFailed(e); }
   save(); updateUser(); hideAuth(); startRoutes(); afterBilling();
 }
@@ -4527,7 +4604,7 @@ async function retryContent(){
   retrying=false;
 }
 window.addEventListener('online',retryContent);
-function logout(){routeOn=false;stopCards(true);pushDraft();clearTimeout(routeT);setsOf={s1:'',s3:''};$('search').value='';query='';try{history.replaceState(null,'',redirectURL())}catch(e){}document.title='Prognosis Prep: GAMSAT practice questions';try{if(sbSess)sbAuth('logout',{}).catch(()=>{})}catch(e){}clearTimeout(sbRefreshTimer);try{localStorage.removeItem(SKEY);sessionStorage.removeItem(SKEY);localStorage.removeItem(CKEY);localStorage.removeItem(RKEY);localStorage.removeItem('casper-aikey');}catch(e){}currentUser=null;sbSess=null;sbUser=null;S={a:{},f:{},mode:'tutor'};dropDraft();[U,SCI,S2THEMES.A,S2THEMES.B,S2BANK.A,S2BANK.B,CASES,CASPER_SETS,MMI].forEach(a=>{a.length=0;});rebuildIndex();ACCESS={access:false,totals:{}};PDFOK=new Set();$('authEmail').value='';$('authPass').value='';setAuthMode('login');showLanding();}
+function logout(){flushAll();routeOn=false;stopCards(true);clearTimeout(dbWriteTimer);clearTimeout(retryT);saveSeq=sentSeq=failN=firstWait=pulledAt=0;sending=remoteBusy=remoteOk=false;saveNote(false);clearTimeout(routeT);setsOf={s1:'',s3:''};$('search').value='';query='';try{history.replaceState(null,'',redirectURL())}catch(e){}document.title='Prognosis Prep: GAMSAT practice questions';try{if(sbSess)sbAuth('logout',{}).catch(()=>{})}catch(e){}clearTimeout(sbRefreshTimer);try{localStorage.removeItem(SKEY);sessionStorage.removeItem(SKEY);localStorage.removeItem(CKEY);localStorage.removeItem(RKEY);localStorage.removeItem('casper-aikey');}catch(e){}currentUser=null;sbSess=null;sbUser=null;S={a:{},f:{},mode:'tutor'};dropDraft();[U,SCI,S2THEMES.A,S2THEMES.B,S2BANK.A,S2BANK.B,CASES,CASPER_SETS,MMI].forEach(a=>{a.length=0;});rebuildIndex();ACCESS={access:false,totals:{}};PDFOK=new Set();$('authEmail').value='';$('authPass').value='';setAuthMode('login');showLanding();}
 setAuthMode('login');
 $('authBtn').addEventListener('click',doAuth);
 $('authPass').addEventListener('input',updateMeter);
