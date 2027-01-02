@@ -2040,13 +2040,14 @@ button.userbar{width:100%;text-align:left;font:inherit;color:inherit}
 .fcdlg .fcbtns{display:flex;gap:12px;flex:none;margin-top:16px}.fcbtns .btnk{flex:1;min-height:56px;font-size:19px!important}
 .fcend{margin:auto;text-align:center}.fcend h2{font-size:34px;margin:0 0 10px;outline:0}.fcend p{color:var(--ink2);line-height:1.5;margin:0 0 10px}
 @media(max-width:560px){.fcset{padding:20px}.fcin{padding:22px 20px}.fcfront{font-size:27px}.rs .rsq{font-size:24px}.rsfoot .btnk{flex:1 1 100%}.rs h4 span{margin-left:8px}}
-/* essay: plan beside the writing on wide screens, above it on small ones */
-.writing{display:grid;grid-template-columns:minmax(260px,1fr) 2.2fr;gap:18px}
+/* essay: the plan sits above the writing and grows with what you type */
+.writing{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .writing>div{display:flex;flex-direction:column;min-width:0}.writing textarea{flex:1;min-height:460px;display:block}
 .whd{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}.whd label{font-weight:600;font-size:17.5px;color:var(--ink)}
 .wsaved{color:var(--muted);font-size:17px;text-align:right}
 .wlink{border:0;background:none;padding:10px 0;font:inherit;font-size:17px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.wlink[hidden]{display:none}
-@media(max-width:1000px){.writing{grid-template-columns:1fr;gap:12px}.writing #planBox{min-height:170px}.writing #essayBox{min-height:380px}}
+.writing #planBox{min-height:170px;max-height:60vh;field-sizing:content}
+@media(max-width:1000px){.writing #essayBox{min-height:380px}}
 </style>
 </head>
 <body>
