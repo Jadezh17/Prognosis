@@ -2048,6 +2048,11 @@ button.userbar{width:100%;text-align:left;font:inherit;color:inherit}
 .wlink{border:0;background:none;padding:10px 0;font:inherit;font-size:17px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.wlink[hidden]{display:none}
 .writing #planBox{min-height:170px;max-height:60vh;field-sizing:content}
 @media(max-width:1000px){.writing #essayBox{min-height:380px}}
+.airow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.airow .wsaved{text-align:left}
+.aiout{margin-top:16px;padding-top:18px;border-top:1px solid var(--line);max-width:78ch;scroll-margin-top:90px;outline:0;line-height:1.6;color:var(--ink2);overflow-wrap:anywhere}
+.aiout h3{font-size:20px;margin:26px 0 8px;color:var(--ink)}.aiout p{margin:0 0 10px}.aiout .aiwhen{color:var(--muted)}.aiout :is(ul,ol){margin:0 0 10px;padding-left:22px}.aiout li+li{margin-top:8px}.aiout b{color:var(--ink);font-weight:600}
+.aiscore{display:flex;flex-wrap:wrap;align-items:center;gap:16px 44px;margin-bottom:14px}.aiout .aibig{display:flex;align-items:baseline;gap:12px;margin:0}.aibig b{font-family:var(--disp);font-size:58px;line-height:1}.aibig span{color:var(--muted)}
+.aiscore dl{margin:0;min-width:min(100%,300px)}.aiscore dl div{display:flex;justify-content:space-between;gap:24px}.aiscore dt{color:var(--ink2)}.aiscore dd{margin:0;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -2272,6 +2277,10 @@ button.userbar{width:100%;text-align:left;font:inherit;color:inherit}
             <textarea id="planBox" maxlength="20000" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" placeholder="Jot down your ideas and examples…"></textarea></div>
             <div class="wessay"><div class="whd"><label for="essayBox">Essay</label><span class="wsaved" id="eSaved" role="status"></span></div>
             <textarea id="essayBox" maxlength="60000" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" placeholder="Write your response here…"></textarea></div>
+          </div>
+          <div class="aimark hidden" id="aiMark">
+            <div class="airow"><button type="button" class="btnk" id="aiGo">Mark using AI</button><span class="wsaved" id="aiMsg" role="status"></span></div>
+            <div class="aiout hidden" id="aiOut" tabindex="-1" aria-label="AI feedback"></div>
           </div>
         </div>
         </div>
@@ -3374,13 +3383,13 @@ function practiceWith(key){ const th=allThemes().find(x=>tkey(x)===key); if(!th)
    Kept on this device half a second after each change, and sent to the account every two minutes and whenever the page is left.
    "at" only moves when something changed, so the newest copy wins when two devices differ. */
 const DRAFTGAP=2*60*1000;
-let dPrompt=null, dShown=null, dSent=null;
+let dPrompt=null, dShown=null, dSent=null, dFb=null;
 const clock=()=>new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
 function emptyPrompt(){ const b=$('promptBox'); b.innerHTML='<p class="pempty">Generate a prompt or add your own.</p>'; delete b.dataset.own; delete b.dataset.on; dPrompt=null; }
 function saveDraft(){
   clearTimeout(draftTimer); draftTimer=null; if(!currentUser) return;
-  const d={p:dPrompt,plan:$('planBox').value,text:$('essayBox').value,left:wLeft}, o=S.s2d;
-  if(o?JSON.stringify([o.p,o.plan,o.text,o.left])===JSON.stringify([d.p,d.plan,d.text,d.left]):!d.p&&!d.plan&&!d.text&&d.left===30*60) return;
+  const d={p:dPrompt,plan:$('planBox').value,text:$('essayBox').value,left:wLeft,fb:dFb}, o=S.s2d;
+  if(o?JSON.stringify([o.p,o.plan,o.text,o.left,o.fb||null])===JSON.stringify([d.p,d.plan,d.text,d.left,d.fb]):!d.p&&!d.plan&&!d.text&&d.left===30*60) return;
   d.at=Math.max(Date.now(),o?o.at+1:0); S.s2d=d; dShown=d.at;
   try{localStorage.setItem(pkey(),JSON.stringify(S));localStorage.removeItem(ekey());}catch(e){}
 }
@@ -3399,12 +3408,50 @@ function restoreDraft(){
     dShown=d.at; stopWrite(); const p=d.p; emptyPrompt();
     if(p&&p.own){ const m=myPrompts().find(x=>x.id===p.own); if(m) useOwn(m); } else if(p&&p.key){ const th=allThemes().find(x=>tkey(x)===p.key); if(th) buildPrompt(th,p.q); } else if(p&&p.c) buildBankPrompt(p.task,p);
     if(!dPrompt) dPrompt=p||null;
-    box.value=d.text||''; $('planBox').value=d.plan||''; wLeft=d.left>=0?d.left:30*60; paintTimer(); $('startWrite').textContent=wLeft<30*60&&wLeft>0?'Resume':'Start timer';
+    box.value=d.text||''; $('planBox').value=d.plan||''; dFb=d.fb||null; wLeft=d.left>=0?d.left:30*60; paintTimer(); $('startWrite').textContent=wLeft<30*60&&wLeft>0?'Resume':'Start timer';
   }
-  countWords(); planBtn();
+  countWords(); planBtn(); showMark();
 }
 /* signing out: leave nothing of this account on the page */
-function dropDraft(){ clearTimeout(draftTimer); draftTimer=null; dShown=dSent=null; s2task='A'; emptyPrompt(); resetWrite(); $('essayBox').value=$('planBox').value=''; $('eSaved').textContent=''; $('taskSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.task==='A')); countWords(); planBtn(); }
+function dropDraft(){ clearTimeout(draftTimer); draftTimer=null; dShown=dSent=null; s2task='A'; emptyPrompt(); resetWrite(); $('essayBox').value=$('planBox').value=''; $('eSaved').textContent=''; $('taskSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.task==='A')); countWords(); planBtn(); dFb=null; $('aiMsg').textContent=''; showMark(); }
+/* ---- AI marking: super user only. The mark-essay function checks that again and holds the key. ---- */
+const essayId=t=>{let h=0;for(const c of t.trim())h=(h*31+c.charCodeAt(0))|0;return h;};
+/* turns the feedback's simple Markdown into safe HTML */
+function mdLite(t){
+  const il=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(“"])\*(?!\s)([^*]+?)\*/g,'$1<em>$2</em>'); let out='', list='', para=[];
+  const endP=()=>{if(para.length){out+=`<p>${para.map(il).join('<br>')}</p>`;para=[];}}, endL=()=>{if(list){out+=`</${list}>`;list='';}};
+  String(t).replace(/\r/g,'').split('\n').forEach(l=>{ let m;
+    if(!l.trim()){endP();}
+    else if(m=l.match(/^#{1,4}\s+(.*)/)){endP();endL();out+=`<h3>${il(m[1])}</h3>`;}
+    else if(/^\s*(-{3,}|\*{3,})\s*$/.test(l)){endP();endL();}
+    else if(m=l.match(/^\s*(?:[-*•]|(\d+)[.)])\s+(.*)/)){endP();const k=m[1]?'ol':'ul';if(list!==k){endL();out+=k==='ol'&&+m[1]>1?`<ol start="${+m[1]}">`:`<${k}>`;list=k;}out+=`<li>${il(m[2])}</li>`;}
+    else if(list&&/^\s{2,}\S/.test(l)){out=out.replace(/<\/li>$/,`<br>${il(l.replace(/^\s*>?\s*/,''))}</li>`);}
+    else{endL();para.push(l.replace(/^\s*>\s?/,''));} });
+  endP();endL(); return out;
+}
+function showMark(){
+  const on=isAdmin(); $('aiMark').classList.toggle('hidden',!on); const o=$('aiOut'), has=on&&!!dFb; o.classList.toggle('hidden',!has); if(!has){o.innerHTML='';return;}
+  const old=dFb.id!==essayId($('essayBox').value), n={}; 
+  const body=dFb.t.replace(/^\W*(MARK|THOUGHT|EXPRESSION)\W+(\d{1,3})(?:\s*\/\s*100)?\W*$/gm,(m,k,v)=>{n[k]=Math.min(100,+v);return '';});
+  const sub=(k,l)=>n[k]>=0?`<div><dt>${l}</dt><dd>${n[k]}</dd></div>`:'';
+  o.innerHTML=(n.MARK>=0?`<div class="aiscore"><p class="aibig"><b>${n.MARK}</b><span>out of 100, estimated</span></p><dl>${sub('THOUGHT','Thought and Content')}${sub('EXPRESSION','Organisation and Expression')}</dl></div>`:'')+`<p class="muted aiwhen">Marked ${new Date(dFb.at).toLocaleString([],{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}.${old?' You’ve changed the essay since.':''}</p>${mdLite(body)}`;
+}
+let marking=false;
+async function markEssay(){
+  if(marking||!isAdmin()) return; const text=$('essayBox').value.trim(), msg=$('aiMsg'), go=$('aiGo'), who=currentUser;
+  if(text.split(/\s+/).length<50){msg.textContent='Write at least 50 words first.';return;}
+  const P=$('promptBox'), prompt=P.dataset.on?[...P.querySelectorAll('blockquote,.pinstr')].map(x=>x.innerText.trim()).join('\n\n'):'';
+  marking=true; go.disabled=true; go.textContent='Marking…'; msg.textContent='This can take a minute.'; pushDraft();
+  let err='';
+  try{
+    const call=()=>fetch(SUPA_URL+'/functions/v1/mark-essay',{method:'POST',headers:{'apikey':SUPA_KEY,'Authorization':'Bearer '+sbSess.access_token,'Content-Type':'application/json'},body:JSON.stringify({task:s2task,prompt,essay:text})});
+    let r=await call(); if(r.status===401&&await refreshSess()) r=await call();
+    const j=await r.json().catch(()=>({})); if(who!==currentUser) return;
+    if(r.ok&&j.text){ dFb={t:j.text.slice(0,20000),at:Date.now(),id:essayId(text)}; saveDraft(); save(); showMark(); $('aiOut').focus({preventScroll:true}); $('aiOut').scrollIntoView({block:'start',behavior:'smooth'}); }
+    else err=({nokey:'AI marking needs an Anthropic API key. Add ANTHROPIC_API_KEY to the Supabase function secrets.',badkey:'The Anthropic API key isn’t working. Check it in Supabase.',credit:'Your Anthropic account is out of credit.',busy:'The AI is busy or took too long. Try again in a minute.',long:'That essay is too long to mark.',short:'Write at least 50 words first.',forbidden:'Only the super user can use AI marking.'})[j.error]||'Couldn’t mark your essay. Try again.';
+  }catch(e){ err='Couldn’t reach the server. Check your connection and try again.'; }
+  finally{ marking=false; go.disabled=false; go.textContent='Mark using AI'; if(who===currentUser) msg.textContent=err; }
+}
 function planBtn(){ $('planOutline').hidden=!!$('planBox').value.trim(); }
 setInterval(pushDraft,DRAFTGAP);
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') pushDraft(); });
@@ -3414,10 +3461,11 @@ window.addEventListener('pagehide',pushDraft);
   const gp=$('genPrompt'); if(gp) gp.addEventListener('click',newPrompt);
   const sw=$('startWrite'); if(sw) sw.addEventListener('click',startWrite);
   const rw=$('resetWrite'); if(rw) rw.addEventListener('click',resetWrite);
-  const cl=$('clearEssay'); if(cl) cl.addEventListener('click',async()=>{if(!$('essayBox').value&&!$('planBox').value)return;if(!await ask({title:'Clear your plan and essay?',body:'The text is deleted and can’t be brought back.',ok:'Clear',danger:true}))return;$('essayBox').value=$('planBox').value='';countWords();planBtn();$('eSaved').textContent='';saveDraft();save();});
+  const cl=$('clearEssay'); if(cl) cl.addEventListener('click',async()=>{if(!$('essayBox').value&&!$('planBox').value)return;if(!await ask({title:'Clear your plan and essay?',body:'The text is deleted and can’t be brought back.',ok:'Clear',danger:true}))return;$('essayBox').value=$('planBox').value='';countWords();planBtn();$('eSaved').textContent='';dFb=null;$('aiMsg').textContent='';showMark();saveDraft();save();});
   const typed=()=>{clearTimeout(draftTimer);draftTimer=setTimeout(saveDraft,500);};
   $('essayBox').addEventListener('input',()=>{countWords();typed();});
   $('planBox').addEventListener('input',()=>{planBtn();typed();});
+  $('aiGo').addEventListener('click',markEssay);
   $('planOutline').addEventListener('click',()=>{const b=$('planBox');b.value='My answer: \n\nExample 1: \nWhat it shows: \n\nExample 2: \nWhat it shows: \n\nWhy I might be wrong: \n\nHow I’ll end: ';planBtn();typed();b.focus();b.setSelectionRange(11,11);b.scrollTop=0;});
   const s2sub=$('s2sub'); if(s2sub) s2sub.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;showPage('s2');setSub('s2',b.dataset.sub);});
   const res=$('s2res');
@@ -4607,7 +4655,7 @@ $('logoutBtn').addEventListener('click',logout);
 <ul>
 <li><strong>Camera and microphone.</strong> The site only uses your camera and microphone after you allow it in your browser, and only during video practice. Recordings are kept in your browser’s memory on your own device so you can replay them. They are <strong>never uploaded</strong> to us or stored on our servers, and they are cleared when you close or reload the page. You can turn off access in your browser settings at any time.</li>
 <li><strong>Speech-to-text.</strong> If you use voice typing, your browser’s built-in speech recognition turns your speech into text. In some browsers (for example Google Chrome) the audio is sent to the browser maker’s own service to be transcribed, under that company’s privacy policy. We never receive the audio. The resulting text is treated like typed answers.</li>
-<li><strong>AI feedback.</strong> If you ask for AI marking of a typed Casper answer, the scenario, question and your answer are sent to Anthropic (the maker of Claude) to generate feedback. If you enter your own Anthropic API key, it is stored only in your browser and sent only to Anthropic. Don’t include personal details about yourself or others in practice answers.</li>
+<li><strong>AI feedback.</strong> If you ask for AI marking of a typed Casper answer or an essay, the prompt and what you wrote are sent to Anthropic (the maker of Claude) to generate feedback. If you enter your own Anthropic API key, it is stored only in your browser and sent only to Anthropic. Don’t include personal details about yourself or others in practice answers.</li>
 </ul>
 
 <h2>4. Storage in your browser</h2>
