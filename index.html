@@ -2053,6 +2053,7 @@ button.userbar{width:100%;text-align:left;font:inherit;color:inherit}
 .aiout h3{font-size:20px;margin:26px 0 8px;color:var(--ink)}.aiout p{margin:0 0 10px}.aiout .aiwhen{color:var(--muted)}.aiout :is(ul,ol){margin:0 0 10px;padding-left:22px}.aiout li+li{margin-top:8px}.aiout b{color:var(--ink);font-weight:600}
 .aiscore{display:flex;flex-wrap:wrap;align-items:center;gap:16px 44px;margin-bottom:14px}.aiout .aibig{display:flex;align-items:baseline;gap:12px;margin:0}.aibig b{font-family:var(--disp);font-size:58px;line-height:1}.aibig span{color:var(--muted)}
 .aiscore dl{margin:0;min-width:min(100%,300px)}.aiscore dl div{display:flex;justify-content:space-between;gap:24px}.aiscore dt{color:var(--ink2)}.aiscore dd{margin:0;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:370px){.efoot{gap:5px;padding:10px 8px}.efoot .btnk.sm{padding:9px 9px!important}}
 </style>
 </head>
 <body>
@@ -2366,7 +2367,7 @@ button.userbar{width:100%;text-align:left;font:inherit;color:inherit}
         <h2 class="sectitle" id="s3prac">
           <span>Practice</span>
           <div class="controls">
-            <span class="muted" style="font-size:16px">Answers are marked as you go</span>
+            <span class="muted" style="font-size:16px">Press Mark to check each answer</span>
           </div>
         </h2>
         <div class="topics" id="s3topics"></div>
@@ -2716,10 +2717,11 @@ button.userbar{width:100%;text-align:left;font:inherit;color:inherit}
   </div>
   <div class="efoot">
     <button class="xbtn flagbtn" id="flagBtn" title="Flag">⚑</button>
-    <span class="kbd">A–D choose · Enter next · ← → move · F flag</span>
+    <span class="kbd">A–D choose · M mark · Enter next · ← → move · F flag</span>
     <span class="sp"></span>
     <button class="btnk ghost sm" id="prevBtn" aria-label="Previous question">← <span class="plbl">Previous</span></button>
-    <button class="btnk sm" id="mainBtn">Check answer</button>
+    <button class="btnk sm" id="markBtn" type="button">Mark</button>
+    <button class="btnk sm" id="mainBtn">Next →</button>
     <button class="btnk ghost sm" id="endBtn">End</button>
   </div>
 </div>
@@ -4064,11 +4066,11 @@ const exKey=()=>pkey()+'::exam';
 function savedExam(){try{const e=JSON.parse(localStorage.getItem(exKey())||'null');return e&&Array.isArray(e.ids)&&e.ids.length&&e.left>0?e:null;}catch(e){return null;}}
 function dropExam(){try{localStorage.removeItem(exKey())}catch(e){}}
 function saveExam(){if(!X||X.mode!=='exam'||X.ended||!X.limit||!currentUser) return; const left=Math.max(0,Math.round(X.limit-(Date.now()-X.t0)/1000));
-  try{localStorage.setItem(exKey(),JSON.stringify({ids:X.ids,title:X.title,i:X.i,left,limit:X.limit,picked:X.picked,struck:X.struck,paper:X.paper||null}))}catch(e){}}
+  try{localStorage.setItem(exKey(),JSON.stringify({ids:X.ids,title:X.title,i:X.i,left,limit:X.limit,picked:X.picked,struck:X.struck,marked:[...X.marked],paper:X.paper||null}))}catch(e){}}
 window.addEventListener('pagehide',saveExam);
 async function okToReplaceExam(){const e=savedExam(); if(!e) return true; if(!await ask({title:'Start a new exam?',body:`You haven’t finished “${e.title}”. Starting a new one discards it.`,ok:'Start new',cancel:'Go back',danger:true})) return false; dropExam(); return true;}
 function resumeExam(){const e=savedExam(); if(!e) return; if(!e.ids.every(id=>QX[id])){toast('Those questions are still loading. Try again in a moment.');return;}
-  start(e.ids,e.title,'exam'); X.limit=e.limit; X.t0=Date.now()-(e.limit-e.left)*1000; X.i=Math.min(e.i||0,e.ids.length-1); X.picked=Object.assign({},e.picked); X.struck=e.struck||{}; X.paper=e.paper||null; lastUnit=null; show(); tick();}
+  start(e.ids,e.title,'exam'); X.limit=e.limit; X.t0=Date.now()-(e.limit-e.left)*1000; X.i=Math.min(e.i||0,e.ids.length-1); X.picked=Object.assign({},e.picked); X.struck=e.struck||{}; X.marked=new Set(e.marked||[]); X.paper=e.paper||null; lastUnit=null; show(); tick();}
 function renderResume(){const el=$('resumeBox'); if(!el) return; const e=savedExam(); el.classList.toggle('hidden',!e); if(!e){el.innerHTML='';return;}
   const ready=e.ids.every(id=>QX[id]), m=Math.ceil(e.left/60);
   el.innerHTML=`<div><b>Unfinished: ${esc(e.title)}</b><span>${Object.keys(e.picked||{}).length} of ${plural(e.ids.length,'question')} answered, ${hm(m)} left</span></div><div class="pbtns"><button class="btnk sm" type="button" data-exres="go"${ready?'':' disabled'}>${ready?'Resume':pvState==='loading'?'Loading…':'Not available'}</button><button class="btnk ghost sm" type="button" data-exres="drop">Discard</button></div>`;}
@@ -4079,12 +4081,13 @@ function closeQuiz(back){clearInterval(timerH);X=null;lastUnit=null;$('exam').cl
 /* Returns true if the quiz was closed. */
 async function leaveQuiz(back){
   if(X&&X.mode==='exam'&&!X.ended){ const XX=X; if(!await ask({title:'Leave this timed exam?',body:'Your answers and the time left are saved. You can resume it from Home.',ok:'Save and leave',cancel:'Keep going'})) return false; if(X!==XX) return false; if(!X.ended) saveExam(); }
+  if(X&&X.mode==='tutor') markRest();
   if(X) closeQuiz(back); return true;
 }
 function start(ids,title,modeOverride,defView){
   flushRoute(); if(!(history.state&&history.state.quiz)) history.pushState({quiz:1},'');
   document.title=title+' · Prognosis Prep';
-  X={seen:new Set(),ids,title,i:0,t0:Date.now(),mode:modeOverride||S.mode,picked:{},struck:{},view:{},defView:defView||null,ended:false};
+  X={seen:new Set(),marked:new Set(),ids,title,i:0,t0:Date.now(),mode:modeOverride||S.mode,picked:{},struck:{},view:{},defView:defView||null,ended:false};
   ids.forEach(id=>{if(S.a[id]) X.picked[id]=S.a[id].c});
   const firstOpen=ids.findIndex(id=>!S.a[id]); X.i=firstOpen<0?0:firstOpen;
   $('home').classList.add('hidden');$('summary').classList.add('hidden');$('exam').classList.remove('hidden');
@@ -4095,7 +4098,7 @@ function start(ids,title,modeOverride,defView){
 function tick(){if(!X)return;let s=Math.floor((Date.now()-X.t0)/1000);const el=$('eTimer');if(s%5===0)saveExam();
   if(X.limit){s=Math.max(0,X.limit-s);el.style.color=s<=0?'#dc2626':s<=60?'#d97706':'';if(s<=0&&!X.ended){el.textContent='00:00';end();return;}} else el.style.color='';
   el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
-function revealed(id){const a=S.a[id];return !!a && a.ok!==undefined && QX[id].q.key!=null && (X.mode==='tutor'||X.ended)}
+function revealed(id){const a=S.a[id];return !!a && a.ok!==undefined && QX[id].q.key!=null && (X.mode==='tutor'||X.ended||X.marked.has(id))}
 function strip(){
   let h='',prevU=null;
   X.ids.forEach((id,k)=>{const {u}=QX[id];const a=S.a[id];let cls='qn';
@@ -4106,7 +4109,7 @@ function strip(){
 $('qstrip').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){X.i=+b.dataset.k;show()}});
 let lastUnit=null;
 function show(){
-  const id=X.ids[X.i], {u,q,i}=QX[id];
+  const id=X.ids[X.i], {u,q,i}=QX[id], moved=X.at!==X.i, newText=lastUnit!==u.id; X.at=X.i;
   $('ePos').textContent=`Question ${X.i+1} of ${X.ids.length}`;
   if(lastUnit!==u.id){
     lastUnit=u.id;
@@ -4131,15 +4134,20 @@ function show(){
     if(st[L]&&!rev) cls+=' struck';
     h+=`<div style="display:flex;gap:4px;align-items:flex-start"><button class="${cls}" data-l="${L}" ${rev?'disabled':''}><span class="L">${L}</span><span class="tx">${q.opts[k]}</span>${tag?`<span class="tag">${tag}</span>`:''}</button>${rev?'':`<button class="strike" data-s="${L}" title="Cross out ${L}">✕</button>`}</div>`});
   h+='</div>';
-  if(rev){ const okv=q.key?a.c===q.key:!!a.ok; h+=`<div class="verdict ${okv?'ok':'bad'}">${okv?'Correct':'Incorrect — the answer is '+q.key}</div><div class="expl"><h2>Explanation</h2>${cueify(q.exp)}</div><button class="minibtn" data-reset style="margin-top:12px">↺ Reset this question</button>`; }
+  if(rev){ const okv=q.key?a.c===q.key:!!a.ok; h+=`<div class="verdict ${okv?'ok':'bad'}" role="status">${okv?'Correct':'Incorrect. The answer is '+q.key}</div><div class="expl"><h2>Explanation</h2>${cueify(q.exp)}</div>${X.mode==='exam'&&!X.ended?'':'<button class="minibtn" data-reset style="margin-top:12px">↺ Reset this question</button>'}`; }
   if(q.yours&&q.yours!==q.key) h+=`<p class="prev">You previously chose ${q.yours}.</p>`;
   $('qpane').innerHTML=h; $('rightPane').scrollTop=0; applyCue();
   $('flagBtn').classList.toggle('on',!!S.f[id]);
   $('prevBtn').disabled=X.i===0;
   const last=X.i===X.ids.length-1;
-  if(X.mode==='tutor'&&!rev){ const pend=!!pendingGrades[id]; $('mainBtn').textContent=pend?'Checking…':'Pick an answer'; $('mainBtn').disabled=true }
-  else { $('mainBtn').textContent=last?'Finish':'Next →'; $('mainBtn').disabled=false }
+  /* Mark shows right or wrong for this question. Untimed it is the main button; in a timed exam, moving on is. */
+  const wait=!!pendingGrades[id]&&(X.mode==='tutor'||X.marked.has(id)), mk=$('markBtn'), first=X.mode==='tutor'&&!rev;
+  mk.classList.toggle('hidden',rev); mk.textContent=wait?'Marking…':'Mark'; mk.disabled=wait||!picked; mk.classList.toggle('ghost',!first);
+  $('mainBtn').textContent=last?'Finish':'Next →'; $('mainBtn').disabled=false; $('mainBtn').classList.toggle('ghost',first);
   strip(); saveExam();
+  /* on a phone the passage and question share one scroll: start at the passage if it's new, otherwise at the question */
+  const eb=$('ebody'); if(moved&&eb.scrollHeight>eb.clientHeight+1) eb.scrollTop=newText?0:eb.scrollTop+$('rightPane').getBoundingClientRect().top-eb.getBoundingClientRect().top;
+  if(rev&&X.look===id){ X.look=null; const v=$('qpane').querySelector('.verdict'); if(v) v.scrollIntoView({block:'center'}); }  /* bring right or wrong into view */
 }
 $('viewSeg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const {u}=QX[X.ids[X.i]];X.view[u.id]=b.dataset.v;lastUnit=null;show()});
 $('qpane').addEventListener('click',e=>{
@@ -4150,17 +4158,21 @@ $('qpane').addEventListener('click',e=>{
   const o=e.target.closest('.opt[data-l]'); if(!o||o.disabled) return;
   choose(o.dataset.l);
 });
-function choose(L){const id=X.ids[X.i]; if(revealed(id)||pendingGrades[id]) return; X.picked[id]=L; record(id,L); show()}  /* tutor mode marks each answer straight away; exam mode records silently until the end */
+function choose(L){const id=X.ids[X.i]; if(revealed(id)||pendingGrades[id]) return; X.picked[id]=L; if(X.mode==='exam'&&!X.ended) record(id,L); show()}  /* a timed exam keeps each answer as it goes; untimed, nothing counts until it is marked */
+function mark(){ const id=X.ids[X.i], L=X.picked[id]; if(!L||revealed(id)) return; X.marked.add(id); X.look=id; const a=S.a[id];
+  if(!pendingGrades[id]&&!(a&&a.c===L&&a.ok!==undefined&&QX[id].q.key!=null)) record(id,L);
+  show(); }
+/* answers picked but never marked are marked when you finish or leave */
+function markRest(){ X.ids.forEach(id=>{const a=S.a[id]; if(X.picked[id]&&!pendingGrades[id]&&!(a&&a.ok!==undefined)) record(id,X.picked[id]);}); }
 function record(id,L){X.seen.add(id); S.a[id]={c:L,t:Date.now()}; save(); return gradeQ(id,L);}
 let pendingCue=null;
 function cueClick(phrase){ const id=X.ids[X.i], {u}=QX[id]; pendingCue=phrase; const cur=X.view[u.id]||(u.orig&&u.orig.length?X.defView:null)||u.view||'text'; if(cur==='page'&&u.orig&&u.orig.length){ X.view[u.id]='text'; lastUnit=null; show(); } else { applyCue(); } }
 function applyCue(){ if(!pendingCue) return; const phrase=pendingCue; pendingCue=null; const stim=$('stim'); if(!stim) return; stim.querySelectorAll('mark.cuehi').forEach(function(m){var p=m.parentNode; while(m.firstChild)p.insertBefore(m.firstChild,m); p.removeChild(m); if(p.normalize)p.normalize();}); const norm=function(x){return x.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\s+/g,' ').toLowerCase();}; const target=norm(phrase).trim(); if(!target) return false; var pat=target.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+').replace(/'/g,'[\u2018\u2019\x27]').replace(/"/g,'[\u201c\u201d"]'); var re; try{re=new RegExp(pat,'i');}catch(e){return false;} var walk=document.createTreeWalker(stim,NodeFilter.SHOW_TEXT,null),node; while(node=walk.nextNode()){ var m=re.exec(node.nodeValue); if(m){ var r=document.createRange(); r.setStart(node,m.index); r.setEnd(node,m.index+m[0].length); var mk=document.createElement('mark'); mk.className='cuehi'; try{ r.surroundContents(mk); mk.scrollIntoView({block:'center'}); }catch(e){} return true; } } return false; }
 function main(){
-  const id=X.ids[X.i];
-  if(X.mode==='tutor'&&!revealed(id)){ if(!X.picked[id]||pendingGrades[id]) return; record(id,X.picked[id]); show(); return }
   if(X.i<X.ids.length-1){X.i++;show()} else end();
 }
 $('mainBtn').addEventListener('click',main);
+$('markBtn').addEventListener('click',()=>{mark();const b=$('mainBtn');if(X&&revealed(X.ids[X.i]))b.focus({preventScroll:true});});
 $('prevBtn').addEventListener('click',()=>{if(X.i>0){X.i--;show()}});
 $('flagBtn').addEventListener('click',()=>{const id=X.ids[X.i]; if(S.f[id]) delete S.f[id]; else S.f[id]=1; save(); show()});
 $('endBtn').addEventListener('click',async()=>{ if(X.mode==='exam'&&!X.ended){ const XX=X, un=X.ids.filter(id=>!X.picked[id]).length; if(!await ask({title:'End the exam and see results?',body:un?`${plural(un,'question is','questions are')} unanswered and will count as incorrect.`:'You’ve answered every question.',ok:'End exam',cancel:'Keep going'})) return; if(X!==XX||X.ended) return; } end()});
@@ -4169,7 +4181,7 @@ async function end(){
   const used=X.limit?Math.min(X.limit,Math.round((Date.now()-X.t0)/1000)):Math.floor((Date.now()-X.t0)/1000), first=!X.ended; if(first) X.secs=used;
   X.ended=true; clearInterval(timerH); document.querySelectorAll('dialog[open]').forEach(d=>d.close()); if(X.mode==='exam') dropExam();
   const XX=X, exam=X.mode==='exam';
-  if(exam&&first) X.ids.forEach(id=>{const a=S.a[id]; if(X.picked[id]&&!pendingGrades[id]&&!(a&&a.ok!==undefined)) record(id,X.picked[id]);});  /* anything that couldn't be marked at the time */
+  if(first||!exam) markRest();
   const pend=Object.values(pendingGrades); if(pend.length){ $('mainBtn').textContent='Marking…'; $('mainBtn').disabled=true; await Promise.allSettled(pend); if(X!==XX) return; }
   const ids=X.ids, marked=id=>S.a[id]&&S.a[id].ok!==undefined, good=l=>l.filter(id=>marked(id)&&S.a[id].ok).length, pct=(a,b)=>b?Math.round(100*a/b):0;
   if(exam&&!X.blanks) X.blanks=new Set(ids.filter(id=>!X.picked[id]));  /* left blank when time was up: answering them while reviewing doesn't change the score */
@@ -4197,7 +4209,8 @@ document.addEventListener('keydown',e=>{
   const k=e.key.toUpperCase();
   if('ABCD'.includes(k)&&k.length===1){choose(k);e.preventDefault()}
   else if('1234'.includes(k)&&k.length===1){choose('ABCD'['1234'.indexOf(k)]);e.preventDefault()}
-  else if(e.key==='Enter'){main();e.preventDefault()}
+  else if(k==='M'){mark();e.preventDefault()}
+  else if(e.key==='Enter'){ if(document.activeElement===$('markBtn')||X.mode==='tutor'&&X.picked[X.ids[X.i]]&&!revealed(X.ids[X.i])) mark(); else main(); e.preventDefault()}
   else if(e.key==='ArrowRight'){if(X.i<X.ids.length-1){X.i++;show()}}
   else if(e.key==='ArrowLeft'){if(X.i>0){X.i--;show()}}
   else if(k==='F'){$('flagBtn').click()}
