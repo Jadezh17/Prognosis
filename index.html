@@ -3207,13 +3207,13 @@ function renderPaperBox(boxId,cntId,sec){
   const list=PAPERS.filter(p=>(p.sec||1)===sec).map(p=>({p,ids:paperIds(p)})).filter(x=>x.ids.length);
   $(cntId).textContent=list.length+(list.length===1?' paper':' papers');
   box.innerHTML=list.map(({p,ids})=>{const r=(S.papers||{})[p.id];
-    const un=examList().find(e=>e.key===p.id); return `<div class="paper"><b>${esc(p.name)}</b><small>${ids.length} questions<br>${hm(paperMins(ids.length,p))}</small><small class="pscore">${un?exBar(un):r?`Last score ${r.ok}/${r.n}`:'Not sat yet'}</small><div class="pbtns">${un?`<button class="fpill" type="button" data-exres="go" data-exkey="${p.id}">Resume</button>`:''}<button class="fpill" type="button" data-paper="${p.id}">${un?'Start again':r?'Sit again':'Start'}</button>${r?`<button class="fpill" type="button" data-paperrev="${p.id}">Review</button>`:''}</div></div>`;}).join('')+(pvState==='loading'?'<div class="empty">Loading your GAMSAT practice tests…</div>':pvState==='error'?'<div class="empty">Couldn’t load your GAMSAT practice tests. Refresh the page to try again.</div>':list.length?'':'<div class="empty">No papers yet.</div>');
+    const un=examList().find(e=>e.key===p.id); return `<div class="paper"><b>${esc(p.name)}</b><small>${ids.length} questions<br>${hm(paperMins(ids.length,p))}</small><small class="pscore">${un?exBar(un):r?`Last score ${r.ok}/${r.n}`:'Not sat yet'}</small><div class="pbtns">${un?`<button class="fpill" type="button" data-exres="go" data-exkey="${p.id}">Resume</button>`:`<button class="fpill" type="button" data-paper="${p.id}">${r?'Sit again':'Start'}</button>`}${r?`<button class="fpill" type="button" data-paperrev="${p.id}">Review</button>`:''}</div></div>`;}).join('')+(pvState==='loading'?'<div class="empty">Loading your GAMSAT practice tests…</div>':pvState==='error'?'<div class="empty">Couldn’t load your GAMSAT practice tests. Refresh the page to try again.</div>':list.length?'':'<div class="empty">No papers yet.</div>');
 }
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-paper],[data-paperrev]'); if(!b||!isAdmin()) return;
   const p=PAPERS.find(x=>x.id===(b.dataset.paper||b.dataset.paperrev)), ids=p?paperIds(p):[]; if(!ids.length) return;
   if(b.dataset.paperrev){start(ids,p.name+' · review','tutor');return;}
-  if(examList().some(x=>x.key===p.id)&&!await ask({title:`Start ${p.name} from the beginning?`,body:'This replaces your unfinished attempt.',ok:'Start again',cancel:'Go back'})) return;
+  if(examList().some(x=>x.key===p.id)){resumeExam(p.id);return;}
   start(ids,p.name,'exam',null,true); X.limit=paperMins(ids.length,p)*60; X.paper=p.id; tick();
 });
 
