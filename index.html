@@ -599,19 +599,6 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
 .theme .tlbl{font-size:17px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:14px 0 8px}
 .theme .tbody ul{margin:0;padding-left:18px}
 .theme .tbody li{font-size:17.5px;line-height:1.55;color:var(--ink2);margin-bottom:6px}
-.fcgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
-@media(max-width:560px){.fcgrid{grid-template-columns:1fr}}
-.fcard{perspective:1200px;min-height:150px;cursor:pointer;outline:0}
-.fcard:focus-visible .fcface{box-shadow:0 0 0 2px var(--lavink)}
-.fcinner{position:relative;width:100%;min-height:150px;height:100%;transition:transform .5s;transform-style:preserve-3d}
-.fcard.flip .fcinner{transform:rotateY(180deg)}
-.fcface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;justify-content:center}
-.fcfront{background:var(--soft)}
-.fcback{background:color-mix(in srgb,var(--lavink) 12%,var(--panel));border-color:color-mix(in srgb,var(--lavink) 30%,var(--line));transform:rotateY(180deg)}
-.fclabel{font-size:17px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.fcback .fclabel{color:var(--lavink)}
-.fcface p{margin:8px 0;font-size:18px;line-height:1.5;color:var(--ink);flex:1;display:flex;align-items:center}
-.fchint{font-size:17px;color:var(--muted)}
 /* ---- Evidence & Idea Vault ---- */
 .vaulthd{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:26px 2px 4px}
 .vaulttitle h2{font-size:23.5px;font-weight:800;letter-spacing:-.015em}
@@ -2009,6 +1996,50 @@ button.userbar{width:100%;text-align:left;font:inherit;color:inherit}
 }
 @media(max-width:375px){#landing .lphero h1{font-size:34px}.fltseg button{padding:7px;font-size:14.5px}.lpnav .brand .logo{display:none}}
 @media(max-width:560px){.opt{flex-wrap:wrap}.opt .tx{flex:1 1 0;min-width:0}.opt .tag{flex-basis:100%;margin:0;padding-left:44px;text-align:left}}
+/* Section 2 resources and flashcards */
+.resseg{margin:0 0 18px}.resseg button{min-height:40px;font-size:17px!important}
+.topcard.kit{grid-column:1/-1}.kit .chevr{margin-left:auto}.rsmore span{white-space:nowrap}.topbody{padding:6px 22px 24px}
+.rs{padding-top:12px}.rsan,.rseg,.rsqu,.rsmore{max-width:78ch}
+.rs h3{font-size:20px;margin:30px 0 12px;letter-spacing:-.015em}
+.rs h4{font-size:18px;font-weight:650;margin:0 0 6px;line-height:1.35;color:var(--ink)}
+.rs p,.rs li,.rs dd{line-height:1.6;color:var(--ink2);margin:0}
+.rs .rsq{font-family:var(--disp);font-size:27px;line-height:1.25;letter-spacing:-.02em;font-weight:600;color:var(--ink);text-wrap:balance}
+.rsan{margin:0;padding-left:20px}.rsan li+li{margin-top:6px}
+.rsex article{padding:18px 0;border-top:1px solid var(--line)}.rsex article:first-child{border-top:0;padding-top:0}
+.rs h4 span{font-weight:400;color:var(--muted);margin-left:10px}
+.rsex dl,.fcans dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:10px 0 0}
+.rsex dt,.fcans dt{font-weight:600;color:var(--muted);line-height:1.6}.rsex dd,.fcans dd{margin:0}
+.rs .rsal{margin-top:10px;color:var(--muted)}.rsal button{background:none;border:0;padding:4px 0;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rsid,.rskit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px 32px}
+.rs .rsmore{line-height:1.8;padding-top:14px;border-top:1px solid var(--line)}
+@media(min-width:1180px){.rsex{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}.rsex article:nth-child(2){border-top:0;padding-top:0}}
+.rs .rsuse{color:var(--muted);margin-top:4px}
+.rsqu{margin:0;padding:0;border:0;background:none}.rs .rsqu p{font-size:21px;line-height:1.5;color:var(--ink)}.rsqu cite{display:block;font-style:normal;color:var(--muted);margin-top:6px}
+.rseg{margin-top:26px;border-top:1px solid var(--line);padding-top:14px}.rseg summary{cursor:pointer;font-weight:600;padding:6px 0}.rseg p{margin-top:8px}.rs .rseg .muted{color:var(--muted)}
+.rsfoot{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.fcset{max-width:640px;padding:26px}
+.fcstats{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:14px 20px;margin-bottom:24px}.fcstats div{display:flex;flex-direction:column}.fcstats b{font-family:var(--disp);font-size:32px;line-height:1.15;font-weight:600}.fcstats small{font-size:17px;font-weight:400;color:var(--muted)}.fcstats span{color:var(--muted)}
+.fcset .field{margin:0 0 20px}.fcset .field label,.fclab{display:block;font-weight:600;margin-bottom:8px;font-size:17px;color:var(--ink)}
+.fcset select{width:100%;height:48px;padding:0 12px;font:inherit;font-size:17.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.fcpills{display:flex;flex-wrap:wrap;gap:8px}.fcpills .fpill{min-height:44px;font-size:17px;box-shadow:none;color:var(--ink)}.fcpills .fpill[aria-pressed="true"]{background:var(--ink)!important;color:var(--panel)!important;border-color:var(--ink)!important}
+.fcrev{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:16px;cursor:pointer}.fcrev input{width:20px;height:20px;accent-color:var(--ink);flex:none}
+.fcgo{width:100%;min-height:50px}
+.fcdlg{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:max(14px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));background:var(--bg);color:var(--ink);overflow:hidden;font-size:18px}
+.fcdlg[open]{display:flex;flex-direction:column;align-items:center}.fcdlg>*{width:100%;max-width:680px}
+.fctop{display:flex;align-items:center;gap:14px;flex:none;margin-bottom:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fcx{width:44px;height:44px;margin-left:-10px;border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;border-radius:10px;flex:none}.fcx svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.fcbar{flex:1;height:6px;border-radius:99px;background:var(--bar);overflow:hidden}.fcbar i{display:block;height:100%;background:var(--ink);border-radius:99px}
+.fccard{flex:1 1 auto;min-height:0;max-height:620px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;display:flex;cursor:pointer;-webkit-tap-highlight-color:transparent;overscroll-behavior:contain}
+.fcin{margin:auto;width:100%;padding:28px}
+.fcin:not(.bk){text-align:center}
+.fcth{color:var(--muted);margin:0 0 12px;font-size:17px}
+.fcfront{font-family:var(--disp);font-size:31px;line-height:1.25;font-weight:600;letter-spacing:-.02em;margin:0;text-wrap:balance;overflow-wrap:anywhere}.fcfront.sm{font-size:24px;line-height:1.35}
+.bk .fcfront{font-size:24px}.bk .fcfront.sm{font-size:19px;font-weight:500;letter-spacing:0;color:var(--ink2)}
+.fcask{color:var(--muted);margin:18px 0 0}
+.fcans{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);line-height:1.55}.fcans p{margin:0}.fcans ul{margin:0;padding-left:20px}.fcans li+li{margin-top:8px}.fcans dl{margin-top:16px}.fcans .fcbig{font-size:23px;font-weight:600;margin-bottom:10px;line-height:1.35}
+.fcdlg .fcbtns{display:flex;gap:12px;flex:none;margin-top:16px}.fcbtns .btnk{flex:1;min-height:56px;font-size:19px!important}
+.fcend{margin:auto;text-align:center}.fcend h2{font-size:34px;margin:0 0 10px;outline:0}.fcend p{color:var(--ink2);line-height:1.5;margin:0 0 10px}
+@media(max-width:560px){.fcset{padding:20px}.fcin{padding:22px 20px}.fcfront{font-size:27px}.rs .rsq{font-size:24px}.rsfoot .btnk{flex:1 1 100%}.rs h4 span{margin-left:8px}}
 </style>
 </head>
 <body>
@@ -2189,7 +2220,14 @@ button.userbar{width:100%;text-align:left;font:inherit;color:inherit}
 
         <div class="subview" data-view="resources">
         <h2 class="sectitle" id="s2resh"><span>Resources</span><span class="cnt" id="s2cnt"></span></h2>
+        <div class="seg resseg" role="group" aria-label="View"><button type="button" class="on" aria-pressed="true" data-resview="resources">Read</button><button type="button" aria-pressed="false" data-resview="cards">Flashcards</button></div>
         <div id="s2res"></div>
+        </div>
+
+        <div class="subview hidden" data-view="cards">
+        <h2 class="sectitle"><span>Resources</span></h2>
+        <div class="seg resseg" role="group" aria-label="View"><button type="button" aria-pressed="false" data-resview="resources">Read</button><button type="button" class="on" aria-pressed="true" data-resview="cards">Flashcards</button></div>
+        <div id="s2cards"></div>
         </div>
 
         <div class="subview hidden" data-view="practice">
@@ -2745,7 +2783,7 @@ function savedRefresh(){try{const s=JSON.parse(localStorage.getItem(SKEY)||sessi
 async function refreshSess(){const r=savedRefresh();if(!r)return false;try{const s=await sbAuth('token?grant_type=refresh_token',{refresh_token:r.t});storeSess(s,r.remember);return true;}catch(e){return false;}}
 async function sbRest(path,opt){const r=await fetch(SUPA_URL+'/rest/v1/'+path,Object.assign({},opt,{headers:Object.assign({'apikey':SUPA_KEY,'Authorization':'Bearer '+sbSess.access_token,'Content-Type':'application/json'},(opt&&opt.headers)||{})}));const x=await r.text();if(!r.ok)throw new Error('rest '+r.status+' '+x);return x?JSON.parse(x):null;}
 async function loadRemote(){const rows=await sbRest('progress?select=data&user_id=eq.'+encodeURIComponent(sbUser.id));return rows&&rows[0]?rows[0].data:null;}
-function supaSave(){ if(!useSupa||!sbSess||!sbUser) return; const data={a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null,s2:S.s2||{},s2my:S.s2my||{},papers:S.papers||{},cas:S.cas||{}};
+function supaSave(){ if(!useSupa||!sbSess||!sbUser) return; const data={a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null,s2:S.s2||{},s2my:S.s2my||{},papers:S.papers||{},cas:S.cas||{},s2fc:S.s2fc||{}};
   sbRest('progress',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sbUser.id,data,updated_at:new Date().toISOString()})}).catch(async e=>{ if(/\b401\b/.test(String(e))&&await refreshSess()) supaSave(); }); }
 /* ---- paid content: rows come from Supabase; the database only returns free rows or rows the subscription covers ---- */
 /* ---- Plans & pricing ----
@@ -2972,8 +3010,8 @@ document.addEventListener('click',async e=>{
 });
 /* ---- shared database sync (claude.ai runtime); falls back to localStorage ---- */
 let DB=null, dbWriteTimer=null;
-function pushUp(){ if(!DB||!currentUser) return; try{ DB.collection('progress').doc(currentUser).set({a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null,s2:S.s2||{},s2my:S.s2my||{},papers:S.papers||{},cas:S.cas||{},u:Date.now()}).catch(function(){}); }catch(e){} }
-function mergeState(d){ if(!d) return; const loc=S.papers; S.a=Object.assign({},d.a||{},S.a||{}); S.f=Object.assign({},d.f||{},S.f||{}); S.lessons=Object.assign({},d.lessons||{},S.lessons||{}); if(!S.mode&&d.mode)S.mode=d.mode; if(!S.exam&&d.exam)S.exam=d.exam; S.s2=Object.assign({},d.s2||{},S.s2||{}); S.s2my=mergeMine(d.s2my,S.s2my); S.papers=Object.assign({},d.papers||{}); Object.entries(loc||{}).forEach(([k,r])=>{if(!S.papers[k]||r.t>S.papers[k].t)S.papers[k]=r;}); S.cas=Object.assign({},d.cas||{},S.cas||{}); }
+function pushUp(){ if(!DB||!currentUser) return; try{ DB.collection('progress').doc(currentUser).set({a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null,s2:S.s2||{},s2my:S.s2my||{},papers:S.papers||{},cas:S.cas||{},s2fc:S.s2fc||{},u:Date.now()}).catch(function(){}); }catch(e){} }
+function mergeState(d){ if(!d) return; const loc=S.papers; S.a=Object.assign({},d.a||{},S.a||{}); S.f=Object.assign({},d.f||{},S.f||{}); S.lessons=Object.assign({},d.lessons||{},S.lessons||{}); if(!S.mode&&d.mode)S.mode=d.mode; if(!S.exam&&d.exam)S.exam=d.exam; S.s2=Object.assign({},d.s2||{},S.s2||{}); S.s2my=mergeMine(d.s2my,S.s2my); S.papers=Object.assign({},d.papers||{}); Object.entries(loc||{}).forEach(([k,r])=>{if(!S.papers[k]||r.t>S.papers[k].t)S.papers[k]=r;}); S.cas=Object.assign({},d.cas||{},S.cas||{}); const fc=S.s2fc||{}; S.s2fc=Object.assign({},d.s2fc||{}); Object.entries(fc).forEach(([k,c])=>{if(!S.s2fc[k]||c[2]>S.s2fc[k][2])S.s2fc[k]=c;}); }
 function refreshVisible(){ try{ renderVisible(); }catch(e){} }
 async function syncDown(){ if(!DB||!currentUser) return; try{ const snap=await DB.collection('progress').doc(currentUser).get(); if(snap.exists) mergeState(snap.data()); save(); refreshVisible(); }catch(e){} }
 (async function(){ if(useSupa) return; try{ if(window.claude&&claude.use){ DB=await claude.use('db'); } }catch(e){ DB=null; } if(DB&&currentUser) syncDown(); })();
@@ -3158,21 +3196,35 @@ const S2CATICON={
  'Intra-personal':"<svg viewBox='0 0 24 24'><path d='M12 20S4 15 4 9.2A3.5 3.5 0 0 1 12 7a3.5 3.5 0 0 1 8 2.2C20 15 12 20 12 20z'/></svg>"};
 const S2CATCLS={'Socio-cultural':'ic-nonfic','Inter-personal':'ic-argue','Individual':'ic-hum','Intra-personal':'ic-fiction'};
 const S2THEMES={A:[],B:[]};  /* loaded from the database after sign-in */
-/* ---- Evidence & Idea Vault ---- */
-let s2view='map', s2practice=false;
-const s2open=new Set(), s2flip=new Set();
+/* ---- Resources: what to read and remember for each theme ---- */
+const s2open=new Set();
 function allThemes(){return S2THEMES.A.concat(S2THEMES.B);}
 function tkey(th){return th.c+'|'+th.t;}
 function taskOf(th){return (th.c==='Socio-cultural'||th.c==='Inter-personal')?'A':'B';}
-function flipGrid(th){
-  const cards=th.fc.map(p=>`<div class="fcard" tabindex="0" role="button" aria-label="Flashcard — tap to flip"><div class="fcinner"><div class="fcface fcfront"><span class="fclabel">Evidence</span><p>${esc(p[0])}</p><span class="fchint">tap to flip ↻</span></div><div class="fcface fcback"><span class="fclabel">${esc(p[1])}</span><p>${esc(p[2])}</p><span class="fchint">tap to flip ↻</span></div></div></div>`).join('');
-  return `<div class="fcgrid">${cards}</div>`;
-}
-function mapRows(th){
-  return th.fc.map(p=>`<div class="maprow"><div class="evbox"><p>${esc(p[0])}</p></div><span class="maparrow"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><div class="ideabox${s2practice?' blur':''}" data-idea tabindex="0"><p><b>${esc(p[1])}:</b> ${esc(p[2])}</p></div></div>`).join('');
-}
+/* How the essays are marked and built. General advice, so it lives here and not in the database. */
+const S2KIT=[
+ ['What are the essays marked on?',['What you say: how good your thinking is, and how well you develop it from the comments.','How you say it: clear structure, and language that is controlled and exact.']],
+ ['How should you split 30 minutes?',['5 minutes: read all the comments, pick one question, choose two examples.','22 minutes: write.','3 minutes: fix sentences. Don’t add new ideas.']],
+ ['What do you do with the comments before you write?',['Turn the theme into a question people really disagree about.','Answer it in one sentence. That is your position.','A prepared essay that ignores the comments scores badly, so bend your examples to fit them.']],
+ ['How do you open?',['Start with one specific case or moment, then say what it makes you ask.','Skip dictionary definitions and “since the dawn of time”.']],
+ ['What goes in a body paragraph?',['One claim.','One example, told in two sentences.','What it shows.','Where it stops being true.']],
+ ['What makes an example earn marks?',['One exact detail, such as a name, a number or an object.','Then spend longer on what it means than on what happened.','An example nobody else will use beats a famous one used lightly.']],
+ ['How do you show deeper thinking?',['Give the best reason you might be wrong, then say what survives it.','Separate two things people confuse, such as legal and right, or alone and lonely.']],
+ ['How do you end?',['Answer your question again, changed by what you worked out on the way.','Don’t summarise. Don’t add a new example.']],
+ ['How do Task A and Task B differ?',['Task A gives comments on a social or cultural issue. An argued position suits it.','Task B is more personal. Reflect on an experience and what it taught you.','Neither has a required form.']]];
 function topicBody(th){
-  return `<div class="topbodyin mapping"><div class="mapcols"><span class="mcolh">Evidence</span><span></span><span class="mcolh">How to use it</span></div>${mapRows(th)}<div class="idfoot"><button class="miniuse" data-use="${esc(tkey(th))}">Write an essay on this theme</button></div></div>`;
+  const key=tkey(th), all=allThemes(), more=all.flatMap(t=>t.ex.filter(e=>(e[5]||[]).includes(th.t)).map(e=>`<button type="button" data-goto="${esc(tkey(t))}">${esc(e[0])}</button>`)), also=e=>(e[5]||[]).map(n=>all.find(t=>t.t===n)).filter(Boolean);
+  return `<div class="rs"><p class="rsq">${esc(th.q)}</p>
+    <h3>Ways to argue it</h3><ul class="rsan">${th.an.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>
+    <h3>Examples to remember</h3><div class="rsex">${th.ex.map(e=>{const al=also(e);return `<article><h4>${esc(e[0])}<span>${esc(e[1])}</span></h4><p>${esc(e[2])}</p><dl><dt>Shows</dt><dd>${esc(e[3])}</dd><dt>But</dt><dd>${esc(e[4])}</dd></dl>${al.length?`<p class="rsal">Also fits ${al.map(t=>`<button type="button" data-goto="${esc(tkey(t))}">${esc(t.t)}</button>`).join(', ')}</p>`:''}</article>`;}).join('')}</div>${more.length?`<p class="rsal rsmore">From other themes: ${more.map((x,i)=>`<span>${x}${i<more.length-1?',':''}</span>`).join(' ')}</p>`:''}
+    <h3>Ideas to name</h3><div class="rsid">${th.idea.map(i=>`<div><h4>${esc(i[0])}</h4><p>${esc(i[1])}</p><p class="rsuse">${esc(i[2])}</p></div>`).join('')}</div>
+    <h3>A line to quote</h3><blockquote class="rsqu"><p>“${esc(th.qu[0])}”</p><cite>${esc(th.qu[1])}</cite></blockquote>
+    <details class="rseg"><summary>Sample paragraph</summary><p>${esc(th.eg)}</p>${taskOf(th)==='B'?'<p class="muted">The personal details are made up. Use your own.</p>':''}</details>
+    <div class="rsfoot"><button type="button" class="btnk" data-cards="${esc(th.t)}">Flashcards for this theme</button><button type="button" class="btnk ghost" data-use="${esc(key)}">Write an essay on this theme</button></div></div>`;
+}
+function kitCard(){
+  const open=s2open.has('kit');
+  return `<div class="topcard kit${open?' open':''}"><div class="tophd" role="button" tabindex="0" aria-expanded="${open}" data-top="kit"><span class="tic">${ico('journal')}</span><span class="topnm">How to score well</span>${CHEV}</div>${open?`<div class="topbody"><div class="rs"><div class="rskit">${S2KIT.map(k=>`<div><h4>${esc(k[0])}</h4><ul class="rsan">${k[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div><div class="rsfoot"><button type="button" class="btnk" data-cards="kit">Flashcards for this</button></div></div></div>`:''}</div>`;
 }
 function topicCard(th){
   const key=tkey(th), open=s2open.has(key), [ik,col]=S2TOP[th.t]||['journal','#5b5fe0'], st=(S.s2||{})[key];
@@ -3183,11 +3235,88 @@ function topicCard(th){
 function renderSection2(){
   const res=$('s2res'); if(res){
     res.innerHTML=
-      `<div class="topgrid">${allThemes().map(topicCard).join('')}</div>`;
+      `<div class="topgrid">${kitCard()}${allThemes().map(topicCard).join('')}</div>`;
   }
   const pr=s2Prog(); const t=$('s2stat'); if(t) t.textContent=`${plural(pr.n,'theme')}, ${pr.p}% done`; setBar('s2bar',pr.p); const cn=$('s2cnt'); if(cn) cn.textContent=plural(pr.n,'theme');
-  restoreDraft(); renderMine();
+  renderCards(); restoreDraft(); renderMine();
 }
+function openTheme(key){ s2open.add(key); S.s2=S.s2||{}; if(!S.s2[key]){S.s2[key]=1;save();} renderSection2(); const n=document.querySelector(`[data-top="${CSS.escape(key)}"]`); if(n){n.scrollIntoView({block:'start'});n.focus({preventScroll:true});} }
+/* ---- Flashcards ----
+   S.s2fc holds one entry per card you have answered: [step, day it is due, when you answered].
+   "Got it" moves a card up a step, so it comes back later each time. "Again" sends it back to the start. */
+const FCGAP=[0,1,3,7,14,30,60], FCK=[['e','Examples'],['i','Ideas'],['q','Quotes'],['a','Arguments']];
+const FC={theme:'all',kinds:['e','i','q','a'],rev:false,n:20,run:null};
+const fcToday=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000);};
+function fcAll(){
+  const out=[];
+  allThemes().forEach(t=>{ if(!t.ex) return; const a=(k,i,o)=>out.push(Object.assign({id:t.t+'|'+k+i,k,th:t.t},o));
+    t.ex.forEach((e,i)=>a('e',i,{f:e[0],ask:'What happened, and what does it show?',b:`<p class="fcmain">${esc(e[2])}</p><dl><dt>When</dt><dd>${esc(e[1])}</dd><dt>Shows</dt><dd>${esc(e[3])}</dd><dt>But</dt><dd>${esc(e[4])}</dd></dl>`,
+      rf:e[3],rask:'Which example shows this?',rb:`<p class="fcbig">${esc(e[0])}</p><p>${esc(e[2])}</p><dl><dt>When</dt><dd>${esc(e[1])}</dd></dl>`}));
+    t.idea.forEach((e,i)=>a('i',i,{f:e[0],ask:'What does this mean?',b:`<p class="fcmain">${esc(e[1])}</p><dl><dt>Use</dt><dd>${esc(e[2])}</dd></dl>`,rf:e[1],rask:'What is this idea called?',rb:`<p class="fcbig">${esc(e[0])}</p><dl><dt>Use</dt><dd>${esc(e[2])}</dd></dl>`}));
+    a('q',0,{f:t.qu[1],ask:'What is the line?',b:`<p class="fcmain">“${esc(t.qu[0])}”</p>`,rf:'“'+t.qu[0]+'”',rask:'Who wrote this, and where?',rb:`<p class="fcbig">${esc(t.qu[1])}</p>`});
+    a('a',0,{f:t.q,ask:'Name three ways to argue it.',b:`<ul>${t.an.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`});
+  });
+  S2KIT.forEach((k,i)=>out.push({id:'kit|'+i,k:'k',th:'How to score well',f:k[0],ask:'',b:`<ul>${k[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}));
+  return out;
+}
+const fcPick=()=>fcAll().filter(c=>FC.theme==='kit'?c.k==='k':(FC.theme==='all'||c.th===FC.theme)&&FC.kinds.includes(c.k));
+const fcDue=c=>{const x=(S.s2fc||{})[c.id];return !!x&&x[1]<=fcToday();}, fcNew=c=>!(S.s2fc||{})[c.id], fcKnown=c=>((S.s2fc||{})[c.id]||[0])[0]>=2;
+function renderCards(){
+  const el=$('s2cards'); if(!el) return; const all=fcAll(), pool=fcPick(), due=pool.filter(fcDue).length, fresh=pool.filter(fcNew).length, known=all.filter(fcKnown).length, kit=FC.theme==='kit';
+  const ready=due+fresh, size=Math.min(FC.n||pool.length,ready||pool.length);
+  el.innerHTML=`<div class="panelbox fcset">
+    <div class="fcstats"><div><b>${due}</b><span>to review today</span></div><div><b>${fresh}</b><span>new</span></div><div><b>${known}<small> of ${all.length}</small></b><span>known</span></div></div>
+    <div class="field"><label for="fcTheme">Theme</label><select id="fcTheme"><option value="all">All themes</option><option value="kit">How to score well</option>${[['Task A','A'],['Task B','B']].map(([n,k])=>S2THEMES[k].length?`<optgroup label="${n}">${S2THEMES[k].map(t=>`<option>${esc(t.t)}</option>`).join('')}</optgroup>`:'').join('')}</select></div>
+    ${kit?'':`<div class="field"><span class="fclab" id="fcKl">What to learn</span><div class="fcpills" role="group" aria-labelledby="fcKl">${FCK.map(([k,n])=>`<button type="button" class="fpill" data-fckind="${k}" aria-pressed="${FC.kinds.includes(k)}">${n}</button>`).join('')}</div></div>`}
+    <div class="field"><span class="fclab" id="fcNl">Cards at a time</span><div class="fcpills" role="group" aria-labelledby="fcNl">${[[10,'10'],[20,'20'],[50,'50'],[0,'All']].map(([v,n])=>`<button type="button" class="fpill" data-fcn="${v}" aria-pressed="${FC.n===v}">${n}</button>`).join('')}</div></div>
+    ${kit?'':`<label class="fcrev"><input type="checkbox" id="fcRev"${FC.rev?' checked':''}> <span>Show the answer side first</span></label>`}
+    <button type="button" class="btnk fcgo" id="fcGo"${pool.length?'':' disabled'}>${ready||!pool.length?`Start ${plural(size,'card')}`:'Nothing due. Practise anyway'}</button></div>`;
+  $('fcTheme').value=FC.theme; if($('fcTheme').selectedIndex<0){FC.theme='all';$('fcTheme').value='all';}
+}
+function startCards(){
+  const pool=fcPick(); if(!pool.length) return;
+  let q=shuffled(pool.filter(fcDue)).concat(shuffled(pool.filter(fcNew))); if(!q.length) q=shuffled(pool);
+  q=q.slice(0,FC.n||q.length);
+  const d=document.createElement('dialog'); d.className='fcdlg'; d.setAttribute('aria-label','Flashcards'); document.body.appendChild(d);
+  FC.run={q,i:0,n:q.length,back:false,seen:new Set(),miss:new Set(),d};
+  d.addEventListener('cancel',e=>{e.preventDefault();history.back();});
+  d.addEventListener('click',e=>{const t=e.target.closest('[data-fc]'), a=t&&t.dataset.fc;
+    if(a==='close') history.back(); else if(a==='again') fcAnswer(false); else if(a==='got') fcAnswer(true); else if(a==='more'){stopCards(true); startCards();} else if(a==='flip'&&!String(getSelection())) fcFlip();});
+  d.addEventListener('keydown',e=>{const x=FC.run; if(!x||x.i>=x.q.length||e.target.closest('[data-fc="close"]')) return;
+    if(e.key===' '||e.key==='Enter'){if(x.back&&e.target.closest('.fcbtns')) return; e.preventDefault(); fcFlip();} else if(x.back&&(e.key==='1'||e.key==='ArrowLeft')){e.preventDefault();fcAnswer(false);} else if(x.back&&(e.key==='2'||e.key==='ArrowRight')){e.preventDefault();fcAnswer(true);}});
+  d.showModal(); flushRoute(); if(!(history.state||{}).cards) history.pushState({r:curRoute(),cards:1},''); fcShow();
+}
+/* Close the cards. "keep" leaves the history step in place because another round is about to open. */
+function stopCards(keep){ const x=FC.run; if(!x) return; FC.run=null; x.d.close(); x.d.remove(); if(!keep) renderCards(); }
+function fcFlip(){ const x=FC.run; x.back=!x.back; fcShow(); }
+function fcAnswer(ok){
+  const x=FC.run, c=x.q[x.i], m=S.s2fc=S.s2fc||{}, step=(m[c.id]||[0])[0], first=!x.seen.has(c.id); x.seen.add(c.id);
+  /* a card missed in this round comes back in it, and getting it then only counts as the first step */
+  const n=!ok?0:x.miss.has(c.id)?1:first&&(!m[c.id]||m[c.id][1]<=fcToday())?Math.min(step+1,FCGAP.length-1):step;
+  if(!ok){x.miss.add(c.id); x.q.splice(Math.min(x.i+5,x.q.length),0,c);}
+  m[c.id]=[n,fcToday()+FCGAP[n],Date.now()]; save(); x.i++; x.back=false; fcShow();
+}
+function fcShow(){
+  const x=FC.run, d=x.d, done=x.seen.size-[...new Set(x.q.slice(x.i).map(c=>c.id))].filter(id=>x.seen.has(id)).length;
+  const bar=`<div class="fctop"><button type="button" class="fcx" data-fc="close" aria-label="Close flashcards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="fcbar" role="progressbar" aria-label="Cards done" aria-valuemin="0" aria-valuemax="${x.n}" aria-valuenow="${done}"><i style="width:${Math.round(done/x.n*100)}%"></i></div><span>${done} of ${x.n}</span></div>`;
+  if(x.i>=x.q.length){
+    const left=fcPick().filter(c=>fcDue(c)||fcNew(c)).length, ms=x.miss.size;
+    d.innerHTML=bar+`<div class="fcend"><h2 tabindex="-1">${plural(x.n,'card')} done</h2><p>${ms?`You knew ${x.n-ms} straight away. The other ${ms===1?'one comes':ms+' come'} back tomorrow.`:'You knew every one straight away.'}</p><div class="fcbtns">${left?`<button type="button" class="btnk ghost" data-fc="close">Finish</button><button type="button" class="btnk" data-fc="more">More cards</button>`:'<button type="button" class="btnk" data-fc="close">Finish</button>'}</div></div>`;
+    d.querySelector('h2').focus(); return;
+  }
+  const c=x.q[x.i], rv=FC.rev&&c.rf, kind=(FCK.find(k=>k[0]===c.k)||[])[1];
+  const f=rv?c.rf:c.f, ask=rv?c.rask:c.ask, b=rv?c.rb:c.b, small=f.length>70;
+  d.innerHTML=bar+`<div class="fccard" data-fc="flip" aria-live="polite"><div class="fcin${x.back?' bk':''}"><p class="fcth">${esc(c.th)}${kind?' · '+({e:'example',i:'idea',q:'quote',a:'arguments'})[c.k]:''}</p><p class="${small?'fcfront sm':'fcfront'}">${esc(f)}</p>${x.back?`<div class="fcans">${b}</div>`:ask?`<p class="fcask">${ask}</p>`:''}</div></div>
+    <div class="fcbtns">${x.back?'<button type="button" class="btnk ghost" data-fc="again">Again</button><button type="button" class="btnk" data-fc="got">Got it</button>':'<button type="button" class="btnk" data-fc="flip">Show answer</button>'}</div>`;
+  const go=d.querySelector(x.back?'[data-fc="got"]':'.fcbtns [data-fc="flip"]'); if(go) go.focus({preventScroll:true}); d.querySelector('.fccard').scrollTop=0;
+}
+document.addEventListener('click',e=>{
+  const v=e.target.closest('[data-resview]'); if(v){setSub('s2',v.dataset.resview); const n=document.querySelector(`#pageS2 .subview:not(.hidden) [data-resview="${v.dataset.resview}"]`); if(n) n.focus({preventScroll:true}); return;}
+  const k=e.target.closest('[data-fckind],[data-fcn]'); if(!k){ if(e.target.closest('#fcGo')) startCards(); return; }
+  let sel; if(k.dataset.fckind){const x=k.dataset.fckind; sel=`[data-fckind="${x}"]`; if(FC.kinds.includes(x)){if(FC.kinds.length===1) return; FC.kinds=FC.kinds.filter(y=>y!==x);}else FC.kinds.push(x);} else {FC.n=+k.dataset.fcn; sel=`[data-fcn="${k.dataset.fcn}"]`;}
+  renderCards(); const n=$('s2cards').querySelector(sel); if(n) n.focus();
+});
+$('s2cards').addEventListener('change',e=>{ if(e.target.id==='fcTheme'){FC.theme=e.target.value;renderCards();$('fcTheme').focus();} else if(e.target.id==='fcRev') FC.rev=e.target.checked; });
 /* ---- timed essay practice ---- */
 let s2task='A', wTimer=null, wLeft=30*60, wRunning=false, draftTimer=null;
 function ekey(){return pkey()+'::essay'}
@@ -3238,15 +3367,12 @@ function restoreDraft(){const box=$('essayBox');if(!box)return;let d='';try{d=lo
   const res=$('s2res');
   if(res){
     res.addEventListener('click',e=>{
-      const vb=e.target.closest('[data-vw]'); if(vb){s2view=vb.dataset.vw;renderSection2();return;}
       const use=e.target.closest('[data-use]'); if(use){e.stopPropagation();(S.s2=S.s2||{})[use.dataset.use]=2;save();practiceWith(use.dataset.use);return;}
-      const fl=e.target.closest('[data-flip]'); if(fl){e.stopPropagation();const k=fl.dataset.flip;if(s2flip.has(k))s2flip.delete(k);else s2flip.add(k);renderSection2();return;}
-      const card=e.target.closest('.fcard'); if(card){card.classList.toggle('flip');return;}
-      const idea=e.target.closest('.ideabox.blur'); if(idea){idea.classList.remove('blur');const r=idea.querySelector('.revealtag');if(r)r.remove();return;}
-      const hd=e.target.closest('[data-top]'); if(hd){const k=hd.dataset.top;if(s2open.has(k))s2open.delete(k);else{s2open.add(k);S.s2=S.s2||{};if(!S.s2[k]){S.s2[k]=1;save();}}renderSection2();return;}
+      const cd=e.target.closest('[data-cards]'); if(cd){FC.theme=cd.dataset.cards;FC.kinds=[...FCK.map(k=>k[0])];startCards();return;}
+      const gt=e.target.closest('[data-goto]'); if(gt){openTheme(gt.dataset.goto);return;}
+      const hd=e.target.closest('[data-top]'); if(hd){const k=hd.dataset.top;if(s2open.has(k))s2open.delete(k);else{s2open.add(k);S.s2=S.s2||{};if(k!=='kit'&&!S.s2[k]){S.s2[k]=1;save();}}renderSection2();return;}
     });
-    res.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const c=e.target.closest('.fcard');if(c){e.preventDefault();c.classList.toggle('flip');return;}const t=e.target.closest('[data-top]');if(t){e.preventDefault();const k=t.dataset.top;t.click();const n=document.querySelector(`[data-top="${CSS.escape(k)}"]`);if(n)n.focus();}});
-    res.addEventListener('change',e=>{if(e.target&&e.target.id==='s2pm'){s2practice=e.target.checked;renderSection2();}});
+    res.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=e.target.closest('[data-top]');if(t){e.preventDefault();const k=t.dataset.top;t.click();const n=document.querySelector(`[data-top="${CSS.escape(k)}"]`);if(n)n.focus();}});
   }
 })();
 
@@ -3412,7 +3538,8 @@ function renderSearch(){
   const el=$('searchOut'), q=query.toLowerCase(); if(!el) return;
   if(q.length<2){el.innerHTML='<p class="muted">Type at least two letters to search questions, passages, essay themes and lessons.</p>';$('searchH').textContent='Search';return;}
   const lessons=[...document.querySelectorAll('#pageS3 .lesson')].map((l,i)=>{l.id=l.id||'lesson'+i; const b=l.querySelector('b').textContent, sm=l.querySelector('small').textContent.replace(/\s+/g,' '), sub=l.closest('.subj').querySelector('h3').textContent.trim(); return (b+' '+sm+' '+sub).toLowerCase().includes(q)?`<button type="button" data-lesson="${l.id}"><span class="stt"><b>${hit(b,q)||esc(b)}</b><small>Section 3, ${esc(sub)} lesson</small><span class="snip">${hit(sm,q)||''}</span></span>${CHEV}</button>`:'';}).filter(Boolean);
-  const themes=allThemes().filter(t=>(t.t+' '+(t.fc||[]).flat().join(' ')).toLowerCase().includes(q)).map(t=>`<button type="button" data-theme2="${esc(tkey(t))}"><span class="stt"><b>${hit(t.t,q)||esc(t.t)}</b><small>Section 2 theme</small><span class="snip">${hit((t.fc||[]).flat().join(' · '),q)||''}</span></span>${CHEV}</button>`);
+  const thText=t=>[t.q,t.an,t.ex,t.idea,t.qu].flat(2).filter(x=>typeof x==='string').join(' · ');
+  const themes=allThemes().filter(t=>(t.t+' '+thText(t)).toLowerCase().includes(q)).map(t=>`<button type="button" data-theme2="${esc(tkey(t))}"><span class="stt"><b>${hit(t.t,q)||esc(t.t)}</b><small>Section 2 theme</small><span class="snip">${hit(thText(t),q)||''}</span></span>${CHEV}</button>`);
   const groups=[['Section 1 sets','s1',findUnits(s1Bank(),q,u=>topicName('s1',u.cat)+', '+plural(u.qs.length,'question'))],['Section 2 themes','s2',themes],['Section 3 sets','s3',findUnits(sciBank(),q,u=>topicName('s3',u.subject)+', '+plural(u.qs.length,'question'))],['Section 3 lessons','ls',lessons]].filter(g=>g[2].length), n=groups.reduce((a,g)=>a+g[2].length,0);
   $('searchH').textContent=n?`${plural(n,'result')} for “${query}”`:`No results for “${query}”`;
   el.innerHTML=n?groups.map(([t,k,l])=>`<h2 class="srch">${t} <span class="cnt">${l.length}</span></h2><ul class="setlist">${(searchAll[k]?l:l.slice(0,6)).map(x=>`<li>${x}</li>`).join('')}</ul>${l.length>6&&!searchAll[k]?`<button class="fpill" type="button" data-more="${k}">Show all ${l.length}</button>`:''}`).join(''):`<p class="muted">Check the spelling, or try a shorter word.${ACCESS.access?'':' The free trial only searches the sets you can open.'}</p>`;
@@ -3458,7 +3585,7 @@ function applyRoute(r){const [p,v,x]=String(r||'home').split('/'); if(!PAGES[p]|
   showPage(p); if(v==='sets'){openSets(p,x);return;} if(v&&(v!=='papers'||isAdmin())&&$(PAGES[p]).querySelector(`.subview[data-view="${CSS.escape(v)}"]`)) setSub(p,v);}
 function startRoutes(){const r=location.hash.startsWith('#/')?location.hash.slice(2):'home'; applyRoute(r); clearTimeout(routeT); history.replaceState({r:curRoute()},'',location.pathname+location.search+'#/'+curRoute()); routeOn=true;}
 window.addEventListener('popstate',e=>{
-  const st=e.state||{}; if(st.legal) return;
+  const st=e.state||{}; if(st.legal) return; if(FC.run&&!st.cards) stopCards(); else if(st.cards&&!FC.run&&currentUser){ history.back(); return; }
   if(!currentUser){ if(!st.auth&&!$('auth').classList.contains('hidden')&&authMode!=='setpw'&&!$('authBtn').disabled) showLanding(); return; }
   if(!routeOn) return;
   if(inQuiz()){ if(st.quiz) return;
@@ -3487,7 +3614,7 @@ document.addEventListener('click',e=>{
   openUnit(b.dataset.set);
 });
 function openUnit(id,qid){const u=U.find(x=>x.id===id)||SCI.find(x=>x.id===id); if(!u) return; start(u.qs.map(q=>q.id),u.title,'tutor'); if(qid){const k=X.ids.indexOf(qid); if(k>=0&&k!==X.i){X.i=k;show();}}}
-function setSub(sec,view){const pg=$(PAGES[sec]);if(!pg)return;pg.querySelectorAll('.subview').forEach(v=>v.classList.toggle('hidden',v.dataset.view!==view));const sub=$(sec+'sub');if(sub)sub.querySelectorAll('[data-sub]').forEach(b=>b.classList.toggle('on',b.dataset.sub===view));try{window.scrollTo(0,0);$('home').querySelector('.main').scrollTo(0,0);}catch(e){} syncRoute();}
+function setSub(sec,view){const pg=$(PAGES[sec]);if(!pg)return;pg.querySelectorAll('.subview').forEach(v=>v.classList.toggle('hidden',v.dataset.view!==view));const sub=$(sec+'sub');if(sub)sub.querySelectorAll('[data-sub]').forEach(b=>b.classList.toggle('on',b.dataset.sub===(view==='cards'?'resources':view)));try{window.scrollTo(0,0);$('home').querySelector('.main').scrollTo(0,0);}catch(e){} syncRoute();}
 function showPage(p){
   if(!PAGES[p]) p='home';
   Object.keys(PAGES).forEach(k=>$(PAGES[k]).classList.toggle('hidden',k!==p));
@@ -4221,7 +4348,7 @@ async function enterSupa(){
   try{ await loadContent(); }catch(e){ contentErr=/PGRST|42P01|content/.test(String(e))?'The question bank isn’t set up in the database yet. Run supabase/paywall.sql and content-seed.sql in Supabase.':'Couldn’t load the question bank. Check your connection and refresh the page.'; renderPaywall(); }
   save(); updateUser(); hideAuth(); startRoutes(); afterBilling();
 }
-function logout(){routeOn=false;clearTimeout(routeT);setsOf={s1:'',s3:''};$('search').value='';query='';try{history.replaceState(null,'',redirectURL())}catch(e){}document.title='Prognosis Prep: GAMSAT practice questions';try{if(sbSess)sbAuth('logout',{}).catch(()=>{})}catch(e){}clearTimeout(sbRefreshTimer);try{localStorage.removeItem(SKEY);sessionStorage.removeItem(SKEY);localStorage.removeItem(CKEY);localStorage.removeItem(RKEY);localStorage.removeItem('casper-aikey');}catch(e){}currentUser=null;sbSess=null;sbUser=null;S={a:{},f:{},mode:'tutor'};[U,SCI,S2THEMES.A,S2THEMES.B,S2BANK.A,S2BANK.B,CASES,CASPER_SETS,MMI].forEach(a=>{a.length=0;});rebuildIndex();ACCESS={access:false,totals:{}};PDFOK=new Set();$('authEmail').value='';$('authPass').value='';setAuthMode('login');showLanding();}
+function logout(){routeOn=false;stopCards(true);clearTimeout(routeT);setsOf={s1:'',s3:''};$('search').value='';query='';try{history.replaceState(null,'',redirectURL())}catch(e){}document.title='Prognosis Prep: GAMSAT practice questions';try{if(sbSess)sbAuth('logout',{}).catch(()=>{})}catch(e){}clearTimeout(sbRefreshTimer);try{localStorage.removeItem(SKEY);sessionStorage.removeItem(SKEY);localStorage.removeItem(CKEY);localStorage.removeItem(RKEY);localStorage.removeItem('casper-aikey');}catch(e){}currentUser=null;sbSess=null;sbUser=null;S={a:{},f:{},mode:'tutor'};[U,SCI,S2THEMES.A,S2THEMES.B,S2BANK.A,S2BANK.B,CASES,CASPER_SETS,MMI].forEach(a=>{a.length=0;});rebuildIndex();ACCESS={access:false,totals:{}};PDFOK=new Set();$('authEmail').value='';$('authPass').value='';setAuthMode('login');showLanding();}
 setAuthMode('login');
 $('authBtn').addEventListener('click',doAuth);
 $('authPass').addEventListener('input',updateMeter);
