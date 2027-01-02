@@ -2062,6 +2062,8 @@ button.userbar{width:100%;text-align:left;font:inherit;color:inherit}
 .savenote{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:60;width:max-content;max-width:calc(100vw - 32px);padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--panel);font-size:17px;line-height:1.4;text-align:center;pointer-events:none}.savenote:empty{display:none}
 .resrow>div:first-child{flex:1 1 260px;gap:10px}.pbar2.exbar{display:block;width:100%;max-width:520px;margin:0}.pscore .exbar{margin:8px 0}
 html:not([data-theme=dark]) .resume .pbar2.exbar{background:#c5d6ca!important}
+.pbar2{position:relative}.pbar2.setsbar{display:block;margin:0 0 18px}.pbar2.rowbar{display:block;flex:none;width:110px;margin:0}@media(max-width:560px){.pbar2.rowbar{width:72px}}
+.ccard .pbar2{margin-top:14px}
 </style>
 </head>
 <body>
@@ -2144,7 +2146,6 @@ html:not([data-theme=dark]) .resume .pbar2.exbar{background:#c5d6ca!important}
             <div class="top"><span class="tag">Section 1</span><span id="hs1st"></span></div>
             <div class="hrow"><h3>Reasoning in Humanities &amp; Social Sciences</h3></div>
             <p>Poems, prose, cartoons and data.<br><span id="hs1sub"></span></p>
-            <span class="pl" id="hs1pl">0% Progress</span>
             <span class="pbar2"><i id="hs1bar" style="width:0"></i></span>
             <span class="go">Open section</span>
           </button>
@@ -2152,7 +2153,6 @@ html:not([data-theme=dark]) .resume .pbar2.exbar{background:#c5d6ca!important}
             <div class="top"><span class="tag">Section 2</span><span id="hs2st"></span></div>
             <div class="hrow"><h3>Written Communication</h3></div>
             <p>Timed essays on a theme.<br><span id="hs2sub"></span></p>
-            <span class="pl" id="hs2pl">0% Progress</span>
             <span class="pbar2"><i id="hs2bar" style="width:0"></i></span>
             <span class="go">Open section</span>
           </button>
@@ -2160,7 +2160,6 @@ html:not([data-theme=dark]) .resume .pbar2.exbar{background:#c5d6ca!important}
             <div class="top"><span class="tag">Section 3</span><span id="hs3st"></span></div>
             <div class="hrow"><h3>Reasoning in Biological &amp; Physical Sciences</h3></div>
             <p>Maths, chemistry, biology and physics.<br><span id="hs3sub"></span></p>
-            <span class="pl" id="hs3pl">0% Progress</span>
             <span class="pbar2"><i id="hs3bar" style="width:0"></i></span>
             <span class="go">Open section</span>
           </button>
@@ -2194,7 +2193,7 @@ html:not([data-theme=dark]) .resume .pbar2.exbar{background:#c5d6ca!important}
           <div class="in">
             <span class="pill">Section 1</span>
             <h1>Reasoning in Humanities and Social Sciences</h1>
-            <p class="hstat" id="introText"></p><div class="pbar2"><i id="s1bar" style="width:0"></i></div><p class="plab" style="margin:10px 0 0" id="s1lab"></p>
+            <p class="hstat" id="introText"></p><div class="pbar2"><i id="s1bar" style="width:0"></i></div>
           </div>
           <div class="art" aria-hidden="true"><svg viewBox="0 0 260 200" ><circle cx="150" cy="100" r="86" fill="var(--pri-bg)" opacity=".7"/><circle cx="72" cy="66" r="40" fill="#3cc8a8"/><path d="M48 48c12 2 16 12 12 22s4 18 14 18M80 28c-2 10 6 16 16 16s14 10 10 18" stroke="#5b5fe0" stroke-width="10" fill="none" stroke-linecap="round" opacity=".85"/><circle cx="72" cy="66" r="40" fill="none" stroke="#2d3047" stroke-width="3"/><path d="M90 150c26-12 52-12 70 4 18-16 44-16 70-4V74c-26-12-52-12-70 4-18-16-44-16-70-4z" fill="#fff" stroke="#5b5fe0" stroke-width="4" stroke-linejoin="round"/><path d="M160 78v76" stroke="#5b5fe0" stroke-width="4"/><rect x="104" y="88" width="18" height="16" rx="2" fill="#c9caf6"/><path d="M104 114h44M104 124h44M104 134h36M172 92h44M172 102h44M172 112h44M172 122h36" stroke="#c9caf6" stroke-width="4" stroke-linecap="round"/><path d="M196 30l50-18-24 46-8-18z" fill="#fff" stroke="#2d3047" stroke-width="3" stroke-linejoin="round"/><path d="M214 40l-20 20" stroke="#2d3047" stroke-width="2" stroke-dasharray="4 5"/><circle cx="226" cy="160" r="20" fill="#f07c6a"/><path d="m216 160 7 7 13-14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M176 40l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#f07c6a"/><path d="M246 104l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#3cc8a8"/></svg>
           </div>
@@ -2399,7 +2398,7 @@ html:not([data-theme=dark]) .resume .pbar2.exbar{background:#c5d6ca!important}
           <div class="in">
             <span class="pill">MMI</span>
             <h1>Multiple Mini Interview</h1>
-            <p class="hstat">Timed stations with interviewer follow-ups</p><div class="plab"><span id="mmilab"></span><span id="mmipct"></span></div><div class="pbar2"><i id="mmibar" style="width:0"></i></div>
+            <p class="hstat">Timed stations with interviewer follow-ups</p><div class="pbar2"><i id="mmibar" style="width:0"></i></div>
           </div>
           <div class="art" aria-hidden="true"><svg viewBox="0 0 260 200"><circle cx="130" cy="96" r="96" fill="var(--pri-bg)"/><rect x="44" y="52" width="104" height="66" rx="18" fill="#5b5fe0"/><path d="M70 118l-8 22 28-22z" fill="#5b5fe0"/><path d="M68 76h56M68 94h38" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect x="118" y="92" width="100" height="62" rx="18" fill="#3cc8a8"/><path d="M196 154l10 20-30-20z" fill="#3cc8a8"/><circle cx="146" cy="123" r="6" fill="#fff"/><circle cx="168" cy="123" r="6" fill="#fff"/><circle cx="190" cy="123" r="6" fill="#fff"/><circle cx="214" cy="58" r="16" fill="#f07c6a"/><path d="M214 49v10l6 4" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></svg></div>
         </div>
@@ -2544,7 +2543,7 @@ html:not([data-theme=dark]) .resume .pbar2.exbar{background:#c5d6ca!important}
           <div class="in">
             <span class="pill">Casper®</span>
             <h1>Situational Judgement Practice</h1>
-            <p class="hstat">3 sets of 11 scenarios</p><div class="plab"><span id="cslab"></span><span id="cspct"></span></div><div class="pbar2"><i id="csbar" style="width:0"></i></div>
+            <p class="hstat">3 sets of 11 scenarios</p><div class="pbar2"><i id="csbar" style="width:0"></i></div>
           </div>
           <div class="art" aria-hidden="true"><svg viewBox="0 0 260 200" ><circle cx="130" cy="80" r="100" fill="var(--pri-bg)"/><path d="M70 110V96a60 60 0 0 1 120 0v14" fill="none" stroke="#5b5fe0" stroke-width="12" stroke-linecap="round"/><rect x="56" y="100" width="28" height="52" rx="12" fill="#3cc8a8"/><rect x="48" y="108" width="12" height="36" rx="6" fill="#f07c6a"/><rect x="176" y="100" width="28" height="52" rx="12" fill="#3cc8a8"/><rect x="200" y="108" width="12" height="36" rx="6" fill="#f07c6a"/><rect x="106" y="62" width="48" height="84" rx="24" fill="#9ea2f3"/><path d="M118 88h24M118 100h24M118 112h24" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M96 120a34 34 0 0 0 68 0" fill="none" stroke="#5b5fe0" stroke-width="6" stroke-linecap="round"/><path d="M130 154v22M108 180h44" stroke="#5b5fe0" stroke-width="8" stroke-linecap="round"/></svg></div>
         </div>
@@ -3179,11 +3178,11 @@ function renderTopics(){
     if(s1flt==='prog'&&st!=='prog')return; if(s1flt==='new'&&st!=='none')return; if(s1flt==='star'&&!fl)return;
     n++;
     const pill=st==='done'?'<span class="stp done">Completed</span>':st==='prog'?'<span class="stp prog">In progress</span>':'<span class="stp none">Not started</span>';
-    h+=`<button class="ccard" data-startcat="${c.id}" style="--ic:${CATCOL[c.id]||'#5b5fe0'}"><div class="row1"><span class="ti">${ico(c.id)}</span><b>${esc(SHORT[c.id]||c.name)}</b></div><div class="row2">${pill}</div><small>${a} of ${nq} answered</small><span class="pbar2"><i style="width:${p}%"></i></span></button>`;
+    h+=`<button class="ccard" data-startcat="${c.id}" style="--ic:${CATCOL[c.id]||'#5b5fe0'}"><div class="row1"><span class="ti">${ico(c.id)}</span><b>${esc(SHORT[c.id]||c.name)}</b></div><div class="row2">${pill}</div>${pBar(p)}</button>`;
   });
   $('topics').innerHTML=h||'<div class="empty">'+(s1flt==='star'?'No flagged questions yet. Use the flag button while you practise.':s1flt==='all'?'Nothing here yet.':'No topics match this filter.')+'</div>';
   const cn=$('s1cnt'); if(cn) cn.textContent=plural(n,'topic');
-  const pr=qProg(s1Bank()); const it=$('introText'); if(it) it.textContent=`${plural(pr.n,'question')} in ${plural(pr.sets,'set')}, ${pr.p}% done`; setBar('s1bar',pr.p); const lb=$('s1lab'); if(lb) lb.textContent=pr.p+'% done overall';
+  const pr=qProg(s1Bank()); const it=$('introText'); if(it) it.textContent=`${plural(pr.n,'question')} in ${plural(pr.sets,'set')}`; setBar('s1bar',pr.p);
 }
 document.addEventListener('click',e=>{const f=e.target.closest('[data-flt]');if(!f)return;s1flt=f.dataset.flt;document.querySelectorAll('[data-flt]').forEach(b=>{b.classList.toggle('on',b===f);b.setAttribute('aria-pressed',b===f);});renderTopics();});
 function renderSection1(){
@@ -3256,17 +3255,19 @@ const DAILY_GOAL=20;
 function dkey(t){const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function renderStats(){const days=new Set();let today=0;const tk=dkey(Date.now());Object.values((S&&S.a)||{}).forEach(a=>{if(a&&a.t){const k=dkey(a.t);days.add(k);if(k===tk)today++;}});let n=0;const d=new Date();if(!days.has(dkey(d)))d.setDate(d.getDate()-1);while(days.has(dkey(d))){n++;d.setDate(d.getDate()-1);}const s=$('chipStreak');if(s)s.querySelector('span').textContent=n+'-day streak';const g=$('chipGoal');if(g){g.querySelector('span').textContent=Math.min(100,Math.round(today/DAILY_GOAL*100))+'% Daily Goal';g.title=today+' of '+DAILY_GOAL+' questions today';}}
 function dots(qs){return `<span class="dots">${qs.map(q=>{const a=S.a[q.id];return `<i class="${a?(a.ok===false?'x':'y'):''}"></i>`}).join('')}</span>`;}
-function stPill(p){return p>=100?'<span class="stp done">Completed</span>':p>0?`<span class="stp prog ring">${p}% done</span>`:'<span class="stp none dot">Not started</span>';}
+function stPill(p){return p>=100?'<span class="stp done">Completed</span>':p>0?`<span class="stp prog">In progress</span>`:'<span class="stp none dot">Not started</span>';}
 function qProg(units){const ids=units.flatMap(u=>u.qs.map(q=>q.id));const a=ids.filter(id=>S.a[id]).length;return {n:ids.length,a,sets:units.length,p:ids.length?Math.round(a/ids.length*100):0};}
 function s2Prog(){const th=allThemes();const st=S.s2||{};let v=0,done=0;th.forEach(t=>{const x=st[tkey(t)];if(x===2)done++;v+=x===2?1:x===1?.5:0});return {n:th.length,done,p:th.length?Math.round(v/th.length*100):0};}
-function setBar(id,p){const e=$(id);if(e)e.style.width=p+'%';}
+/* Progress is always shown as a bar on its own. Only screen readers get the number; the Progress page has the detail. */
+function pBar(v,cls){return `<span class="pbar2${cls?' '+cls:''}"><i style="width:${v}%"></i><span class="sr-only">${v}% done</span></span>`;}
+function setBar(id,p){const e=$(id);if(!e)return;e.style.width=p+'%';const b=e.parentElement;let t=b.querySelector('.sr-only');if(!t){t=document.createElement('span');t.className='sr-only';b.appendChild(t);}t.textContent=p+'% done';}
 function renderHome(){
   const a=qProg(s1Bank()),b=s2Prog(),c=qProg(sciBank());
-  [[1,a.p,`${plural(a.n,'question')} in ${plural(a.sets,'set')}`],[2,b.p,plural(b.n,'theme')],[3,c.p,`${plural(c.n,'question')} in ${plural(c.sets,'set')}`]].forEach(([k,p,sub])=>{const st=$('hs'+k+'st');if(st)st.innerHTML=stPill(p);const s=$('hs'+k+'sub');if(s)s.textContent=sub;const l=$('hs'+k+'pl');if(l)l.textContent=p+'% done';setBar('hs'+k+'bar',p);});
+  [[1,a.p,`${plural(a.n,'question')} in ${plural(a.sets,'set')}`],[2,b.p,plural(b.n,'theme')],[3,c.p,`${plural(c.n,'question')} in ${plural(c.sets,'set')}`]].forEach(([k,p,sub])=>{const st=$('hs'+k+'st');if(st)st.innerHTML=stPill(p);const s=$('hs'+k+'sub');if(s)s.textContent=sub;setBar('hs'+k+'bar',p);});
   renderResume(); updateHi();
   const ids=[...s1Bank(),...sciBank()].flatMap(u=>u.qs.map(q=>q.id)), got=ids.filter(id=>S.a[id]), mk=got.filter(id=>S.a[id].ok!==undefined), ok=mk.filter(id=>S.a[id].ok).length, pc=(x,y)=>y?Math.round(100*x/y):0;
   const bar=(n,v,t,c)=>`<div><div class="hbt"><b>${n}</b><span>${t}</span></div><div class="pbar2" role="progressbar" aria-label="${n}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v}"><i class="${c}" style="width:${v}%"></i></div></div>`;
-  $('homeBars').innerHTML=bar('Progress',pc(got.length,ids.length),`${pc(got.length,ids.length)}%, ${got.length} of ${plural(ids.length,'question')}`,'')+bar('Accuracy',pc(ok,mk.length),mk.length?`${pc(ok,mk.length)}%, ${ok} of ${mk.length} correct`:'No answers yet','');
+  $('homeBars').innerHTML=bar('Progress',pc(got.length,ids.length),`${pc(got.length,ids.length)}%`,'')+bar('Accuracy',pc(ok,mk.length),mk.length?`${pc(ok,mk.length)}%`:'No answers yet','');
 }
 /* "Welcome back" only once there is something to come back to. */
 function updateHi(){const h=$('hiName'); if(!h) return; const n=$('userName').textContent, used=Object.keys(S.a||{}).length||Object.keys(S.s2||{}).length; h.textContent=(used?'Welcome back':'Welcome')+(n&&n!=='Guest'?', '+n:'');}
@@ -3326,7 +3327,7 @@ function renderSection2(){
     res.innerHTML=
       `<div class="topgrid">${kitCard()}${allThemes().map(topicCard).join('')}</div>`;
   }
-  const pr=s2Prog(); const t=$('s2stat'); if(t) t.textContent=`${plural(pr.n,'theme')}, ${pr.p}% done`; setBar('s2bar',pr.p); const cn=$('s2cnt'); if(cn) cn.textContent=plural(pr.n,'theme');
+  const pr=s2Prog(); const t=$('s2stat'); if(t) t.textContent=`${plural(pr.n,'theme')}`; setBar('s2bar',pr.p); const cn=$('s2cnt'); if(cn) cn.textContent=plural(pr.n,'theme');
   renderCards(); restoreDraft(); renderMine();
 }
 function openTheme(key){ s2open.add(key); S.s2=S.s2||{}; if(!S.s2[key]){S.s2[key]=1;save();} renderSection2(); const n=document.querySelector(`[data-top="${CSS.escape(key)}"]`); if(n){n.scrollIntoView({block:'start'});n.focus({preventScroll:true});} }
@@ -3729,11 +3730,11 @@ function renderS3Practice(){
     const us=SCI.filter(u=>u.subject===s.id); if(!us.length) return;
     let n=0,ok=0,bad=0; us.forEach(u=>{const st=sciStat(u);n+=st.n;ok+=st.ok;bad+=st.bad;});
     const a=ok+bad, p=n?Math.round(a/n*100):0, pill=a===0?'<span class="stp none">Not started</span>':a>=n?'<span class="stp done">Completed</span>':'<span class="stp prog">In progress</span>';
-    h+=`<button class="ccard" data-scisubj="${s.id}" style="--ic:${{math:'#d9822b',chem:'#3d7be0',bio:'#2e9e62',phys:'#7c5ce6'}[s.id]||'#5b5fe0'}"><div class="row1"><span class="ti">${s.icon}</span><b>${esc(s.name)}</b></div><div class="row2">${pill}</div><small>${a} of ${n} answered</small><span class="pbar2"><i style="width:${p}%"></i></span></button>`;
+    h+=`<button class="ccard" data-scisubj="${s.id}" style="--ic:${{math:'#d9822b',chem:'#3d7be0',bio:'#2e9e62',phys:'#7c5ce6'}[s.id]||'#5b5fe0'}"><div class="row1"><span class="ti">${s.icon}</span><b>${esc(s.name)}</b></div><div class="row2">${pill}</div>${pBar(p)}</button>`;
   });
   const t=$('s3topics'); if(t) t.innerHTML=h;
   renderPapers();
-  const pr=qProg(sciBank()); const st=$('s3stat'); if(st) st.textContent=`${plural(pr.n,'question')} in ${plural(pr.sets,'set')}, ${pr.p}% done`; setBar('s3bar',pr.p);
+  const pr=qProg(sciBank()); const st=$('s3stat'); if(st) st.textContent=`${plural(pr.n,'question')} in ${plural(pr.sets,'set')}`; setBar('s3bar',pr.p);
 }
 function startS3Timed(mins){startGroupsTimed(sciBank(),S3PACE,mins,'Section 3 timed');}
 document.querySelector('.jump').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const t=$(b.dataset.jump);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});t.focus({preventScroll:true});});
@@ -3820,8 +3821,8 @@ function openSets(p,x){ if(!['s1','s3'].includes(p)||!unitsIn(p,x).length){setSu
 function renderSets(p){
   const el=$(p+'sets'), x=setsOf[p]; if(!el||!x) return; const us=unitsIn(p,x), pr=qProg(us), sec=p==='s1'?S1PACE:S3PACE;
   el.innerHTML=`<button class="crumb" type="button" data-setback="${p}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg> All ${p==='s1'?'topics':'subjects'}</button>
-    <div class="setshd"><div><h2>${esc(topicName(p,x))}</h2><p class="muted">${plural(us.length,'set')}, ${pr.a} of ${plural(pr.n,'question')} answered</p></div>${pr.a<pr.n?`<button class="btnk" type="button" data-setall="${p}">${pr.a?'Continue where you left off':'Start from the first set'}</button>`:''}</div>
-    <ul class="setlist">${us.map(u=>{const st=uStat(u), a=st.ok+st.bad, state=!a?'<span class="stp none">Not started</span>':a<st.n?`<span class="stp prog">${a} of ${st.n} answered</span>`:`<span class="stp done">${st.ok} of ${st.n} correct</span>`;
+    <div class="setshd"><div><h2>${esc(topicName(p,x))}</h2><p class="muted">${plural(pr.n,'question')} in ${plural(us.length,'set')}</p></div>${pr.a<pr.n?`<button class="btnk" type="button" data-setall="${p}">${pr.a?'Continue where you left off':'Start from the first set'}</button>`:''}</div>${pBar(pr.p,'setsbar')}
+    <ul class="setlist">${us.map(u=>{const st=uStat(u), a=st.ok+st.bad, state=!a?'<span class="stp none">Not started</span>':a<st.n?`${pBar(Math.round(100*a/st.n),'rowbar')}`:`<span class="stp done">${st.ok} of ${st.n} correct</span>`;
       return `<li><button type="button" data-set="${esc(u.id)}"><span class="stt"><b>${esc(u.title)}</b><small>${plural(st.n,'question')}, about ${Math.max(1,Math.round(st.n*sec))} min${st.fl?`, ${st.fl} flagged`:''}</small></span>${state}${CHEV}</button></li>`;}).join('')}</ul>`;
 }
 document.addEventListener('click',e=>{
@@ -3877,10 +3878,10 @@ function renderCasper(){
   const byId=id=>CASES.find(c=>c.id===id);
   let full=0;
   const rows=CASPER_SETS.map(s=>{const n=s.cases.length,done=s.cases.filter(id=>(cAns[id]||[]).some(x=>x&&x.trim())).length; if(done>=n) full++;
-    const st=done>=n?'<span class="stp done">Completed</span>':done?`<span class="cstat"><span class="t">${done} of ${n} done</span><span class="pbar2"><i style="width:${Math.round(done/n*100)}%"></i></span></span>`:'<span class="stp none">Not started</span>';
+    const st=done>=n?'<span class="stp done">Completed</span>':done?`${pBar(Math.round(done/n*100),'rowbar')}`:'<span class="stp none">Not started</span>';
     return `<button class="caserow" data-cset="${s.id}"><span class="ctype">${esc(s.name)}</span><span class="cttl">${n} scenario${n===1?'':'s'}<br><span class="cst">${n===11?'4 video and 7 typed, 2 questions each':(ACCESS.access?'2 questions each':'Free sample · subscribe for all 11 scenarios')}</span></span>${st}${CHEV}</button>`;}).join('');
   const key=aiKey(), pc=CASPER_SETS.length?Math.round(full/CASPER_SETS.length*100):0;
-  const l=$('cslab'); if(l) l.textContent=`${full} of ${CASPER_SETS.length} sets completed`; const pe=$('cspct'); if(pe) pe.textContent=pc+'%'; setBar('csbar',pc);
+  setBar('csbar',pc);
   m.innerHTML=`<div class="caselist">${rows}</div>`+
     `<div class="aicard"><h3>AI marking</h3><p class="aistat" id="aiStat"></p><p class="ainote">🔒 Your API key is stored in this browser only.</p><div class="keyrow"><input id="aiKeyInput" type="password" placeholder="Optional: paste your Anthropic API key (sk-ant-…)" value="${key?'••••••••':''}"><button id="aiKeySave">Save key</button><button id="aiKeyClear">Clear</button></div></div>`;
   updateAiStat();
@@ -4085,7 +4086,7 @@ function mStatusPill(id){const r=mState()[id];return r?`<span class="stp done">S
 function renderMMI(){
   const m=$('mmiMount'); if(!m) return;
   const done=MMI.filter(x=>mState()[x.id]).length, pc=MMI.length?Math.round(done/MMI.length*100):0;
-  const l=$('mmilab'); if(l) l.textContent=`${done} of ${MMI.length} stations practised`; const pe=$('mmipct'); if(pe) pe.textContent=pc+'%'; setBar('mmibar',pc);
+  setBar('mmibar',pc);
   const st=$('mmiStat'); if(st) st.textContent=`${MMI.length} stations · ${Object.keys(MMI_TYPES).length} station types · timed like the real thing`;
   const cn=$('mmiCnt'); if(cn) cn.textContent=MMI.length+' stations';
   if(mSt){ renderStation(); return; }
@@ -4143,7 +4144,7 @@ function mPaint(){
     (x.actor?`<div class="modelans"><span class="ml">What the actor was told</span><p>${esc(x.actor)}</p></div>`:'')+
     `<div class="cbar"><button class="btnk sm" id="mSave">Save self-check</button><button class="btnk ghost sm" id="mAgain">Try this station again</button><span class="sp" style="flex:1"></span>${mCirc?`<button class="btnk sm" id="mNextSt">${mCi<mCirc.length-1?'Next station →':'Finish circuit'}</button>`:''}</div><p class="aistat" id="mSaved"></p>`;
 }
-function mSaveSelf(){const ticks=[...document.querySelectorAll('[data-mcov]')].filter(c=>c.checked).map(c=>+c.dataset.mcov);mState()[mSt.id]={hit:ticks.length,of:mSt.covers.length,ticks,t:Date.now(),mode:mMode()};save();const s=$('mSaved');if(s)s.textContent=`Saved: ${ticks.length} of ${mSt.covers.length} points covered.`;const l=$('mmilab');if(l){const done=MMI.filter(x=>mState()[x.id]).length;l.textContent=`${done} of ${MMI.length} stations practised`;$('mmipct').textContent=Math.round(done/MMI.length*100)+'%';setBar('mmibar',Math.round(done/MMI.length*100));}}
+function mSaveSelf(){const ticks=[...document.querySelectorAll('[data-mcov]')].filter(c=>c.checked).map(c=>+c.dataset.mcov);mState()[mSt.id]={hit:ticks.length,of:mSt.covers.length,ticks,t:Date.now(),mode:mMode()};save();const s=$('mSaved');if(s)s.textContent=`Saved: ${ticks.length} of ${mSt.covers.length} points covered.`;setBar('mmibar',Math.round(MMI.filter(x=>mState()[x.id]).length/MMI.length*100));}
 function mCircuitStart(){const types=Object.keys(MMI_TYPES);const pick=[];const shuffled=MMI.slice().sort(()=>Math.random()-.5);types.sort(()=>Math.random()-.5).forEach(t=>{const s=shuffled.find(x=>x.type===t&&!pick.includes(x.id));if(s&&pick.length<6)pick.push(s.id);});mCirc=pick;mCi=0;mOpen(mCirc[0]);}
 (function(){const ms=$('mmisub');if(ms)ms.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;showPage('mmi');setSub('mmi',b.dataset.sub);});
   const m=$('mmiMount'); if(!m) return;
@@ -4188,7 +4189,7 @@ function saveExam(){
 function oldExam(){ try{const e=JSON.parse(localStorage.getItem(exKey())||'null'); localStorage.removeItem(exKey()); if(e&&Array.isArray(e.ids)&&e.ids.length&&e.left>0){(S.ex=S.ex||{})[e.paper||'x'+Date.now()]=Object.assign(e,{at:Date.now()});save();}}catch(e){} }
 function resumeExam(key){const e=examList().find(x=>x.key===key); if(!e) return; if(!e.ids.every(id=>QX[id])){toast('Those questions are still loading. Try again in a moment.');return;}
   start(e.ids,e.title,'exam'); X.limit=e.limit; X.t0=Date.now()-(e.limit-e.left)*1000; X.i=Math.min(e.i||0,e.ids.length-1); X.picked=Object.assign({},e.picked); X.struck=Object.assign({},e.struck); X.marked=new Set(e.marked||[]); X.redo=new Set(e.redo||[]); X.paper=e.paper||null; X.key=key; X.at=null; lastUnit=null; show(); tick();}
-const exBar=e=>{const n=Object.keys(e.picked||{}).length, v=Math.round(100*n/e.ids.length); return `<span class="pbar2 exbar" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v}"><i style="width:${v}%"></i></span>`;};
+const exBar=e=>pBar(Math.round(100*Object.keys(e.picked||{}).length/e.ids.length),'exbar');
 function renderResume(){const el=$('resumeBox'); if(!el) return; const l=examList(); el.classList.toggle('hidden',!l.length);
   el.innerHTML=l.map(e=>{const ready=e.ids.every(id=>QX[id]);
   return `<div class="resrow"><div><b>Unfinished: ${esc(e.title)}</b>${exBar(e)}</div><div class="pbtns"><button class="btnk sm" type="button" data-exres="go" data-exkey="${esc(e.key)}"${ready?'':' disabled'}>${ready?'Resume':pvState==='loading'?'Loading…':'Not available'}</button><button class="btnk ghost sm" type="button" data-exres="drop" data-exkey="${esc(e.key)}">Discard</button></div></div>`;}).join('');}
