@@ -662,8 +662,8 @@ mark.cuehi{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;
 .etimer.low{color:#d97706}.etimer.done{color:#dc2626}
 .wc{font-size:17px;font-weight:700;color:var(--muted)}
 .estate{font-size:17px;color:var(--muted)}
-#essayBox{width:100%;min-height:340px;resize:vertical;border:1px solid var(--line);border-radius:var(--r2);background:var(--panel);color:var(--ink);padding:16px 18px;font:17px/1.7 var(--sans);outline:0}
-#essayBox:focus{border-color:var(--lavink)}
+#essayBox,#planBox{width:100%;min-height:340px;resize:vertical;border:1px solid var(--line);border-radius:var(--r2);background:var(--panel);color:var(--ink);padding:16px 18px;font:17px/1.7 var(--sans);outline:0}
+#essayBox:focus,#planBox:focus{border-color:var(--lavink)}
 /* ---- Section 3 practice ---- */
 .s3grp{margin-bottom:22px}
 .s3grp .subjhd{margin:0 2px 12px}
@@ -1922,7 +1922,7 @@ body{font-feature-settings:"ss01" 0}
 
 /* ---------- v6.1: review fixes ---------- */
 .navi:focus-visible,.subnav button:focus-visible{outline:2px solid var(--blue)!important;outline-offset:-2px!important}
-.field input:focus-visible,#essayBox:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.field input:focus-visible,#essayBox:focus-visible,#planBox:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
 .askdlg{border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);padding:24px;width:min(420px,calc(100vw - 32px));box-shadow:var(--shadow3)}
 .askdlg::backdrop{background:rgba(10,14,12,.45)}
 .askdlg h2{font-size:24.5px;line-height:1.25;margin:0 0 8px}.askdlg p{margin:0 0 16px;color:var(--ink2);line-height:1.5}
@@ -2040,6 +2040,13 @@ button.userbar{width:100%;text-align:left;font:inherit;color:inherit}
 .fcdlg .fcbtns{display:flex;gap:12px;flex:none;margin-top:16px}.fcbtns .btnk{flex:1;min-height:56px;font-size:19px!important}
 .fcend{margin:auto;text-align:center}.fcend h2{font-size:34px;margin:0 0 10px;outline:0}.fcend p{color:var(--ink2);line-height:1.5;margin:0 0 10px}
 @media(max-width:560px){.fcset{padding:20px}.fcin{padding:22px 20px}.fcfront{font-size:27px}.rs .rsq{font-size:24px}.rsfoot .btnk{flex:1 1 100%}.rs h4 span{margin-left:8px}}
+/* essay: plan beside the writing on wide screens, above it on small ones */
+.writing{display:grid;grid-template-columns:minmax(260px,1fr) 2.2fr;gap:18px}
+.writing>div{display:flex;flex-direction:column;min-width:0}.writing textarea{flex:1;min-height:460px;display:block}
+.whd{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}.whd label{font-weight:600;font-size:17.5px;color:var(--ink)}
+.wsaved{color:var(--muted);font-size:17px;text-align:right}
+.wlink{border:0;background:none;padding:10px 0;font:inherit;font-size:17px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.wlink[hidden]{display:none}
+@media(max-width:1000px){.writing{grid-template-columns:1fr;gap:12px}.writing #planBox{min-height:170px}.writing #essayBox{min-height:380px}}
 </style>
 </head>
 <body>
@@ -2259,7 +2266,12 @@ button.userbar{width:100%;text-align:left;font:inherit;color:inherit}
             <button class="fpill" id="clearEssay">Clear</button>
           </div>
           <div class="estate" id="eState2" role="status"></div>
-          <textarea id="essayBox" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" placeholder="Write your response here…"></textarea>
+          <div class="writing">
+            <div class="wplan"><div class="whd"><label for="planBox">Plan</label><button type="button" class="wlink" id="planOutline">Add outline</button></div>
+            <textarea id="planBox" maxlength="20000" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" placeholder="Jot down your ideas and examples…"></textarea></div>
+            <div class="wessay"><div class="whd"><label for="essayBox">Essay</label><span class="wsaved" id="eSaved" role="status"></span></div>
+            <textarea id="essayBox" maxlength="60000" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" placeholder="Write your response here…"></textarea></div>
+          </div>
         </div>
         </div>
       </section>
@@ -2788,8 +2800,10 @@ async function again(fn,waits){ for(let i=0;;i++){ try{return await fn();}catch(
 let remoteOk=false, remoteBusy=false;
 async function syncRemote(){ const who=currentUser, d=await again(loadRemote,[800,2000]); if(who!==currentUser) return; if(d) mergeState(d); remoteOk=true; }
 async function loadRemote(){const rows=await sbCall('progress?select=data&user_id=eq.'+encodeURIComponent(sbUser.id));return rows&&rows[0]?rows[0].data:null;}
-function supaSave(){ if(!useSupa||!sbSess||!sbUser) return; if(!remoteOk){ if(!remoteBusy){remoteBusy=true; syncRemote().then(()=>{if(remoteOk) save();}).catch(()=>{}).finally(()=>{remoteBusy=false;});} return; } const data={a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null,s2:S.s2||{},s2my:S.s2my||{},papers:S.papers||{},cas:S.cas||{},s2fc:S.s2fc||{}};
-  sbRest('progress',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sbUser.id,data,updated_at:new Date().toISOString()})}).catch(async e=>{ if(/\b401\b/.test(String(e))&&await refreshSess()) supaSave(); }); }
+function supaSave(){ if(!useSupa||!sbSess||!sbUser) return; if(!remoteOk){ if(!remoteBusy){remoteBusy=true; syncRemote().then(()=>{if(remoteOk) save();}).catch(()=>{if(S.s2d) draftSaved(S.s2d.at,true);}).finally(()=>{remoteBusy=false;});} return; } const data={a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null,s2:S.s2||{},s2my:S.s2my||{},papers:S.papers||{},cas:S.cas||{},s2fc:S.s2fc||{},s2d:S.s2d||null};
+  const body=JSON.stringify({user_id:sbUser.id,data,updated_at:new Date().toISOString()}), at=data.s2d&&data.s2d.at;
+  /* keepalive lets a save finish after the page is closed; browsers only allow it for small ones */
+  sbRest('progress',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body,keepalive:body.length<20000}).then(()=>draftSaved(at)).catch(async e=>{ if(/\b401\b/.test(String(e))&&await refreshSess()) supaSave(); else draftSaved(at,true); }); }
 /* ---- paid content: rows come from Supabase; the database only returns free rows or rows the subscription covers ---- */
 /* ---- Plans & pricing ----
    Prices are also set in supabase/functions/billing/index.ts: change both together.
@@ -3014,8 +3028,8 @@ document.addEventListener('click',async e=>{
 });
 /* ---- shared database sync (claude.ai runtime); falls back to localStorage ---- */
 let DB=null, dbWriteTimer=null;
-function pushUp(){ if(!DB||!currentUser) return; try{ DB.collection('progress').doc(currentUser).set({a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null,s2:S.s2||{},s2my:S.s2my||{},papers:S.papers||{},cas:S.cas||{},s2fc:S.s2fc||{},u:Date.now()}).catch(function(){}); }catch(e){} }
-function mergeState(d){ if(!d) return; const loc=S.papers; S.a=Object.assign({},d.a||{},S.a||{}); S.f=Object.assign({},d.f||{},S.f||{}); S.lessons=Object.assign({},d.lessons||{},S.lessons||{}); if(!S.mode&&d.mode)S.mode=d.mode; if(!S.exam&&d.exam)S.exam=d.exam; S.s2=Object.assign({},d.s2||{},S.s2||{}); S.s2my=mergeMine(d.s2my,S.s2my); S.papers=Object.assign({},d.papers||{}); Object.entries(loc||{}).forEach(([k,r])=>{if(!S.papers[k]||r.t>S.papers[k].t)S.papers[k]=r;}); S.cas=Object.assign({},d.cas||{},S.cas||{}); const fc=S.s2fc||{}; S.s2fc=Object.assign({},d.s2fc||{}); Object.entries(fc).forEach(([k,c])=>{if(!S.s2fc[k]||c[2]>S.s2fc[k][2])S.s2fc[k]=c;}); }
+function pushUp(){ if(!DB||!currentUser) return; try{ DB.collection('progress').doc(currentUser).set({a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null,s2:S.s2||{},s2my:S.s2my||{},papers:S.papers||{},cas:S.cas||{},s2fc:S.s2fc||{},s2d:S.s2d||null,u:Date.now()}).catch(function(){}); }catch(e){} }
+function mergeState(d){ if(!d) return; const loc=S.papers; S.a=Object.assign({},d.a||{},S.a||{}); S.f=Object.assign({},d.f||{},S.f||{}); S.lessons=Object.assign({},d.lessons||{},S.lessons||{}); if(!S.mode&&d.mode)S.mode=d.mode; if(!S.exam&&d.exam)S.exam=d.exam; S.s2=Object.assign({},d.s2||{},S.s2||{}); S.s2my=mergeMine(d.s2my,S.s2my); S.papers=Object.assign({},d.papers||{}); Object.entries(loc||{}).forEach(([k,r])=>{if(!S.papers[k]||r.t>S.papers[k].t)S.papers[k]=r;}); S.cas=Object.assign({},d.cas||{},S.cas||{}); const fc=S.s2fc||{}; S.s2fc=Object.assign({},d.s2fc||{}); Object.entries(fc).forEach(([k,c])=>{if(!S.s2fc[k]||c[2]>S.s2fc[k][2])S.s2fc[k]=c;}); if(d.s2d&&(!S.s2d||d.s2d.at>S.s2d.at))S.s2d=d.s2d; }
 function refreshVisible(){ try{ renderVisible(); }catch(e){} }
 async function syncDown(){ if(!DB||!currentUser) return; try{ const snap=await DB.collection('progress').doc(currentUser).get(); if(snap.exists) mergeState(snap.data()); save(); refreshVisible(); }catch(e){} }
 (async function(){ if(useSupa) return; try{ if(window.claude&&claude.use){ DB=await claude.use('db'); } }catch(e){ DB=null; } if(DB&&currentUser) syncDown(); })();
@@ -3334,13 +3348,13 @@ function buildBankPrompt(task,set){
   const items=set.c.map((x,i)=>`<blockquote><b style="font-style:normal;color:var(--lavink)">Comment ${i+1}</b><br>${esc(x.q)}${x.a?`<br><span style="font-style:normal;font-size:17px;color:var(--muted)">— ${esc(x.a)}</span>`:''}</blockquote>`).join('');
   const instr=`<b>Task ${task} · ${esc(set.t)}</b>`;
   $('promptBox').innerHTML=`<div class="pquotes">${items}</div><p class="pinstr">${instr}</p>`;
-  $('promptBox').dataset.on='1'; delete $('promptBox').dataset.own; s2task=task;
+  $('promptBox').dataset.on='1'; delete $('promptBox').dataset.own; s2task=task; dPrompt={task,t:set.t,c:set.c};
   const seg=$('taskSeg'); if(seg) seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.task===task));
   resetWrite();
 }
-function buildPrompt(th){
-  const task=taskOf(th);
-  const quotes=shuffled(th.st).slice(0,3).map(q=>`<blockquote>${esc(q)}</blockquote>`).join('');
+function buildPrompt(th,qs){
+  const task=taskOf(th); qs=qs||shuffled(th.st).slice(0,3); dPrompt={task,key:tkey(th),q:qs};
+  const quotes=qs.map(q=>`<blockquote>${esc(q)}</blockquote>`).join('');
   const instr=task==='A'
     ? `<b>Task A.</b> Write a response to the following statements. Your essay should present and defend a considered point of view on the theme of <b>${esc(th.t.toLowerCase())}</b>, supported by reasoning and examples.`
     : `<b>Task B.</b> Write a response to the following statements. Your essay should explore the theme of <b>${esc(th.t.toLowerCase())}</b> in a personal and reflective way, drawing on experience, observation and imagination.`;
@@ -3352,18 +3366,58 @@ function buildPrompt(th){
 }
 function newPrompt(){
   const pool=S2BANK[s2task]; if(!pool||!pool.length){toast(ACCESS.access?'No prompts available for this task yet.':'Task '+s2task+' prompts are part of the full version — subscribe to unlock them.');return;} let i; do{ i=Math.floor(Math.random()*pool.length); }while(pool.length>1&&i===bankIdx[s2task]);
-  bankIdx[s2task]=i; buildBankPrompt(s2task,pool[i]);
+  bankIdx[s2task]=i; buildBankPrompt(s2task,pool[i]); saveDraft(); save();
 }
-function practiceWith(key){ const th=allThemes().find(x=>tkey(x)===key); if(!th) return; buildPrompt(th); setSub('s2','practice'); }
-function saveDraft(){try{localStorage.setItem(ekey(),$('essayBox').value)}catch(e){}}
-function restoreDraft(){const box=$('essayBox');if(!box)return;let d='';try{d=localStorage.getItem(ekey())||''}catch(e){}box.value=d;countWords();}
+function practiceWith(key){ const th=allThemes().find(x=>tkey(x)===key); if(!th) return; buildPrompt(th); saveDraft(); save(); setSub('s2','practice'); }
+/* ---- The essay in progress (S.s2d): its prompt, plan, text and time left ----
+   Kept on this device half a second after each change, and sent to the account every two minutes and whenever the page is left.
+   "at" only moves when something changed, so the newest copy wins when two devices differ. */
+const DRAFTGAP=2*60*1000;
+let dPrompt=null, dShown=null, dSent=null;
+const clock=()=>new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+function emptyPrompt(){ const b=$('promptBox'); b.innerHTML='<p class="pempty">Generate a prompt or add your own.</p>'; delete b.dataset.own; delete b.dataset.on; dPrompt=null; }
+function saveDraft(){
+  clearTimeout(draftTimer); draftTimer=null; if(!currentUser) return;
+  const d={p:dPrompt,plan:$('planBox').value,text:$('essayBox').value,left:wLeft}, o=S.s2d;
+  if(o?JSON.stringify([o.p,o.plan,o.text,o.left])===JSON.stringify([d.p,d.plan,d.text,d.left]):!d.p&&!d.plan&&!d.text&&d.left===30*60) return;
+  d.at=Math.max(Date.now(),o?o.at+1:0); S.s2d=d; dShown=d.at;
+  try{localStorage.setItem(pkey(),JSON.stringify(S));localStorage.removeItem(ekey());}catch(e){}
+}
+/* send the draft to the account if it has changed since the last time */
+function pushDraft(){ saveDraft(); if(currentUser&&S.s2d&&S.s2d.at!==dSent) supaSave(); }
+function draftSaved(at,failed){
+  const el=$('eSaved'), d=S.s2d; if(!el||!d||!at) return;
+  if(!failed) dSent=at; const t=d.text||d.plan;
+  el.textContent=!t?'':failed?'Saved on this device. Will try your account again soon.':`Saved ${clock()}`;
+}
+function restoreDraft(){
+  const box=$('essayBox'); if(!box) return; if(draftTimer) saveDraft();
+  if(!S.s2d){ let old=''; try{old=localStorage.getItem(ekey())||'';}catch(e){} if(old&&!box.value){box.value=old;saveDraft();} }
+  const d=S.s2d;
+  if(d&&d.at!==dShown){
+    dShown=d.at; stopWrite(); const p=d.p; emptyPrompt();
+    if(p&&p.own){ const m=myPrompts().find(x=>x.id===p.own); if(m) useOwn(m); } else if(p&&p.key){ const th=allThemes().find(x=>tkey(x)===p.key); if(th) buildPrompt(th,p.q); } else if(p&&p.c) buildBankPrompt(p.task,p);
+    if(!dPrompt) dPrompt=p||null;
+    box.value=d.text||''; $('planBox').value=d.plan||''; wLeft=d.left>=0?d.left:30*60; paintTimer(); $('startWrite').textContent=wLeft<30*60&&wLeft>0?'Resume':'Start timer';
+  }
+  countWords(); planBtn();
+}
+/* signing out: leave nothing of this account on the page */
+function dropDraft(){ clearTimeout(draftTimer); draftTimer=null; dShown=dSent=null; s2task='A'; emptyPrompt(); resetWrite(); $('essayBox').value=$('planBox').value=''; $('eSaved').textContent=''; $('taskSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.task==='A')); countWords(); planBtn(); }
+function planBtn(){ $('planOutline').hidden=!!$('planBox').value.trim(); }
+setInterval(pushDraft,DRAFTGAP);
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') pushDraft(); });
+window.addEventListener('pagehide',pushDraft);
 (function wireS2(){
   const seg=$('taskSeg'); if(seg) seg.addEventListener('click',e=>{const b=e.target.closest('[data-task]');if(!b)return;setTask(b.dataset.task);if(!$('ownPanel').classList.contains('hidden'))ownCount();});
   const gp=$('genPrompt'); if(gp) gp.addEventListener('click',newPrompt);
   const sw=$('startWrite'); if(sw) sw.addEventListener('click',startWrite);
   const rw=$('resetWrite'); if(rw) rw.addEventListener('click',resetWrite);
-  const cl=$('clearEssay'); if(cl) cl.addEventListener('click',async()=>{if($('essayBox').value&&!await ask({title:'Clear your essay?',body:'The text is deleted and can’t be brought back.',ok:'Clear',danger:true}))return;$('essayBox').value='';countWords();saveDraft();});
-  const box=$('essayBox'); if(box) box.addEventListener('input',()=>{countWords();clearTimeout(draftTimer);draftTimer=setTimeout(saveDraft,500);});
+  const cl=$('clearEssay'); if(cl) cl.addEventListener('click',async()=>{if(!$('essayBox').value&&!$('planBox').value)return;if(!await ask({title:'Clear your plan and essay?',body:'The text is deleted and can’t be brought back.',ok:'Clear',danger:true}))return;$('essayBox').value=$('planBox').value='';countWords();planBtn();$('eSaved').textContent='';saveDraft();save();});
+  const typed=()=>{clearTimeout(draftTimer);draftTimer=setTimeout(saveDraft,500);};
+  $('essayBox').addEventListener('input',()=>{countWords();typed();});
+  $('planBox').addEventListener('input',()=>{planBtn();typed();});
+  $('planOutline').addEventListener('click',()=>{const b=$('planBox');b.value='My answer: \n\nExample 1: \nWhat it shows: \n\nExample 2: \nWhat it shows: \n\nWhy I might be wrong: \n\nHow I’ll end: ';planBtn();typed();b.focus();b.setSelectionRange(11,11);b.scrollTop=0;});
   const s2sub=$('s2sub'); if(s2sub) s2sub.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;showPage('s2');setSub('s2',b.dataset.sub);});
   const res=$('s2res');
   if(res){
@@ -3444,7 +3498,7 @@ function renderMine(){
   m.innerHTML=ps.length?`<h3>Your Task ${s2task} prompts</h3><ul>${ps.map(p=>`<li><button type="button" class="ownuse" data-ownuse="${esc(p.id)}"><b>${esc(p.t||'Untitled prompt')}</b><small>${p.c.length?p.c.length+(p.c.length===1?' comment':' comments'):''}${p.c.length&&p.img?' · ':''}${p.img?'picture':''}</small></button><button type="button" class="fpill" data-ownedit="${esc(p.id)}" aria-label="Edit ${esc(p.t||'untitled prompt')}">Edit</button><button type="button" class="fpill" data-owndel="${esc(p.id)}" aria-label="Delete ${esc(p.t||'untitled prompt')}">Delete</button></li>`).join('')}</ul>`:'';
 }
 async function useOwn(p){
-  buildBankPrompt(p.task,{t:p.t||'Your prompt',c:p.c}); renderMine(); const box=$('promptBox'); box.dataset.own=p.id;
+  buildBankPrompt(p.task,{t:p.t||'Your prompt',c:p.c}); renderMine(); const box=$('promptBox'); box.dataset.own=p.id; dPrompt={task:p.task,own:p.id};
   if(!p.img) return; let b=null; try{b=await imgDB('readonly',s=>s.get(imgKey(p.id)));}catch(e){} if(box.dataset.own!==p.id) return;
   const d=document.createElement('div');
   if(b){if(myShownUrl)URL.revokeObjectURL(myShownUrl);myShownUrl=URL.createObjectURL(b);const i=new Image();i.className='ownpic';i.alt='Your uploaded prompt';i.src=myShownUrl;d.appendChild(i);}
@@ -3489,8 +3543,8 @@ async function readOwnFile(f){
   $('ownImgDel').addEventListener('click',()=>{setOwnImg(null);ownMsg('');});
   $('ownList').addEventListener('click',async e=>{
     const b=e.target.closest('button'); if(!b) return; const id=b.dataset.ownuse||b.dataset.ownedit||b.dataset.owndel, p=myPrompts().find(x=>x.id===id); if(!p) return;
-    if(b.dataset.ownuse) useOwn(p); else if(b.dataset.ownedit) openOwn(p);
-    else if(await ask({title:'Delete this prompt?',ok:'Delete',danger:true})){S.s2my[id]={del:1,at:Date.now()};save();imgDB('readwrite',s=>s.delete(imgKey(id))).catch(()=>{});if(myEdit===id)closeOwn();if($('promptBox').dataset.own===id){$('promptBox').innerHTML='<p class="pempty">Generate a prompt or add your own.</p>';delete $('promptBox').dataset.own;}renderMine();}
+    if(b.dataset.ownuse){useOwn(p);saveDraft();save();} else if(b.dataset.ownedit) openOwn(p);
+    else if(await ask({title:'Delete this prompt?',ok:'Delete',danger:true})){S.s2my[id]={del:1,at:Date.now()};save();imgDB('readwrite',s=>s.delete(imgKey(id))).catch(()=>{});if(myEdit===id)closeOwn();if($('promptBox').dataset.own===id){emptyPrompt();saveDraft();save();}renderMine();}
   });
 })();
 
@@ -4357,7 +4411,7 @@ async function retryContent(){
   retrying=false;
 }
 window.addEventListener('online',retryContent);
-function logout(){routeOn=false;stopCards(true);clearTimeout(routeT);setsOf={s1:'',s3:''};$('search').value='';query='';try{history.replaceState(null,'',redirectURL())}catch(e){}document.title='Prognosis Prep: GAMSAT practice questions';try{if(sbSess)sbAuth('logout',{}).catch(()=>{})}catch(e){}clearTimeout(sbRefreshTimer);try{localStorage.removeItem(SKEY);sessionStorage.removeItem(SKEY);localStorage.removeItem(CKEY);localStorage.removeItem(RKEY);localStorage.removeItem('casper-aikey');}catch(e){}currentUser=null;sbSess=null;sbUser=null;S={a:{},f:{},mode:'tutor'};[U,SCI,S2THEMES.A,S2THEMES.B,S2BANK.A,S2BANK.B,CASES,CASPER_SETS,MMI].forEach(a=>{a.length=0;});rebuildIndex();ACCESS={access:false,totals:{}};PDFOK=new Set();$('authEmail').value='';$('authPass').value='';setAuthMode('login');showLanding();}
+function logout(){routeOn=false;stopCards(true);pushDraft();clearTimeout(routeT);setsOf={s1:'',s3:''};$('search').value='';query='';try{history.replaceState(null,'',redirectURL())}catch(e){}document.title='Prognosis Prep: GAMSAT practice questions';try{if(sbSess)sbAuth('logout',{}).catch(()=>{})}catch(e){}clearTimeout(sbRefreshTimer);try{localStorage.removeItem(SKEY);sessionStorage.removeItem(SKEY);localStorage.removeItem(CKEY);localStorage.removeItem(RKEY);localStorage.removeItem('casper-aikey');}catch(e){}currentUser=null;sbSess=null;sbUser=null;S={a:{},f:{},mode:'tutor'};dropDraft();[U,SCI,S2THEMES.A,S2THEMES.B,S2BANK.A,S2BANK.B,CASES,CASPER_SETS,MMI].forEach(a=>{a.length=0;});rebuildIndex();ACCESS={access:false,totals:{}};PDFOK=new Set();$('authEmail').value='';$('authPass').value='';setAuthMode('login');showLanding();}
 setAuthMode('login');
 $('authBtn').addEventListener('click',doAuth);
 $('authPass').addEventListener('input',updateMeter);
