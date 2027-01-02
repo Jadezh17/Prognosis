@@ -2782,8 +2782,13 @@ function storeSess(s,remember){sbSess=s;sbUser=s.user||sbUser;const keep={refres
 function savedRefresh(){try{const s=JSON.parse(localStorage.getItem(SKEY)||sessionStorage.getItem(SKEY)||'null');return s&&s.refresh_token?{t:s.refresh_token,remember:!!localStorage.getItem(SKEY)}:null}catch(e){return null}}
 async function refreshSess(){const r=savedRefresh();if(!r)return false;try{const s=await sbAuth('token?grant_type=refresh_token',{refresh_token:r.t});storeSess(s,r.remember);return true;}catch(e){return false;}}
 async function sbRest(path,opt){const r=await fetch(SUPA_URL+'/rest/v1/'+path,Object.assign({},opt,{headers:Object.assign({'apikey':SUPA_KEY,'Authorization':'Bearer '+sbSess.access_token,'Content-Type':'application/json'},(opt&&opt.headers)||{})}));const x=await r.text();if(!r.ok)throw new Error('rest '+r.status+' '+x);return x?JSON.parse(x):null;}
-async function loadRemote(){const rows=await sbRest('progress?select=data&user_id=eq.'+encodeURIComponent(sbUser.id));return rows&&rows[0]?rows[0].data:null;}
-function supaSave(){ if(!useSupa||!sbSess||!sbUser) return; const data={a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null,s2:S.s2||{},s2my:S.s2my||{},papers:S.papers||{},cas:S.cas||{},s2fc:S.s2fc||{}};
+/* A phone or wifi connection can drop for a second, so loading tries again before it gives up. */
+async function again(fn,waits){ for(let i=0;;i++){ try{return await fn();}catch(e){ if(i>=waits.length||/rest 4\d\d/.test(String(e))) throw e; await new Promise(r=>setTimeout(r,waits[i])); } } }
+/* Nothing is saved to the account until its saved progress has been read, so a failed read can't wipe it. */
+let remoteOk=false, remoteBusy=false;
+async function syncRemote(){ const who=currentUser, d=await again(loadRemote,[800,2000]); if(who!==currentUser) return; if(d) mergeState(d); remoteOk=true; }
+async function loadRemote(){const rows=await sbCall('progress?select=data&user_id=eq.'+encodeURIComponent(sbUser.id));return rows&&rows[0]?rows[0].data:null;}
+function supaSave(){ if(!useSupa||!sbSess||!sbUser) return; if(!remoteOk){ if(!remoteBusy){remoteBusy=true; syncRemote().then(()=>{if(remoteOk) save();}).catch(()=>{}).finally(()=>{remoteBusy=false;});} return; } const data={a:S.a||{},f:S.f||{},lessons:S.lessons||{},mode:S.mode||'tutor',exam:S.exam||null,s2:S.s2||{},s2my:S.s2my||{},papers:S.papers||{},cas:S.cas||{},s2fc:S.s2fc||{}};
   sbRest('progress',{method:'POST',headers:{'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:sbUser.id,data,updated_at:new Date().toISOString()})}).catch(async e=>{ if(/\b401\b/.test(String(e))&&await refreshSess()) supaSave(); }); }
 /* ---- paid content: rows come from Supabase; the database only returns free rows or rows the subscription covers ---- */
 /* ---- Plans & pricing ----
@@ -2809,9 +2814,8 @@ function rebuildIndex(){
 }
 function applyKey(r){const x=QX[r.qid];if(x){x.q.key=r.key;x.q.exp=r.exp;}}
 async function loadContent(){
-  contentErr='';
-  const rows=await sbCall('content?select=id,kind,body&id=not.like.pv-*&order=sort.asc');
-  pvRun++;  /* drop any private load still running: the lists are about to be emptied */
+  const rows=await again(()=>sbCall('content?select=id,kind,body&id=not.like.pv-*&order=sort.asc'),[1000,2500]);
+  contentErr=''; pvRun++;  /* drop any private load still running: the lists are about to be emptied */
   [U,SCI,S2THEMES.A,S2THEMES.B,S2BANK.A,S2BANK.B,CASES,CASPER_SETS,MMI].forEach(a=>{a.length=0;});
   PDFOK=new Set();
   (rows||[]).forEach(r=>{const b=r.body;switch(r.kind){
@@ -2976,7 +2980,7 @@ document.addEventListener('click',e=>{
 function renderPaywall(){
   document.querySelectorAll('[data-pdf]').forEach(a=>a.classList.toggle('locked',!PDFOK.has(a.dataset.pdf)));
   const el=$('paywall'); if(!el) return;
-  if(contentErr){el.className='paywall err';el.innerHTML=esc(contentErr);return;}
+  if(contentErr){el.className='paywall err';el.innerHTML=`<span>${esc(contentErr)}</span><button class="btnk sm" type="button">Try again</button>`;el.querySelector('button').onclick=retryContent;return;}
   updatePlanPill();
   if(ACCESS.access){el.className='paywall hidden';el.innerHTML='';return;}
   el.className='paywall';
@@ -4344,10 +4348,18 @@ async function doAuth(){
 async function enterSupa(){
   if(!sbUser||!sbUser.id){ sbUser=await sbAuth('user'); }
   currentUser=sbUser.id; loadS();
-  try{ const d=await loadRemote(); if(d) mergeState(d); }catch(e){}
-  try{ await loadContent(); }catch(e){ contentErr=/PGRST|42P01|content/.test(String(e))?'The question bank isn’t set up in the database yet. Run supabase/paywall.sql and content-seed.sql in Supabase.':'Couldn’t load the question bank. Check your connection and refresh the page.'; renderPaywall(); }
+  remoteOk=false; try{ await syncRemote(); }catch(e){}
+  try{ await loadContent(); }catch(e){ contentFailed(e); }
   save(); updateUser(); hideAuth(); startRoutes(); afterBilling();
 }
+function contentFailed(e){ contentErr=/PGRST|42P01|content/.test(String(e))?'The question bank isn’t set up in the database yet. Run supabase/paywall.sql and content-seed.sql in Supabase.':'Couldn’t load the question bank. Check your connection, then try again.'; renderPaywall(); }
+let retrying=false;
+async function retryContent(){
+  if(retrying||!contentErr||!currentUser) return; retrying=true; const b=$('paywall').querySelector('button'); if(b){b.disabled=true;b.textContent='Loading…';}
+  try{ if(!remoteOk) await syncRemote(); await loadContent(); save(); updateUser(); if(!dialogOpen()&&!X) applyRoute(curRoute()); }catch(e){ contentFailed(e); }
+  retrying=false;
+}
+window.addEventListener('online',retryContent);
 function logout(){routeOn=false;stopCards(true);clearTimeout(routeT);setsOf={s1:'',s3:''};$('search').value='';query='';try{history.replaceState(null,'',redirectURL())}catch(e){}document.title='Prognosis Prep: GAMSAT practice questions';try{if(sbSess)sbAuth('logout',{}).catch(()=>{})}catch(e){}clearTimeout(sbRefreshTimer);try{localStorage.removeItem(SKEY);sessionStorage.removeItem(SKEY);localStorage.removeItem(CKEY);localStorage.removeItem(RKEY);localStorage.removeItem('casper-aikey');}catch(e){}currentUser=null;sbSess=null;sbUser=null;S={a:{},f:{},mode:'tutor'};[U,SCI,S2THEMES.A,S2THEMES.B,S2BANK.A,S2BANK.B,CASES,CASPER_SETS,MMI].forEach(a=>{a.length=0;});rebuildIndex();ACCESS={access:false,totals:{}};PDFOK=new Set();$('authEmail').value='';$('authPass').value='';setAuthMode('login');showLanding();}
 setAuthMode('login');
 $('authBtn').addEventListener('click',doAuth);
