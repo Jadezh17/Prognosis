@@ -2036,7 +2036,7 @@ button.userbar{width:100%;text-align:left;font:inherit;color:inherit}
 .fcfront{font-family:var(--disp);font-size:31px;line-height:1.25;font-weight:600;letter-spacing:-.02em;margin:0;text-wrap:balance;overflow-wrap:anywhere}.fcfront.sm{font-size:24px;line-height:1.35}
 .bk .fcfront{font-size:24px}.bk .fcfront.sm{font-size:19px;font-weight:500;letter-spacing:0;color:var(--ink2)}
 .fcask{color:var(--muted);margin:18px 0 0}
-.fcans{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);line-height:1.55}.fcans p{margin:0}.fcans ul{margin:0;padding-left:20px}.fcans li+li{margin-top:8px}.fcans dl{margin-top:16px}.fcans .fcbig{font-size:23px;font-weight:600;margin-bottom:10px;line-height:1.35}
+.fcans{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);line-height:1.55}.fcans p{margin:0}.fcans ul{margin:0;padding-left:20px}.fcans li+li{margin-top:8px}.fcans dl{margin-top:16px}.fcexs{list-style:none;padding:0!important}.fcexs b{display:block;font-weight:600;color:var(--ink)}.fcexs li+li{margin-top:12px}.fcans .fcbig{font-size:23px;font-weight:600;margin-bottom:10px;line-height:1.35}
 .fcdlg .fcbtns{display:flex;gap:12px;flex:none;margin-top:16px}.fcbtns .btnk{flex:1;min-height:56px;font-size:19px!important}
 .fcend{margin:auto;text-align:center}.fcend h2{font-size:34px;margin:0 0 10px;outline:0}.fcend p{color:var(--ink2);line-height:1.5;margin:0 0 10px}
 @media(max-width:560px){.fcset{padding:20px}.fcin{padding:22px 20px}.fcfront{font-size:27px}.rs .rsq{font-size:24px}.rsfoot .btnk{flex:1 1 100%}.rs h4 span{margin-left:8px}}
@@ -3228,7 +3228,7 @@ function topicBody(th){
 }
 function kitCard(){
   const open=s2open.has('kit');
-  return `<div class="topcard kit${open?' open':''}"><div class="tophd" role="button" tabindex="0" aria-expanded="${open}" data-top="kit"><span class="tic">${ico('journal')}</span><span class="topnm">How to score well</span>${CHEV}</div>${open?`<div class="topbody"><div class="rs"><div class="rskit">${S2KIT.map(k=>`<div><h4>${esc(k[0])}</h4><ul class="rsan">${k[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div><div class="rsfoot"><button type="button" class="btnk" data-cards="kit">Flashcards for this</button></div></div></div>`:''}</div>`;
+  return `<div class="topcard kit${open?' open':''}"><div class="tophd" role="button" tabindex="0" aria-expanded="${open}" data-top="kit"><span class="tic">${ico('journal')}</span><span class="topnm">How to score well</span>${CHEV}</div>${open?`<div class="topbody"><div class="rs"><div class="rskit">${S2KIT.map(k=>`<div><h4>${esc(k[0])}</h4><ul class="rsan">${k[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></div></div>`:''}</div>`;
 }
 function topicCard(th){
   const key=tkey(th), open=s2open.has(key), [ik,col]=S2TOP[th.t]||['journal','#5b5fe0'], st=(S.s2||{})[key];
@@ -3248,32 +3248,29 @@ function openTheme(key){ s2open.add(key); S.s2=S.s2||{}; if(!S.s2[key]){S.s2[key
 /* ---- Flashcards ----
    S.s2fc holds one entry per card you have answered: [step, day it is due, when you answered].
    "Got it" moves a card up a step, so it comes back later each time. "Again" sends it back to the start. */
-const FCGAP=[0,1,3,7,14,30,60], FCK=[['e','Examples'],['i','Ideas'],['q','Quotes'],['a','Arguments']];
-const FC={theme:'all',kinds:['e','i','q','a'],rev:false,n:20,run:null};
+const FCGAP=[0,1,3,7,14,30,60], FCK=[['t','Themes'],['i','Ideas']];
+const FC={theme:'all',kinds:['t','i'],rev:false,n:20,run:null};
 const fcToday=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000);};
 function fcAll(){
   const out=[];
   allThemes().forEach(t=>{ if(!t.ex) return; const a=(k,i,o)=>out.push(Object.assign({id:t.t+'|'+k+i,k,th:t.t},o));
-    t.ex.forEach((e,i)=>a('e',i,{f:e[0],ask:'What happened, and what does it show?',b:`<p class="fcmain">${esc(e[2])}</p><dl><dt>When</dt><dd>${esc(e[1])}</dd><dt>Shows</dt><dd>${esc(e[3])}</dd><dt>But</dt><dd>${esc(e[4])}</dd></dl>`,
-      rf:e[3],rask:'Which example shows this?',rb:`<p class="fcbig">${esc(e[0])}</p><p>${esc(e[2])}</p><dl><dt>When</dt><dd>${esc(e[1])}</dd></dl>`}));
+    a('a',0,{k:'t',f:t.t,ask:'Name three ways to argue it.',b:`<ul>${t.an.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`});
+    a('x',0,{k:'t',f:t.t,ask:'Name four examples and what each one shows.',b:`<ul class="fcexs">${t.ex.map(e=>`<li><b>${esc(e[0])}</b>${esc(e[3])}</li>`).join('')}</ul>`});
     t.idea.forEach((e,i)=>a('i',i,{f:e[0],ask:'What does this mean?',b:`<p class="fcmain">${esc(e[1])}</p><dl><dt>Use</dt><dd>${esc(e[2])}</dd></dl>`,rf:e[1],rask:'What is this idea called?',rb:`<p class="fcbig">${esc(e[0])}</p><dl><dt>Use</dt><dd>${esc(e[2])}</dd></dl>`}));
-    a('q',0,{f:t.qu[1],ask:'What is the line?',b:`<p class="fcmain">“${esc(t.qu[0])}”</p>`,rf:'“'+t.qu[0]+'”',rask:'Who wrote this, and where?',rb:`<p class="fcbig">${esc(t.qu[1])}</p>`});
-    a('a',0,{f:t.q,ask:'Name three ways to argue it.',b:`<ul>${t.an.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`});
   });
-  S2KIT.forEach((k,i)=>out.push({id:'kit|'+i,k:'k',th:'How to score well',f:k[0],ask:'',b:`<ul>${k[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}));
   return out;
 }
-const fcPick=()=>fcAll().filter(c=>FC.theme==='kit'?c.k==='k':(FC.theme==='all'||c.th===FC.theme)&&FC.kinds.includes(c.k));
+const fcPick=()=>fcAll().filter(c=>(FC.theme==='all'||c.th===FC.theme)&&FC.kinds.includes(c.k));
 const fcDue=c=>{const x=(S.s2fc||{})[c.id];return !!x&&x[1]<=fcToday();}, fcNew=c=>!(S.s2fc||{})[c.id], fcKnown=c=>((S.s2fc||{})[c.id]||[0])[0]>=2;
 function renderCards(){
-  const el=$('s2cards'); if(!el) return; const all=fcAll(), pool=fcPick(), due=pool.filter(fcDue).length, fresh=pool.filter(fcNew).length, known=all.filter(fcKnown).length, kit=FC.theme==='kit';
+  const el=$('s2cards'); if(!el) return; const all=fcAll(), pool=fcPick(), due=pool.filter(fcDue).length, fresh=pool.filter(fcNew).length, known=all.filter(fcKnown).length;
   const ready=due+fresh, size=Math.min(FC.n||pool.length,ready||pool.length);
   el.innerHTML=`<div class="panelbox fcset">
     <div class="fcstats"><div><b>${due}</b><span>to review today</span></div><div><b>${fresh}</b><span>new</span></div><div><b>${known}<small> of ${all.length}</small></b><span>known</span></div></div>
-    <div class="field"><label for="fcTheme">Theme</label><select id="fcTheme"><option value="all">All themes</option><option value="kit">How to score well</option>${[['Task A','A'],['Task B','B']].map(([n,k])=>S2THEMES[k].length?`<optgroup label="${n}">${S2THEMES[k].map(t=>`<option>${esc(t.t)}</option>`).join('')}</optgroup>`:'').join('')}</select></div>
-    ${kit?'':`<div class="field"><span class="fclab" id="fcKl">What to learn</span><div class="fcpills" role="group" aria-labelledby="fcKl">${FCK.map(([k,n])=>`<button type="button" class="fpill" data-fckind="${k}" aria-pressed="${FC.kinds.includes(k)}">${n}</button>`).join('')}</div></div>`}
+    <div class="field"><label for="fcTheme">Theme</label><select id="fcTheme"><option value="all">All themes</option>${[['Task A','A'],['Task B','B']].map(([n,k])=>S2THEMES[k].length?`<optgroup label="${n}">${S2THEMES[k].map(t=>`<option>${esc(t.t)}</option>`).join('')}</optgroup>`:'').join('')}</select></div>
+    <div class="field"><span class="fclab" id="fcKl">What to learn</span><div class="fcpills" role="group" aria-labelledby="fcKl">${FCK.map(([k,n])=>`<button type="button" class="fpill" data-fckind="${k}" aria-pressed="${FC.kinds.includes(k)}">${n}</button>`).join('')}</div></div>
     <div class="field"><span class="fclab" id="fcNl">Cards at a time</span><div class="fcpills" role="group" aria-labelledby="fcNl">${[[10,'10'],[20,'20'],[50,'50'],[0,'All']].map(([v,n])=>`<button type="button" class="fpill" data-fcn="${v}" aria-pressed="${FC.n===v}">${n}</button>`).join('')}</div></div>
-    ${kit?'':`<label class="fcrev"><input type="checkbox" id="fcRev"${FC.rev?' checked':''}> <span>Show the answer side first</span></label>`}
+    ${FC.kinds.includes('i')?`<label class="fcrev"><input type="checkbox" id="fcRev"${FC.rev?' checked':''}> <span>For ideas, show the meaning first</span></label>`:''}
     <button type="button" class="btnk fcgo" id="fcGo"${pool.length?'':' disabled'}>${ready||!pool.length?`Start ${plural(size,'card')}`:'Nothing due. Practise anyway'}</button></div>`;
   $('fcTheme').value=FC.theme; if($('fcTheme').selectedIndex<0){FC.theme='all';$('fcTheme').value='all';}
 }
@@ -3308,9 +3305,9 @@ function fcShow(){
     d.innerHTML=bar+`<div class="fcend"><h2 tabindex="-1">${plural(x.n,'card')} done</h2><p>${ms?`You knew ${x.n-ms} straight away. The other ${ms===1?'one comes':ms+' come'} back tomorrow.`:'You knew every one straight away.'}</p><div class="fcbtns">${left?`<button type="button" class="btnk ghost" data-fc="close">Finish</button><button type="button" class="btnk" data-fc="more">More cards</button>`:'<button type="button" class="btnk" data-fc="close">Finish</button>'}</div></div>`;
     d.querySelector('h2').focus(); return;
   }
-  const c=x.q[x.i], rv=FC.rev&&c.rf, kind=(FCK.find(k=>k[0]===c.k)||[])[1];
+  const c=x.q[x.i], rv=FC.rev&&c.rf;
   const f=rv?c.rf:c.f, ask=rv?c.rask:c.ask, b=rv?c.rb:c.b, small=f.length>70;
-  d.innerHTML=bar+`<div class="fccard" data-fc="flip" aria-live="polite"><div class="fcin${x.back?' bk':''}"><p class="fcth">${esc(c.th)}${kind?' · '+({e:'example',i:'idea',q:'quote',a:'arguments'})[c.k]:''}</p><p class="${small?'fcfront sm':'fcfront'}">${esc(f)}</p>${x.back?`<div class="fcans">${b}</div>`:ask?`<p class="fcask">${ask}</p>`:''}</div></div>
+  d.innerHTML=bar+`<div class="fccard" data-fc="flip" aria-live="polite"><div class="fcin${x.back?' bk':''}"><p class="fcth">${c.k==='t'?'Theme':esc(c.th)+' · idea'}</p><p class="${small?'fcfront sm':'fcfront'}">${esc(f)}</p>${x.back?`<div class="fcans">${b}</div>`:ask?`<p class="fcask">${ask}</p>`:''}</div></div>
     <div class="fcbtns">${x.back?'<button type="button" class="btnk ghost" data-fc="again">Again</button><button type="button" class="btnk" data-fc="got">Got it</button>':'<button type="button" class="btnk" data-fc="flip">Show answer</button>'}</div>`;
   const go=d.querySelector(x.back?'[data-fc="got"]':'.fcbtns [data-fc="flip"]'); if(go) go.focus({preventScroll:true}); d.querySelector('.fccard').scrollTop=0;
 }
